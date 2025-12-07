@@ -3,223 +3,469 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topito - Pago Exitoso</title>
+    <title>Topitop - Estado de Pago</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'topi-red': '#DC2A2A',
+                        'topi-red-dark': '#B32020',
+                        'topi-gold': '#FFD700',
+                        'topi-cream': '#FFF8E1',
+                        'topi-blue': '#2563EB',
+                        'topi-green': '#10B981',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out',
+                        'success-check': 'successCheck 0.6s ease-out',
+                        'pulse-subtle': 'pulse 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        successCheck: {
+                            '0%': { transform: 'scale(0)' },
+                            '70%': { transform: 'scale(1.2)' },
+                            '100%': { transform: 'scale(1)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="icon" type="image/x-icon" href="./imgs/favico.png">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #e0e0e0; 
-            color: #e0e0e0;
-            display: flex;
-            flex-direction: column;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             min-height: 100vh;
             position: relative;
-            overflow-x: hidden; 
-            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(220, 42, 42, 0.1);
+        }
+        
+        .header-glass {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(220, 42, 42, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #DC2A2A, #B32020);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 42, 42, 0.3);
+        }
+        
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .btn-primary:hover::after {
+            left: 100%;
+        }
+        
+        .status-pending {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+        }
+        
+        .status-completed {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+        
+        .status-rejected {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+        }
+        
+        .bg-pattern {
+            background-image: radial-gradient(#DC2A2A 0.5px, transparent 0.5px);
+            background-size: 40px 40px;
+            opacity: 0.03;
+        }
+
+        #cancelModal {
+            display: none;
+        }
+        
+        #cancelModal:not(.hidden) {
+            display: flex !important;
+        }
+        
+        /* Previene el scroll cuando el modal está abierto */
+        body.modal-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
         }
     </style>
 </head>
 <body class="flex flex-col min-h-screen">
 
-    <header>
-        <div class="w-full max-w-7xl mx-auto py-3">
-            <div class="flex justify-between gap-8 items-center">
-            <div>
-                <a href="/bienvenida">
-                <img src="https://cdn.brandfetch.io/idQpqgVquN/w/122/h/47/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B" 
-                    alt="Topitop logo" 
-                    class="h-8 hover:opacity-90 transition duration-300" />
-                </a>
+    <!-- Fondo decorativo -->
+    <div class="fixed inset-0 bg-pattern z-0"></div>
+
+    <!-- Header -->
+  <header class="sticky top-0 z-50 header-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        
+        <!-- Logo -->
+        <div>
+          <a href="/bienvenida" class="flex items-center gap-3">
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <img src="https://topitop.vtexassets.com/arquivos/logo-header-black.svg" 
+                     alt="Topitop logo" 
+                     class="h-9 hover:opacity-90 transition duration-300"/>
+              </div>
             </div>
-            
-            <div class="flex items-center gap-8">
-                <nav class="hidden lg:flex gap-8 text-black text-base">
-                <a href="/bienvenida" class="hover:underline text-black">Inicio</a>
-                <a href="/nosotros" class="hover:underline text-black">Nosotros</a>
-                <a href="/productos" class="hover:underline text-black">Productos</a>
-                </nav>
+          </a>
+        </div>
+        
+        <!-- Navegación -->
+        <nav class="hidden lg:flex items-center gap-8 text-gray-700">
+          <a href="/bienvenida" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-house-door"></i>
+            <span>Inicio</span>
+          </a>
+          <a href="/nosotros" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-info-circle"></i>
+            <span>Nosotros</span>
+          </a>
+          <a href="/productos" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-bag"></i>
+            <span>Productos</span>
+          </a>
+          
+          <span class="text-gray-300">|</span>
 
-                <span class="hidden lg:block text-black">|</span>
-
-                <div class="flex gap-4 items-center relative">
-                <a href="/carrito" class="relative" title="Ver Carrito">
-                    <i class="flex items-center justify-center bg-black text-white rounded-full w-[35px] h-[35px] bi bi-bag"></i>
-                    <span th:if="${carritoCount > 0}"
-                        th:text="${carritoCount}"
-                        class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
-                    </span>
-                </a>
-                <div class="relative">
-                    <button id="userDropdown" class="flex items-center justify-center w-[35px] h-[35px] bg-blue-600 hover:bg-blue-700 text-white rounded-full transition duration-200" title="Menú de Usuario">
-                        <i class="bi bi-person text-lg"></i>
-                    </button>
-                    <div id="dropdownMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden">
-                        <a href="/cliente/historial-boletas" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                            📋 Historial de Boletas
+                    <!-- Carrito y Usuario -->
+                    <div class="flex gap-4 items-center">
+                        <a href="/carrito" class="relative group" title="Ver Carrito">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-300">
+                                <i class="bi bi-bag text-gray-600 text-lg"></i>
+                            </div>
+                            <span th:if="${carritoCount > 0}"
+                                th:text="${carritoCount}"
+                                class="absolute -top-2 -right-2 bg-gradient-to-br from-topi-red to-topi-red-dark text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-lg">
+                            </span>
                         </a>
-                        <hr class="my-1">
-                        <a href="/logout" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                            🚪 Cerrar Sesión
-                        </a>
+                        
+                        <!-- Dropdown Usuario -->
+                        <div class="relative">
+                            <button id="userDropdown" class="w-10 h-10 bg-gradient-to-br from-gray-800 to-black hover:from-gray-900 hover:to-black text-white rounded-full flex items-center justify-center shadow-sm hover:shadow-md transition-all duration-300 group" title="Menú de Usuario">
+                                <i class="bi bi-person text-lg"></i>
+                            </button>
+                            <div id="dropdownMenu" class="absolute right-0 mt-2 w-48 glass-card rounded-xl shadow-lg py-2 z-50 hidden border border-gray-100">
+                                <div class="px-4 py-2 border-b border-gray-100">
+                                    <p class="text-sm font-semibold text-gray-900">Mi cuenta</p>
+                                </div>
+                                <a href="/cliente/historial-boletas" class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-200">
+                                    <i class="bi bi-receipt text-gray-500"></i>
+                                    Historial de Boletas
+                                </a>
+                                <div class="border-t border-gray-100 mt-1"></div>
+                                <a href="/logout" class="flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors duration-200">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    Cerrar Sesión
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                </div>
-            </div>
             </div>
         </div>
     </header>
 
-    <main class="mt-6 flex items-center justify-center px-4">
-        <div class="bg-white/90 border border-gray-300 md:p-12 rounded-3xl shadow-2xl text-center max-w-md w-full animate-fade-in-up">
+    <main class="flex-1 flex items-center justify-center px-4 py-8 z-10 relative">
+        <div class="glass-card p-6 md:p-12 rounded-3xl shadow-2xl text-center max-w-lg w-full animate-fade-in-up">
             
             <!-- Estado Pendiente -->
-            <div th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" class="text-yellow-500 text-6xl mb-6">
-                <i class="fas fa-clock animate-pulse"></i>
+            <div th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" class="relative mb-6">
+                <div class="w-32 h-32 mx-auto bg-gradient-to-br from-yellow-100 to-yellow-50 rounded-full flex items-center justify-center shadow-lg">
+                    <div class="w-24 h-24 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center animate-pulse">
+                        <i class="fas fa-clock text-white text-4xl"></i>
+                    </div>
+                </div>
             </div>
             
             <!-- Estado Completado -->
-            <div th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).completado}" class="text-green-500 text-6xl mb-6">
-                <i class="fas fa-check-circle animate-bounce"></i>
+            <div th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).completado}" class="relative mb-6">
+                <div class="w-32 h-32 mx-auto bg-gradient-to-br from-green-100 to-emerald-50 rounded-full flex items-center justify-center shadow-lg">
+                    <div class="w-24 h-24 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center animate-success-check">
+                        <i class="fas fa-check-circle text-white text-4xl"></i>
+                    </div>
+                </div>
+                <div class="absolute -top-2 -right-2 w-12 h-12 bg-gradient-to-br from-topi-gold to-yellow-400 rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fas fa-gift text-white text-lg"></i>
+                </div>
             </div>
             
             <!-- Estado Rechazado -->
-            <div th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).rechazado}" class="text-red-500 text-6xl mb-6">
-                <i class="fas fa-times-circle animate-bounce"></i>
+            <div th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).rechazado}" class="relative mb-6">
+                <div class="w-32 h-32 mx-auto bg-gradient-to-br from-red-100 to-pink-50 rounded-full flex items-center justify-center shadow-lg">
+                    <div class="w-24 h-24 bg-gradient-to-br from-red-500 to-pink-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-times-circle text-white text-4xl animate-bounce"></i>
+                    </div>
+                </div>
             </div>
             
-            <!-- Título según estado -->
-            <h2 th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-4">⏳ Pago Pendiente</h2>
-            <h2 th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).completado}" class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-4">✅ ¡Pago Confirmado!</h2>
-            <h2 th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).rechazado}" class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-4">❌ Pago Rechazado</h2>
+            <!-- Títulos con gradiente -->
+            <h2 th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" class="text-3xl md:text-4xl font-extrabold mb-4">
+                ⏳ <span class="bg-gradient-to-r from-yellow-600 to-amber-700 bg-clip-text text-transparent">Pago Pendiente</span>
+            </h2>
+            <h2 th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).completado}" class="text-3xl md:text-4xl font-extrabold mb-4">
+                ✅ <span class="bg-gradient-to-r from-green-600 to-emerald-700 bg-clip-text text-transparent">¡Pago Confirmado!</span>
+            </h2>
+            <h2 th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).rechazado}" class="text-3xl md:text-4xl font-extrabold mb-4">
+                ❌ <span class="bg-gradient-to-r from-red-600 to-rose-700 bg-clip-text text-transparent">Pago Rechazado</span>
+            </h2>
 
-            <!-- Mensaje según estado -->
-            <p th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" class="text-gray-700 text-lg mb-4">
+            <!-- Mensajes -->
+            <p th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" class="text-gray-600 text-lg mb-6">
                 Tu compra está siendo procesada. Espera la confirmación del administrador.
             </p>
-            <p th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).completado}" class="text-gray-700 text-lg mb-4">
-                ¡Tu compra ha sido confirmada exitosamente!
+            <p th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).completado}" class="text-gray-600 text-lg mb-6">
+                ¡Tu compra ha sido confirmada exitosamente! Recibirás tu pedido pronto.
             </p>
-            <p th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).rechazado}" class="text-gray-700 text-lg mb-4">
-                Tu compra ha sido rechazada.
+            <p th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).rechazado}" class="text-gray-600 text-lg mb-6">
+                Tu compra ha sido rechazada. Contacta al administrador para más información.
             </p>
 
             <!-- Información del usuario -->
-            <div class="bg-gray-50 rounded-lg p-4 mb-6">
-                <p class="text-gray-600 text-sm mb-2">
-                    <strong>Cliente:</strong> <span class="font-semibold text-blue-600" th:text="${usuario.nombre + ' ' + usuario.apellido}"></span>
-                </p>
-                <p class="text-gray-600 text-sm mb-2">
-                    <strong>Correo:</strong> <span class="font-semibold" th:text="${usuario.correo}"></span>
-                </p>
-                <p th:if="${numeroBoleta}" class="text-gray-600 text-sm">
-                    <strong>Número de Boleta:</strong> <span class="font-semibold text-green-600" th:text="${numeroBoleta}"></span>
-                </p>
+            <div class="bg-gradient-to-r from-gray-50 to-gray-100 rounded-2xl p-6 mb-8 border border-gray-200">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-500 text-sm font-medium">Cliente:</span>
+                        <span class="font-semibold text-gray-900" th:text="${usuario.nombre + ' ' + usuario.apellido}"></span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-500 text-sm font-medium">Correo:</span>
+                        <span class="font-medium text-topi-blue" th:text="${usuario.correo}"></span>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-gray-200">
+                        <span class="text-gray-500 text-sm font-medium">Número de Boleta:</span>
+                        <span class="font-mono font-bold text-topi-green" th:text="${numeroBoleta}"></span>
+                    </div>
+                </div>
             </div>
 
-            <!-- Estado con badge -->
-            <div class="mb-6">
-                <span th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" 
-                      class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-yellow-100 text-yellow-800">
-                    ⏳ Pendiente de Confirmación
-                </span>
-                <span th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).completado}" 
-                      class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-green-100 text-green-800">
-                    ✅ Confirmado
-                </span>
-                <span th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).rechazado}" 
-                      class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-red-100 text-red-800">
-                    ❌ Rechazado
-                </span>
+            <!-- Estado con badge mejorado -->
+            <div class="mb-8">
+                <div th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" 
+                     class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold status-pending shadow-md">
+                    <i class="fas fa-clock animate-pulse"></i>
+                    Pendiente de Confirmación
+                </div>
+                <div th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).completado}" 
+                     class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold status-completed shadow-md">
+                    <i class="fas fa-check-circle"></i>
+                    Confirmado
+                </div>
+                <div th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).rechazado}" 
+                     class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold status-rejected shadow-md">
+                    <i class="fas fa-times-circle"></i>
+                    Rechazado
+                </div>
             </div>
 
-            <!-- Botones de acción -->
+            <!-- Botones de acción mejorados -->
             <div class="space-y-4">
                 <a href="/bienvenida"
-                    class="w-full block bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition transform hover:scale-105">
-                    <i class="fas fa-home mr-2"></i> Volver al Inicio
+                    class="btn-primary w-full text-white font-bold py-4 px-6 rounded-xl shadow-lg flex items-center justify-center gap-3">
+                    <i class="fas fa-home"></i>
+                    <span>Volver al Inicio</span>
                 </a>
                 
                 <a href="/cliente/historial-boletas"
-                    class="w-full block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition transform hover:scale-105">
-                    <i class="fas fa-list mr-2"></i> Ver Historial de Boletas
+                    class="w-full block bg-gradient-to-r from-topi-blue to-blue-600 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <i class="fas fa-list"></i>
+                    <span>Ver Historial de Boletas</span>
                 </a>
                 
-                <!-- Botón de cancelar solo para boletas pendientes -->
-                <button th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" type="button" class="w-full block bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition transform hover:scale-105" data-bs-toggle="modal" data-bs-target="#modalRechazarCompra">
-                    <i class="fas fa-times mr-2"></i> Rechazar Compra
+                <!-- Botón de cancelar solo para pendientes -->
+                <button th:if="${estadoPago == T(com.example.demo.modelo.Pago.EstadoPago).pendiente}" 
+                        type="button" 
+                        class="w-full bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-3"
+                        onclick="event.preventDefault(); event.stopPropagation(); showCancelModal();">
+                    <i class="fas fa-times"></i>
+                    <span>Rechazar Compra</span>
                 </button>
-                <!-- Modal -->
-                <div class="modal fade" id="modalRechazarCompra" tabindex="-1" aria-labelledby="modalRechazarCompraLabel" aria-hidden="true">
-                  <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                      <div class="modal-header">
-                        <h5 class="modal-title" id="modalRechazarCompraLabel">¿Estás seguro de que quieres rechazar esta compra?</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                      </div>
-                      <div class="modal-body">
-                        <p>Esta acción <strong>no se puede deshacer</strong>.</p>
-                      </div>
-                      <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, volver</button>
-                        <form th:action="@{/cliente/cancelar-compra}" method="post" style="display:inline;">
-                          <input type="hidden" name="numeroBoleta" th:value="${numeroBoleta}">
-                          <button type="submit" class="btn btn-danger">Sí, rechazar</button>
-                        </form>
-                      </div>
+            </div>
+
+            <!-- Modal de cancelación -->
+            <div id="cancelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+                <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="hideCancelModal()"></div>
+                <div class="glass-card rounded-2xl p-6 max-w-md w-full relative z-10 animate-fade-in-up">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-amber-100 to-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-exclamation-triangle text-amber-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">¿Rechazar esta compra?</h3>
+                        <p class="text-gray-600">Esta acción <span class="font-semibold text-amber-700">no se puede deshacer</span>.</p>
                     </div>
-                  </div>
+                    <div class="flex gap-4">
+                        <button onclick="hideCancelModal()" 
+                                class="flex-1 border-2 border-gray-300 text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-all duration-300">
+                            Cancelar
+                        </button>
+                        <form th:action="@{/cliente/cancelar-compra}" method="post" class="flex-1">
+                            <input type="hidden" name="numeroBoleta" th:value="${numeroBoleta}">
+                            <button type="submit" 
+                                    class="w-full bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-bold py-3 rounded-xl shadow-lg transition-all duration-300">
+                                Sí, Rechazar
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
 
-
-    <footer class="bg-white border-t border-gray-200 text-gray-700 text-sm mt-16">
-        <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-            <div>
-            <h5 class="text-base font-semibold text-gray-900 mb-3">Topitop</h5>
-            <p class="text-sm leading-relaxed">Ropa de moda para toda la familia con estilo, comodidad y calidad.</p>
+    <!-- Footer -->
+  <footer class="relative z-10 bg-gradient-to-b from-white to-gray-50 mt-10 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Columna 1: Brand -->
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="w-8 h-8 bg-topi-red rounded-lg flex items-center justify-center mr-2">
+              <i class="bi bi-shop text-white text-lg"></i>
             </div>
-            <div>
-            <h5 class="text-base font-semibold text-gray-900 mb-3">Enlaces útiles</h5>
-            <ul class="space-y-2">
-                <li><a href="/" class="hover:underline">Inicio</a></li>
-                <li><a href="/productos-publicos" class="hover:underline">Productos</a></li>
-                <li><a href="/login" class="hover:underline">Iniciar sesión</a></li>
-                <li><a href="/registro" class="hover:underline">Registrarse</a></li>
-            </ul>
-            </div>
-            <div>
-            <h5 class="text-base font-semibold text-gray-900 mb-3">Contáctanos</h5>
-            <ul class="space-y-2">
-                <li>📍 Av. Cutervo 123, Ica, Perú</li>
-                <li>📞 +51 987 654 321</li>
-                <li>✉️ soporte_ica@topitop.com</li>
-            </ul>
-            </div>
-            <div>
-            <h5 class="text-base font-semibold text-gray-900 mb-3">Síguenos</h5>
-            <div class="flex space-x-4">
-                <a href="#" class="hover:text-blue-500"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" class="hover:text-pink-500"><i class="fab fa-instagram"></i></a>
-                <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
-            </div>
-            </div>
+            <h5 class="text-xl font-bold text-gray-900">Topitop</h5>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            Ropa de moda para toda la familia con estilo, comodidad y calidad. Tu destino favorito para las últimas tendencias.
+          </p>
+          <div class="flex space-x-3">
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-topi-red rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-facebook-f text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-pink-500 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-instagram text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-400 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-twitter text-gray-600 group-hover:text-white"></i>
+            </a>
+          </div>
         </div>
 
-        <div class="text-center text-gray-500 text-xs py-4 border-t border-gray-200">
+        <!-- Columna 2: Enlaces -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-3 flex items-center">
+            <i class="bi bi-link-45deg mr-2 text-topi-red"></i>
+            Enlaces útiles
+          </h5>
+          <ul class="space-y-2">
+            <li>
+              <a href="/" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-house-door text-sm"></i>
+                <span>Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="/productos-publicos" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-bag text-sm"></i>
+                <span>Productos</span>
+              </a>
+            </li>
+            <li>
+              <a href="/nosotros" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-info-circle"></i>
+                <span>Nosotros</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="/login" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-box-arrow-in-right text-sm"></i>
+              <span>Iniciar sesión</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Contacto -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-chat-dots mr-2 text-topi-red"></i>
+            Contáctanos
+          </h5>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="bi bi-geo-alt text-topi-red mr-3 mt-1"></i>
+              <span class="text-gray-600 text-sm">Av. Cutervo 123, Ica, Perú</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-telephone text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">+51 987 654 321</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-envelope text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">soporte_ica@topitop.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Newsletter -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-bell mr-2 text-topi-red"></i>
+            Novedades
+          </h5>
+          <p class="text-sm text-gray-600 mb-3">
+            Suscríbete para recibir ofertas exclusivas y nuevas colecciones.
+          </p>
+          <div class="flex">
+            <input type="email" placeholder="Tu email" class="flex-grow px-3 py-2 border border-gray-300 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-topi-red focus:border-transparent">
+            <button class="bg-topi-red hover:bg-red-700 text-white px-4 rounded-r-lg transition-colors">
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Línea divisoria y copyright -->
+      <div class="border-t border-gray-200 mt-10 pt-6">
+        <div class="text-center">
+          <p class="text-gray-500 text-sm">
             © 2025 Topitop. Todos los derechos reservados.
+          </p>
         </div>
-    </footer>
+      </div>
+    </div>
+  </footer>
 
     <script>
         // User Dropdown functionality
@@ -229,6 +475,7 @@
 
             if (userDropdown && dropdownMenu) {
                 userDropdown.addEventListener('click', function(e) {
+                    e.preventDefault();
                     e.stopPropagation();
                     dropdownMenu.classList.toggle('hidden');
                 });
@@ -239,6 +486,52 @@
                         dropdownMenu.classList.add('hidden');
                     }
                 });
+            }
+
+            // Prevenir que clics dentro del modal cierren el modal
+            const modal = document.getElementById('cancelModal');
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            }
+        });
+
+        // Modal functions
+        function showCancelModal() {
+            event.preventDefault();
+            event.stopPropagation();
+            const modal = document.getElementById('cancelModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.classList.add('modal-open');
+            }
+            return false; // Previene cualquier acción adicional
+        }
+
+        function hideCancelModal() {
+            const modal = document.getElementById('cancelModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        // Close modal with escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hideCancelModal();
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('cancelModal');
+            if (modal && !modal.classList.contains('hidden')) {
+                // Verificar si se hizo clic en el fondo oscuro
+                if (e.target.classList.contains('bg-black/60') || 
+                    e.target.classList.contains('backdrop-blur-sm')) {
+                    hideCancelModal();
+                }
             }
         });
     </script>

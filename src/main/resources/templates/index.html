@@ -3,86 +3,318 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Topitop - Inicio</title>
+  <title>Topitop - Tu Destino de Moda</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'topi-red': '#e11d48',
+            'topi-red-dark': '#be123c',
+            'topi-gold': '#fbbf24',
+            'topi-cream': '#fef3c7',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            'pulse-glow': {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(225, 29, 72, 0.3)' },
+              '50%': { boxShadow: '0 0 30px rgba(225, 29, 72, 0.5)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="icon" type="image/x-icon" href="./imgs/favico.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <style>
     body {
       font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    .bg-pattern {
+      background-image: radial-gradient(#e11d48 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.05;
+    }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .fashion-icon {
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+    
+    .btn-topi {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-topi:after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+    
+    .btn-topi:focus:not(:active)::after {
+      animation: ripple 1s ease-out;
+    }
+    
+    @keyframes ripple {
+      0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(20, 20);
+        opacity: 0;
+      }
     }
   </style>
 </head>
 
-<body class="bg-gray-200 flex flex-col min-h-screen">
-  <main class="flex-grow flex items-center justify-center p-4">
-    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl text-center max-w-md w-full">
-      <img 
-        src="https://cdn.brandfetch.io/idQpqgVquN/w/122/h/47/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B" 
-        alt="Logo Topitop"
-        class="max-w-[180px] mx-auto mb-4"
-      />
-      <p class="text-black text-lg mt-2 mb-8">
-        Tu destino para la moda.
-      </p>
-      <div class="space-y-4">
-        <a href="/login" class="bg-red-700 hover:bg-red-800 text-white font-semibold py-3 rounded-xl block w-full transition transform hover:scale-105">
-          Iniciar Sesión
+<body class="relative min-h-screen">
+  <!-- Fondo decorativo -->
+  <div class="absolute inset-0 bg-pattern z-0"></div>
+  
+  <!-- Elementos flotantes decorativos -->
+  <div class="absolute top-10 left-10 w-24 h-24 bg-topi-red/10 rounded-full animate-float hidden md:block"></div>
+  <div class="absolute bottom-20 right-10 w-32 h-32 bg-topi-gold/10 rounded-full animate-float hidden md:block" style="animation-delay: 1s"></div>
+  <div class="absolute top-1/3 right-1/4 w-16 h-16 bg-topi-red/5 rounded-full animate-float hidden md:block" style="animation-delay: 2s"></div>
+  
+  <main class="flex-grow flex items-center justify-center p-4 min-h-[80vh] relative z-10">
+    <div class="glass-effect p-8 md:p-12 rounded-3xl shadow-2xl text-center max-w-lg w-full border border-white/30">
+      <!-- Logo y título -->
+      <div class="mb-8">
+        <div class="relative inline-block">
+          <img 
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZ9IDQ2g4phfinrX4hYgmA7zPdoqViG5aaqQ&s" 
+            alt="Logo Topitop"
+            class="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-white shadow-lg fashion-icon"
+          />
+          <div class="absolute -top-2 -right-2 w-10 h-10 bg-topi-gold rounded-full flex items-center justify-center">
+            <i class="bi bi-star-fill text-white text-sm"></i>
+          </div>
+        </div>
+        
+        <p class="text-gray-600 text-lg font-medium mb-2">
+          Tu destino para la moda
+        </p>
+        
+        <div class="inline-flex items-center justify-center space-x-2 text-sm text-gray-500 bg-topi-cream px-3 py-1 rounded-full">
+          <i class="bi bi-heart-fill text-topi-red"></i>
+          <span>Estilo • Calidad • Elegancia</span>
+          <i class="bi bi-tag-fill text-topi-gold"></i>
+        </div>
+      </div>
+      
+      <!-- Botones principales -->
+      <div class="space-y-4 mb-8">
+        <a href="/login" class="btn-topi bg-gradient-to-r from-topi-red to-topi-red-dark hover:from-red-700 hover:to-red-800 text-white font-bold py-4 px-6 rounded-xl block w-full text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-center justify-center">
+            <i class="bi bi-box-arrow-in-right mr-3 text-xl"></i>
+            <span>Iniciar Sesión</span>
+          </div>
         </a>
+        
         <a href="/productos-publicos" 
-           class="text-gray-700 border border-gray-400 hover:bg-gray-100 font-medium py-2 rounded-xl block w-full transition transform hover:scale-105">
-          Ver Productos
+           class="btn-topi glass-effect text-gray-800 border-2 border-gray-200 hover:border-topi-red hover:bg-white font-semibold py-4 px-6 rounded-xl block w-full text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-center justify-center">
+            <i class="bi bi-bag-check mr-3 text-xl"></i>
+            <span>Explorar Productos</span>
+          </div>
         </a>
+      </div>
+      
+      <!-- Estadísticas rápidas -->
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="text-center p-3 bg-white/50 rounded-lg">
+          <div class="text-2xl font-bold text-topi-red">500+</div>
+          <div class="text-xs text-gray-600 font-medium">Productos</div>
+        </div>
+        <div class="text-center p-3 bg-white/50 rounded-lg">
+          <div class="text-2xl font-bold text-topi-red">4.8</div>
+          <div class="text-xs text-gray-600 font-medium">Valoración</div>
+        </div>
+        <div class="text-center p-3 bg-white/50 rounded-lg">
+          <div class="text-2xl font-bold text-topi-red">24/7</div>
+          <div class="text-xs text-gray-600 font-medium">Soporte</div>
+        </div>
+      </div>
+      
+      <!-- Iconos de moda -->
+      <div class="flex justify-center space-x-6 text-gray-400 mb-4">
+        <i class="bi bi-t-shirt fashion-icon text-2xl hover:text-topi-red transition-colors"></i>
+        <i class="bi bi-bag fashion-icon text-2xl hover:text-topi-red transition-colors"></i>
+        <i class="bi bi-gem fashion-icon text-2xl hover:text-topi-red transition-colors"></i>
+        <i class="bi bi-watch fashion-icon text-2xl hover:text-topi-red transition-colors"></i>
+        <i class="bi bi-sunglasses fashion-icon text-2xl hover:text-topi-red transition-colors"></i>
       </div>
     </div>
   </main>
-<footer class="bg-white border-t border-gray-200 text-gray-700 text-sm mt-16">
-  <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Topitop</h5>
-      <p class="text-sm leading-relaxed">Ropa de moda para toda la familia con estilo, comodidad y calidad.</p>
-    </div>
+  
+  <!-- Footer -->
+  <!-- Footer -->
+  <footer class="relative z-10 bg-gradient-to-b from-white to-gray-50 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Columna 1: Brand -->
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="w-8 h-8 bg-topi-red rounded-lg flex items-center justify-center mr-2">
+              <i class="bi bi-shop text-white text-lg"></i>
+            </div>
+            <h5 class="text-xl font-bold text-gray-900">Topitop</h5>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            Ropa de moda para toda la familia con estilo, comodidad y calidad. Tu destino favorito para las últimas tendencias.
+          </p>
+          <div class="flex space-x-3">
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-topi-red rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-facebook-f text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-pink-500 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-instagram text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-400 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-twitter text-gray-600 group-hover:text-white"></i>
+            </a>
+          </div>
+        </div>
 
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Enlaces útiles</h5>
-      <ul class="space-y-2">
-        <li><a href="/" class="hover:underline">Inicio</a></li>
-        <li><a href="/productos-publicos" class="hover:underline">Productos</a></li>
-        <li><a href="/registro" class="hover:underline">Registrarse</a></li>
-      </ul>
-    </div>
+        <!-- Columna 2: Enlaces -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-3 flex items-center">
+            <i class="bi bi-link-45deg mr-2 text-topi-red"></i>
+            Enlaces útiles
+          </h5>
+          <ul class="space-y-2">
+            <li>
+              <a href="/" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-house-door text-sm"></i>
+                <span>Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="/productos-publicos" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-bag text-sm"></i>
+                <span>Productos</span>
+              </a>
+            </li>
+            <li>
+              <a href="/registro" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-person-plus text-sm"></i>
+                <span>Registrarse</span>
+              </a>
+            </li>
+          </ul>
+        </div>
 
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Contáctanos</h5>
-      <ul class="space-y-2">
-        <li>📍 Av. Cutervo 123, Ica, Perú</li>
-        <li>📞 +51 987 654 321</li>
-        <li>✉️ soporte_ica@topitop.com</li>
-      </ul>
-    </div>
+        <!-- Columna 3: Contacto -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-chat-dots mr-2 text-topi-red"></i>
+            Contáctanos
+          </h5>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="bi bi-geo-alt text-topi-red mr-3 mt-1"></i>
+              <span class="text-gray-600 text-sm">Av. Cutervo 123, Ica, Perú</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-telephone text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">+51 987 654 321</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-envelope text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">soporte_ica@topitop.com</span>
+            </li>
+          </ul>
+        </div>
 
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Síguenos</h5>
-      <div class="flex space-x-4">
-        <a href="#" class="hover:text-blue-500"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" class="hover:text-pink-500"><i class="fab fa-instagram"></i></a>
-        <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
+        <!-- Columna 4: Newsletter -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-bell mr-2 text-topi-red"></i>
+            Novedades
+          </h5>
+          <p class="text-sm text-gray-600 mb-3">
+            Suscríbete para recibir ofertas exclusivas y nuevas colecciones.
+          </p>
+          <div class="flex">
+            <input type="email" placeholder="Tu email" class="flex-grow px-3 py-2 border border-gray-300 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-topi-red focus:border-transparent">
+            <button class="bg-topi-red hover:bg-red-700 text-white px-4 rounded-r-lg transition-colors">
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Línea divisoria y copyright -->
+      <div class="border-t border-gray-200 mt-10 pt-6">
+        <div class="text-center">
+          <p class="text-gray-500 text-sm">
+            © 2025 Topitop. Todos los derechos reservados.
+          </p>
+        </div>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <div class="text-center text-gray-500 text-xs py-4 border-t border-gray-200">
-    © 2025 Topitop. Todos los derechos reservados.
-  </div>
-</footer>
-
-
+  <script>
+    // Efecto de carga suave
+    document.addEventListener('DOMContentLoaded', function() {
+      // Efecto de aparición gradual
+      const mainContent = document.querySelector('main > div');
+      mainContent.style.opacity = '0';
+      mainContent.style.transform = 'translateY(20px)';
+      
+      setTimeout(() => {
+        mainContent.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        mainContent.style.opacity = '1';
+        mainContent.style.transform = 'translateY(0)';
+      }, 100);
+      
+      // Efecto hover para botones
+      const buttons = document.querySelectorAll('.btn-topi');
+      buttons.forEach(button => {
+        button.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-4px)';
+        });
+        
+        button.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+        });
+      });
+    });
+  </script>
 </body>
 </html>

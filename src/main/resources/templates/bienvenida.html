@@ -5,356 +5,135 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Topitop - Bienvenida</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'topi-red': '#e11d48',
+                        'topi-red-dark': '#be123c',
+                        'topi-gold': '#fbbf24',
+                        'topi-cream': '#fef3c7',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* Base Styles: Dark Background and Inter Font */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #e0e0e0; /* Very dark background */
-            color: #e0e0e0; /* Light text for high contrast */
-            display: flex;
-            flex-direction: column;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
             min-height: 100vh;
-            position: relative; /* Needed for background animations */
-            overflow-x: hidden; /* Prevent horizontal scroll */
-            margin: 0;
         }
-
-        /* Gradient for Logos and Primary Buttons (Green Theme) */
-        .gradient-green {
-            background-image: linear-gradient(to right, #10B981, #059669); /* Emerald Green to Dark Green */
+        
+        .bg-pattern {
+            background-image: radial-gradient(#e11d48 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            opacity: 0.03;
         }
-        .text-gradient-green {
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            background-image: linear-gradient(to right, #10B981, #059669);
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(225, 29, 72, 0.1);
         }
-
-        /* Card Shadows for Depth in Dark Theme */
-        .card-shadow {
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.35);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card-shadow:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
-        }
-    
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: .7; }
-        }
-
-        /* Carousel */
-        .carousel-container {
-            position: relative;
-            overflow: hidden;
-            border-radius: 1rem; /* rounded-2xl */
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* shadow-2xl */
-            background-color: #242424; /* bg-white (now dark) */
-            margin-left: auto;
-            margin-right: auto;
-            max-width: 100%;
-            margin-top: -60px; /* Adjusted to fit the carousel correctly */
-        }
-        .carousel-slide {
-            display: none;
-            transition: opacity 1s ease-in-out;
-        }
-        .carousel-slide.active {
-            display: block;
-            animation: fadeIn 1s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        .carousel-slide img {
-            width: 100%;
-            height: 20rem; /* h-72 */
-            object-fit: cover;
-            object-position: center;
-        }
-        @media (min-width: 768px) {
-            .carousel-slide img {
-                height: 24rem; /* md:h-96 */
-            }
-        }
-        .carousel-nav {
-            position: absolute;
-            bottom: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-        }
-        .carousel-dot {
-            height: 12px;
-            width: 12px;
-            border-radius: 9999px; /* rounded-full */
-            background-color: rgba(255, 255, 255, 0.4); /* Lighter for contrast on dark */
-            cursor: pointer;
-            border: 2px solid white;
-            transition: background-color 0.3s;
-        }
-        .carousel-dot.active {
-            background-color: #10B981; /* Green active dot */
-        }
-
-        /* Product Section */
-        main {
-            flex-grow: 1;
-            padding: 1rem;
-        }
-        main h2 {
-            font-size: 2rem; /* text-3xl */
-            font-weight: 600; /* font-semibold */
-            color: #f5f5f5; /* text-gray-800 (now light) */
-            margin-bottom: 1.5rem; /* mb-6 */
-        }
-        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-        .sm\:grid-cols-2 {
-            @media (min-width: 640px) {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-        .lg\:grid-cols-3 {
-            @media (min-width: 1024px) {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-        }
-        .xl\:grid-cols-4 {
-            @media (min-width: 1280px) {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-            }
-        }
-        .gap-6 { gap: 1.5rem; }
-
+        
         .product-card {
-            background-color: #242424; /* bg-white (now dark) */
-            border-radius: 1rem; /* rounded-2xl */
-            overflow: hidden;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); /* card-shadow adjusted */
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.05);
         }
+        
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6); /* hover:shadow-xl adjusted */
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(225, 29, 72, 0.15);
+            border-color: rgba(225, 29, 72, 0.2);
         }
-        .product-card img {
-            width: 100%;
-            height: 12rem; /* h-48 */
-            object-fit: cover;
-            object-position: center;
-        }
-        .product-card .p-5 {
-            padding: 1.25rem;
-        }
-        .product-card h3 {
-            font-size: 1.25rem; /* text-xl */
-            font-weight: 600; /* font-semibold */
-            color: #f5f5f5; /* text-gray-800 (now light) */
-            margin-bottom: 0.5rem; /* mb-2 */
-        }
-        .product-card .text-red-500 {
-            color: #EF4444; /* text-red-500 */
-            font-weight: 700; /* font-bold */
-            font-size: 1.125rem; /* text-lg */
-            margin-right: 0.5rem; /* mr-2 */
-        }
-        .product-card .line-through {
-            text-decoration: line-through;
-            color: #a0a0a0; /* text-gray-500 (now light gray) */
-            font-size: 0.875rem; /* text-sm */
-        }
-        .product-card .bg-red-100 {
-            background-color: #3d1c1c; /* Darker red-100 */
-            color: #fca5a5; /* Lighter text for red-800 */
-            font-size: 0.75rem; /* text-xs */
-            font-weight: 600; /* font-semibold */
-            padding: 0.125rem 0.625rem; /* px-2.5 py-0.5 */
-            border-radius: 9999px; /* rounded-full */
-        }
-        .product-card p.text-gray-600 {
-            color: #c0c0c0; /* text-gray-600 (now light gray) */
-            font-size: 0.875rem; /* text-sm */
-        }
-        .product-card .inline-block {
-            display: inline-block;
-        }
-        .product-card .bg-blue-500 {
-            background-color: #10B981; /* Blue-500 (now green) */
-            color: white;
-            font-weight: 700; /* font-bold */
-            padding: 0.5rem 1rem; /* py-2 px-4 */
-            border-radius: 0.75rem; /* rounded-xl */
-            transition: all 0.3s ease; /* transition duration-300 ease-in-out */
-            transform: scale(1); /* transform hover:scale-105 */
-        }
-        .product-card .bg-blue-500:hover {
-            background-color: #059669; /* hover:bg-blue-600 (darker green) */
-            transform: scale(1.05); /* hover:scale-105 */
-        }
-
-        /* Modal Details */
-        .modal {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.7); /* Darker overlay */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 50;
-            display: none; /* hidden */
-        }
-        .modal.flex {
-            display: flex; /* Show when active */
-        }
-        .modal-content {
-            background-color: #242424; /* bg-white (now dark) */
-            border-radius: 0.5rem; /* rounded-lg */
-            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5); /* shadow-xl adjusted */
-            padding: 1.5rem; /* p-6 */
-            max-width: 28rem; /* max-w-md */
-            width: 90%;
+        
+        .btn-purchase {
+            transition: all 0.3s ease;
             position: relative;
+            overflow: hidden;
         }
-        .modal-content button {
+        
+        .btn-purchase::after {
+            content: '';
             position: absolute;
-            top: 0.5rem; /* top-2 */
-            right: 0.75rem; /* right-3 */
-            color: #a0a0a0; /* text-gray-600 */
-            font-size: 1.125rem; /* text-lg */
-            transition: color 0.3s ease;
-        }
-        .modal-content button:hover {
-            color: #EF4444; /* hover:text-red-500 */
-        }
-        .modal-content img {
-            width: 100%;
-            height: 12rem; /* h-48 */
-            object-fit: cover;
-            border-radius: 0.25rem; /* rounded */
-            margin-bottom: 1rem; /* mb-4 */
-        }
-        .modal-content h2 {
-            font-size: 1.5rem; /* text-2xl */
-            font-weight: 700; /* font-bold */
-            margin-bottom: 0.5rem; /* mb-2 */
-            color: #f5f5f5; /* text-gray-800 */
-        }
-        .modal-content p {
-            color: #c0c0c0; /* text-gray-700 */
-            margin-bottom: 0.5rem; /* mb-2 */
-        }
-        .modal-content p strong {
-            color: #e0e0e0;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #1f1f1f; /* bg-gray-800 (now darker) */
-            color: #e0e0e0; /* white (now light gray) */
-            padding-top: 2.5rem; /* pt-10 */
-            padding-bottom: 1.5rem; /* pb-6 */
-            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.4); /* Adjusted shadow */
-        }
-        footer .container {
-            max-width: 1200px;
-            margin-left: auto;
-            margin-right: auto;
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
-        footer h3 {
-            font-size: 1.25rem; /* text-xl */
-            font-weight: 700; /* font-bold */
-            margin-bottom: 1rem; /* mb-4 */
-            color: #10B981; /* text-red-400 (now green) */
-        }
-        footer p {
-            margin-bottom: 0.5rem; /* mb-2 */
-        }
-        footer .text-red-400 {
-            color: #10B981; /* text-red-400 (now green) */
-        }
-        footer a {
-            color: #a0a0a0; /* white (now light gray) */
-            transition: color 0.3s;
-        }
-        footer a:hover {
-            color: #059669; /* hover:text-red-400 (darker green) */
-        }
-        footer .flex.space-x-4 a {
-            font-size: 1.5rem; /* text-2xl */
-        }
-        footer .border-t {
-            border-top: 1px solid #333333; /* border-gray-700 */
-            margin-top: 2rem; /* mt-8 */
-            padding-top: 1.5rem; /* pt-6 */
-            text-align: center;
-            font-size: 0.875rem; /* text-sm */
-            color: #a0a0a0; /* text-gray-400 */
-        }
-        footer .bi-heart-fill {
-            color: #EF4444; /* text-red-400 */
-        }
-
-        /* --- Animations for Background and Decorative Elements (Pure CSS) --- */
-
-        /* Stars Background (subtle "space" effect) */
-        .star {
-            position: absolute;
-            background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
             border-radius: 50%;
-            opacity: 0;
-            pointer-events: none;
-            animation: twinkle 3s linear infinite, fadeOut 3s forwards;
-            z-index: 0; /* Ensure they are in the background */
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
         }
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.7; transform: scale(1); }
-            50% { opacity: 0.3; transform: scale(1.2); }
+        
+        .btn-purchase:hover::after {
+            width: 300px;
+            height: 300px;
         }
-        @keyframes fadeOut {
-            0% { opacity: 0; transform: scale(0.5); }
-            10% { opacity: 0.8; transform: scale(1); }
-            90% { opacity: 0.8; transform: scale(1); }
-            100% { opacity: 0; transform: scale(0.5); }
+        
+        /* Badge de oferta - CORREGIDO */
+        .badge-offer {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            color: white;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+            z-index: 20;
+            animation: pulse 2s infinite;
         }
-
-        /* Floating Emojis (add a touch of professional fun) */
-        .floating-emoji {
-            position: fixed;
-            font-size: 2.8em; /* Slightly larger size */
-            opacity: 0.7; /* More subtle */
-            pointer-events: none;
-            animation: floatAndFade 12s ease-out forwards; /* Longer duration for smoothness */
-            z-index: 5; /* Above stars, below main content */
-            text-shadow: 0 0 8px rgba(0, 0, 0, 0.4); /* Small shadow for pop */
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
-        @keyframes floatAndFade {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.7;
-            }
-            80% {
-                opacity: 0.7;
-            }
-            100% {
-                transform: translateY(-110vh) translateX(var(--end-x)) rotate(var(--end-rotate)); /* Exit completely out of view */
-                opacity: 0;
-            }
+        
+        .header-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
         }
-
+        
+        .modal-glass {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Carrusel original restaurado */
         .carousel-open:checked + .carousel-item {
             position: static;
             opacity: 100;
@@ -386,91 +165,109 @@
         #carousel-1:checked ~ .control-1 ~ .carousel-indicators li:nth-child(1) .carousel-bullet,
         #carousel-2:checked ~ .control-2 ~ .carousel-indicators li:nth-child(2) .carousel-bullet,
         #carousel-3:checked ~ .control-3 ~ .carousel-indicators li:nth-child(3) .carousel-bullet {
-            color: #660101;
-            /*Set to match the Tailwind colour you want the active one to be */
+            color: #e11d48;
         }
     </style>
 </head>
-<body class="flex flex-col min-h-screen">
-  <header>
-    <div class="w-full max-w-7xl mx-auto py-3">
-    <div class="flex justify-between gap-8 items-center">
-      <div>
-        <a href="/bienvenida">
-          <img src="https://cdn.brandfetch.io/idQpqgVquN/w/122/h/47/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B" 
-               alt="Topitop logo" 
-               class="h-8 hover:opacity-90 transition duration-300" />
-        </a>
-      </div>
-      
-      <div class="flex items-center gap-8">
-        <nav class="hidden lg:flex gap-8 text-black text-base">
-          <a href="/bienvenida" class="hover:underline text-black">Inicio</a>
-          <a href="/nosotros" class="hover:underline text-black">Nosotros</a>
-          <a href="/productos" class="hover:underline text-black">Productos</a>
-        </nav>
-
-        <span class="hidden lg:block text-black">|</span>
-
-        <div class="flex gap-4 items-center relative">
-          <a href="/carrito" class="relative" title="Ver Carrito">
-            <i class="flex items-center justify-center bg-black text-white rounded-full w-[35px] h-[35px] bi bi-bag"></i>
-            <span th:if="${carritoCount > 0}"
-                  th:text="${carritoCount}"
-                  class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
-            </span>
+<body class="text-gray-900">
+  
+  <!-- Fondo decorativo -->
+  <div class="fixed inset-0 bg-pattern z-0"></div>
+  
+  <!-- Header -->
+  <header class="sticky top-0 z-50 header-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        
+        <!-- Logo -->
+        <div>
+          <a href="/bienvenida" class="flex items-center gap-3">
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <img src="https://topitop.vtexassets.com/arquivos/logo-header-black.svg" 
+                     alt="Topitop logo" 
+                     class="h-9 hover:opacity-90 transition duration-300"/>
+              </div>
+            </div>
           </a>
-          <div class="relative">
-            <button id="userDropdown" class="flex items-center justify-center w-[35px] h-[35px] bg-blue-600 hover:bg-blue-700 text-white rounded-full transition duration-200" title="Menú de Usuario">
-              <i class="bi bi-person text-lg"></i>
-            </button>
-            <div id="dropdownMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 hidden">
-              <a href="/cliente/historial-boletas" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                📋 Historial de Boletas
-              </a>
-              <hr class="my-1">
-              <a href="/logout" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                🚪 Cerrar Sesión
-              </a>
+        </div>
+        
+        <!-- Navegación -->
+        <nav class="hidden lg:flex items-center gap-8 text-gray-700">
+          <a href="/bienvenida" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2 text-topi-red border-b-2 border-topi-red pb-1">
+            <i class="bi bi-house-door"></i>
+            <span>Inicio</span>
+          </a>
+          <a href="/nosotros" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-info-circle"></i>
+            <span>Nosotros</span>
+          </a>
+          <a href="/productos" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-bag"></i>
+            <span>Productos</span>
+          </a>
+          
+          <span class="text-gray-300">|</span>
+          
+          <!-- Carrito y usuario -->
+          <div class="flex items-center gap-4">
+            <a href="/carrito" class="relative" title="Ver Carrito">
+              <div class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors">
+                <i class="bi bi-bag text-gray-700"></i>
+                <span th:if="${carritoCount > 0}"
+                      th:text="${carritoCount}"
+                      class="absolute -top-1 -right-1 bg-topi-red text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
+                </span>
+              </div>
+            </a>
+            
+            <div class="relative">
+              <button id="userDropdown" class="w-10 h-10 bg-gradient-to-r from-topi-red to-topi-red-dark hover:from-red-700 hover:to-red-800 text-white rounded-full flex items-center justify-center transition-all shadow-lg" title="Menú de Usuario">
+                <i class="bi bi-person text-lg"></i>
+              </button>
+              <div id="dropdownMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-2xl py-2 z-50 hidden border border-gray-100">
+                <a href="/cliente/historial-boletas" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="bi bi-receipt text-topi-red"></i>
+                  <span>Historial de Boletas</span>
+                </a>
+                <div class="border-t border-gray-100 my-1"></div>
+                <a href="/logout" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="bi bi-box-arrow-right text-topi-red"></i>
+                  <span>Cerrar Sesión</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        </nav>
+        
+        <!-- Menú móvil -->
+        <button class="lg:hidden text-gray-700">
+          <i class="bi bi-list text-2xl"></i>
+        </button>
       </div>
     </div>
-  </div>
+  </header>
 
-    <div class="carousel relative container mx-auto" style="max-width:100%;">
+  <!-- Carrusel Original Funcional -->
+  <div class="carousel relative container mx-auto" style="max-width:100%;">
         <div class="carousel-inner relative overflow-hidden w-100">
             <!--Slide 1-->
             <input class="carousel-open" type="radio" id="carousel-1" name="carousel" aria-hidden="true" hidden="" checked="checked">
             <div class="carousel-item absolute opacity-0" style="height:80vh;">
-                <div class="block h-full w-full mx-auto flex pt-6 md:pt-0 md:items-center bg-cover bg-center" style="background-image: url('https://scontent.fpio4-1.fna.fbcdn.net/v/t39.30808-6/298869197_5646313972079150_1331177590003813619_n.png?_nc_cat=110&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=0g0EIhDv6JsQ7kNvwGzDxhm&_nc_oc=AdkZ3duXXzS84SPmuJB3m7WsyISKXCFMlrG2nYpDtQVyHK_d1zBYJwebLo1Ds9UD07R13K_GPQCVqPSplth3CqKL&_nc_zt=23&_nc_ht=scontent.fpio4-1.fna&_nc_gid=50GLiwFqmBYZAhtzEDmwTw&oh=00_AfN9omnlHuZy7Ks7CClMzwjn8gIzxi5FcztsyMHE7RMijA&oe=686BC83A');">
-                    <div class="container mx-auto">
-                        <div class="flex flex-col w-full lg:w-1/2 md:ml-16 items-center md:items-start px-6 tracking-wide">
-                            <p class="text-black text-2xl my-4"></p>
-                            <a class="text-xl inline-block no-underline border-b border-gray-600 leading-relaxed hover:text-black hover:border-black" href="#"></a>
-                        </div>
-                    </div>
+                <div class="block h-full w-full mx-auto flex pt-6 md:pt-0 md:items-center bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/rd-gg-dl/ABS2GSnrJ9s1f6wPAjrio99aqlhkyRJccYhFGlSy450NUhbj18-TYxQ2HK84LqxF3NN6nBZ8yF0JMXD5LxmQpzNyuSyfdDv-ScbgAmpznxRB7bbyKBSQmD4GvpWbf01kvtV3lmyrnU2V5torf3YecdMVKdHDJMg6TV4lIn7UH1vY0B2C-gb2b3dz2K1BFy_yY_7YmHF325v4LfRgAQXnKPtC0_NQU3w6xm8bjtTtn3QmT8fiC8_VRcFiOvMpRXOaDJzoMLCuUfWVIV6QJm_wSAY5lTaKQ8HfTm5y_X_iTWKiCx9IA3Rg4Jb-BYBAIIQfroOoDkB5nQMeA4Vej7dRdP2QfvHahh_yYLNBGruHi3uER1Pjr59bnxoCFcgROSEzZNmJvJk8vdYtchKwHt6DdQVy3KWHfe6BcZ7X2ErkcLM0qiFYaha_T6P_W1Kx8rnam576hmuPyteYM9HcK-28pgHVYlUKAKcC3t1CBmILQPTTo6MNmB7sy-LHckuWx1ZLifFdNKpa0SjOH2fjWo4wx6XqeVfJLtDUa7ZyVIrypxJ2u8_SgRfCHcfcem9xwrEf0cAvmEo9OYs7U0S95CsE9kJCzLaT7mhG4BoWngWSSVlOLEB1tz_iezi9azHFQbjjNGkzGWdVn88q0dDG1BJjcoGJhbV6FzMcr6ue_pblKGAIO-hRKOAz2ix0FbDUoqeyNsZ2FFSOgS4Qsy4E-vc3BNFxTPm7zwXnr3rPamoxeIZ5yWhOGuM8TfG99WY1eyvZlvNT6ezeL0uRaZJGs0QCqavx1_delO0gkaHoht3w9-XQQTjH6St32XJiRESqJxTw1Rj2192Jmamw0tC5onL9GNMaW6UhAyokPAylnY5rJ3lyH1mIM9cvVsrnm222RNCusbYmSJgSPjLW5wIyjodkQWnXm7KHiIBDg2a-vJYzAGMIG_vW3mCIR-EVGRxukIXwVP86h_lKM1WdPLanATXGRIVFespJZ9zL0B0uRWsEsnQddS1DnZW3L_Zh7gC5UXx9fmJan0-DgmbN-5NC98U8BHKYnb6VT3P49yKVq6fcph4oaGKF7_JnU9bu6_xmzLgqEOalXrLctmTSEAhKGJl58lyQe6UQ-jXRa8_PgrhSFK_6pdcs03WNpM7NL3NkvnizWvbldreJP2mI0aHoLvfOa_8HzBfBZGJgkfgiM4uUl5-2HKmwb0Ox1BB4igiDlLlrXDCs6As4vqihjEpS-Zbx0WG4VLGjspmiSr7drr5Ythw6vP-kqvPIJ9jtb5R7623wIcaghnCrmgzd8HtcOzIIMc814dQezSVz-pAYrJouk52cAOvHByh0CsAR5fjDU3qVj-sig3bC-GlkN-0=s1024-rj?authuser=1');">
                 </div>
             </div>
-            <label for="carousel-3" class="prev control-1 w-10 h-10 ml-2 md:ml-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900 leading-tight text-center z-10 inset-y-0 left-0 my-auto">‹</label>
-            <label for="carousel-2" class="next control-1 w-10 h-10 mr-2 md:mr-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900 leading-tight text-center z-10 inset-y-0 right-0 my-auto">›</label>
+            <label for="carousel-3" class="prev control-1 w-12 h-12 ml-2 md:ml-5 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-gray-900 rounded-full bg-white/20 hover:bg-white leading-tight text-center z-10 inset-y-0 left-0 my-auto flex items-center justify-center">‹</label>
+            <label for="carousel-2" class="next control-1 w-12 h-12 mr-2 md:mr-5 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-gray-900 rounded-full bg-white/20 hover:bg-white leading-tight text-center z-10 inset-y-0 right-0 my-auto flex items-center justify-center">›</label>
 
             <!--Slide 2-->
             <input class="carousel-open" type="radio" id="carousel-2" name="carousel" aria-hidden="true" hidden="">
             <div class="carousel-item absolute opacity-0 bg-cover bg-right" style="height:80vh;">
                 <div class="block h-full w-full mx-auto flex pt-6 md:pt-0 md:items-center bg-cover bg-right" style="background-image: url('https://images.catalogium.com/pe/ctg/7751/2.webp');">
-                    <div class="container mx-auto">
-                        <div class="flex flex-col w-full lg:w-1/2 md:ml-16 items-center md:items-start px-6 tracking-wide">
-                            <p class="text-black text-2xl my-4"></p>
-                            <a class="text-xl inline-block no-underline border-b border-gray-600 leading-relaxed hover:text-black hover:border-black" href="#"></a>
-                        </div>
-                    </div>
-
                 </div>
             </div>
-            <label for="carousel-1" class="prev control-2 w-10 h-10 ml-2 md:ml-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900  leading-tight text-center z-10 inset-y-0 left-0 my-auto">‹</label>
-            <label for="carousel-3" class="next control-2 w-10 h-10 mr-2 md:mr-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900  leading-tight text-center z-10 inset-y-0 right-0 my-auto">›</label>
+            <label for="carousel-1" class="prev control-2 w-12 h-12 ml-2 md:ml-5 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-gray-900 rounded-full bg-white/20 hover:bg-white leading-tight text-center z-10 inset-y-0 left-0 my-auto flex items-center justify-center">‹</label>
+            <label for="carousel-3" class="next control-2 w-12 h-12 mr-2 md:mr-5 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-gray-900 rounded-full bg-white/20 hover:bg-white leading-tight text-center z-10 inset-y-0 right-0 my-auto flex items-center justify-center">›</label>
 
             <!--Slide 3-->
             <input class="carousel-open" type="radio" id="carousel-3" name="carousel" aria-hidden="true" hidden="">
@@ -479,205 +276,854 @@
 
                     <div class="container mx-auto">
                         <div class="flex flex-col w-full lg:w-1/2 md:ml-16 items-center md:items-start px-6 tracking-wide">
-                            <p class="text-black text-2xl my-4"></p>
-                            <a class="text-xl inline-block no-underline border-b border-gray-600 leading-relaxed hover:text-black hover:border-black" href="#"></a>
+                            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Moda para Toda la Familia</h1>
+                            <p class="text-xl text-white/90 mb-6">Estilo, calidad y comodidad</p>
+                            <a href="/productos" class="bg-gradient-to-r from-topi-red to-topi-red-dark hover:from-red-700 hover:to-red-800 text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg transition-all duration-300 inline-flex items-center gap-2">
+                                <i class="bi bi-people"></i>
+                                Explorar Catálogo
+                            </a>
                         </div>
                     </div>
 
                 </div>
             </div>
-            <label for="carousel-2" class="prev control-3 w-10 h-10 ml-2 md:ml-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900  leading-tight text-center z-10 inset-y-0 left-0 my-auto">‹</label>
-            <label for="carousel-1" class="next control-3 w-10 h-10 mr-2 md:mr-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900  leading-tight text-center z-10 inset-y-0 right-0 my-auto">›</label>
+            <label for="carousel-2" class="prev control-3 w-12 h-12 ml-2 md:ml-5 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-gray-900 rounded-full bg-white/20 hover:bg-white leading-tight text-center z-10 inset-y-0 left-0 my-auto flex items-center justify-center">‹</label>
+            <label for="carousel-1" class="next control-3 w-12 h-12 mr-2 md:mr-5 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-gray-900 rounded-full bg-white/20 hover:bg-white leading-tight text-center z-10 inset-y-0 right-0 my-auto flex items-center justify-center">›</label>
 
             <!-- Add additional indicators for each slide-->
             <ol class="carousel-indicators">
                 <li class="inline-block mr-3">
-                    <label for="carousel-1" class="carousel-bullet cursor-pointer block text-4xl text-gray-400 hover:text-gray-900">•</label>
+                    <label for="carousel-1" class="carousel-bullet cursor-pointer block text-4xl text-white hover:text-gray-300">•</label>
                 </li>
                 <li class="inline-block mr-3">
-                    <label for="carousel-2" class="carousel-bullet cursor-pointer block text-4xl text-gray-400 hover:text-gray-900">•</label>
+                    <label for="carousel-2" class="carousel-bullet cursor-pointer block text-4xl text-white hover:text-gray-300">•</label>
                 </li>
                 <li class="inline-block mr-3">
-                    <label for="carousel-3" class="carousel-bullet cursor-pointer block text-4xl text-gray-400 hover:text-gray-900">•</label>
+                    <label for="carousel-3" class="carousel-bullet cursor-pointer block text-4xl text-white hover:text-gray-300">•</label>
                 </li>
             </ol>
         </div>
     </div>
-  </header>
 
-
-        <section class="mb-10">
-        <h2 class="text-3xl font-semibold text-center text-gray-800 mb-6 border-b border-gray-300 pb-2 tracking-tight mt-10">
-        <i class="fas fa-tags text-[#7a1a1a] mr-2"></i>
-        Productos en Oferta
-        </h2>
-
-        <div th:if="${#lists.isEmpty(productosEnOferta)}" class="text-center text-gray-600 text-lg py-5">
-            No hay productos en oferta actualmente.
+  <!-- Sección de productos en oferta -->
+  <main class="relative z-10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado de sección -->
+      <div class="text-center mb-12 animate-fade-in">
+        <div class="inline-flex items-center justify-center gap-3 mb-4">
+          <div class="w-12 h-12 bg-gradient-to-r from-topi-red/10 to-topi-gold/10 rounded-full flex items-center justify-center">
+            <i class="bi bi-tag-fill text-2xl text-topi-red"></i>
+          </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 px-6 lg:px-16">
-            <div th:each="producto : ${productosEnOferta}" 
-                 class="bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-100 max-w-xs w-full mx-auto transition-transform duration-300 hover:scale-[1.02]">
-              
-              <img th:src="${producto.imagenUrl != null and producto.imagenUrl != '' ? producto.imagenUrl : 'https://placehold.co/400x300/eeeeee/000000?text=Sin+Imagen'}"
-                   alt="Imagen del producto"
-                   class="w-full h-56 object-cover rounded-t-2xl" />
-              
-              <div class="p-4 space-y-2 text-left">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-sm font-medium text-gray-900 truncate" th:text="${producto.nombre}">Nombre</h3>
-                  <div class="text-sm text-gray-800 font-semibold">
-                    <span th:if="${producto.descuento > 0}" 
-                          class="text-red-600 font-semibold" 
-                          th:text="'S/' + ${#numbers.formatDecimal(producto.precio * (1 - producto.descuento/100), 1, 2)}">S/XX.XX</span>
-                    <span th:unless="${producto.descuento > 0}"
-                          th:text="'S/' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">S/XX.XX</span>
-                  </div>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+          Productos en <span class="text-topi-red">Oferta Especial</span>
+        </h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          Descubre nuestras mejores ofertas en moda para toda la familia. Calidad y estilo al mejor precio.
+        </p>
+      </div>
+
+      <!-- Productos -->
+      <div th:if="${#lists.isEmpty(productosEnOferta)}" 
+           class="text-center py-16 bg-white/50 rounded-3xl border border-gray-200">
+        <i class="bi bi-emoji-frown text-4xl text-gray-400 mb-4"></i>
+        <p class="text-lg text-gray-600">No hay productos en oferta actualmente.</p>
+        <p class="text-sm text-gray-500 mt-2">Pronto tendremos nuevas promociones para ti.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div th:each="producto : ${productosEnOferta}" 
+          class="product-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 animate-slide-in">
+        
+        <div class="relative h-64 overflow-hidden bg-gray-100">
+            <div th:if="${producto.descuento > 0}" class="badge-descuento absolute top-3 left-3 bg-red-600 text-white text-sm font-bold px-3 py-1 rounded-full shadow-md z-10" 
+                 th:text="${#numbers.formatDecimal(producto.descuento, 0, 0) + '% OFF'}">
+            </div>
+            
+            <img th:src="${producto.imagenUrl != null and producto.imagenUrl != '' ? producto.imagenUrl : 'https://placehold.co/400x300/eeeeee/000000?text=Producto'}"
+                 alt="Imagen del producto"
+                 class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" 
+                 onerror="this.src='https://placehold.co/400x300/eeeeee/000000?text=Producto'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            
+            <div class="absolute top-3 right-3 flex flex-col gap-1">
+                <span class="text-xs font-medium bg-white/90 text-gray-700 px-2 py-1 rounded-full shadow-sm">
+                    <i class="bi bi-tag mr-1"></i>
+                    <span th:text="${producto.categoria}"></span>
+                </span>
+                <span class="text-xs font-medium bg-white/90 text-gray-700 px-2 py-1 rounded-full shadow-sm">
+                    <i class="bi bi-person mr-1"></i>
+                    <span th:text="${producto.genero}"></span>
+                </span>
+            </div>
+        </div>
+        
+        <div class="p-5">
+            <h3 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2" th:text="${producto.nombre}">
+            </h3>
+            
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-sm text-gray-500">
+                    Talla: <span class="font-medium" th:text="${producto.talla}"></span>
+                </span>
+                <div th:classappend="${producto.stock > 0 ? 'text-green-600' : 'text-red-500'}"
+                     class="text-sm font-medium flex items-center gap-1">
+                    <i th:class="${producto.stock > 0 ? 'bi bi-check-circle' : 'bi bi-x-circle'}"></i>
+                    Stock: <span th:text="${producto.stock}"></span>
                 </div>
-
-                <p class="text-sm text-gray-500 leading-tight" th:text="${producto.categoria} + ' - ' + ${producto.genero} + ' - Talla: ' + ${producto.talla}">
-                  Categoría - Género - Talla
-                </p>
-
-                <div th:if="${producto.descuento > 0}" class="flex items-center gap-2 text-xs">
-                  <span class="line-through text-gray-400"
-                        th:text="'S/' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">S/XX.XX</span>
-                  <span class="bg-red-100 text-red-600 font-medium px-2 py-0.5 rounded-full"
-                        th:text="${#numbers.formatDecimal(producto.descuento, 0, 0) + '% OFF'}">20% OFF</span>
+            </div>
+            
+            <div class="mb-4">
+                <div th:if="${producto.descuento > 0}" class="flex items-center gap-2">
+                    <span class="text-xl font-bold text-topi-red" 
+                          th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio * (1 - producto.descuento/100), 1, 2)}">
+                    </span>
+                    <span class="text-sm text-gray-400 line-through"
+                          th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">
+                    </span>
                 </div>
+                <div th:unless="${producto.descuento > 0}">
+                    <span class="text-xl font-bold text-gray-900"
+                          th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">
+                    </span>
+                </div>
+            </div>
+            
+            <div class="flex flex-col gap-2">
+              
+                <button th:if="${producto.stock == 0}" 
+                        class="bg-gray-200 text-gray-500 font-medium py-3 rounded-xl text-sm cursor-not-allowed shadow-sm">
+                    <span class="flex items-center justify-center gap-2">
+                        <i class="bi bi-x-circle"></i>
+                        <span>Producto Agotado</span>
+                    </span>
+                </button>
 
-                <p class="text-xs font-medium mt-2"
-                   th:classappend="${producto.stock > 0 ? 'text-green-600' : 'text-red-500'}">
-                  Stock: <span th:text="${producto.stock}">0</span>
-                  <span th:if="${producto.stock == 0}" class="ml-1">(Agotado)</span>
-                </p>
+                <button onclick="showProductDetailsModal(this)"
+                        th:data-id="${producto.id}"
+                        th:data-nombre="${producto.nombre}"
+                        th:data-descripcion="${producto.descripcion}"
+                        th:data-categoria="${producto.categoria}"
+                        th:data-genero="${producto.genero}"
+                        th:data-talla="${producto.talla}"
+                        th:data-precio="${producto.precio}"
+                        th:data-descuento="${producto.descuento}"
+                        th:data-stock="${producto.stock}"
+                        th:data-imagenurl="${producto.imagenUrl != null and producto.imagenUrl != '' ? producto.imagenUrl : 'https://placehold.co/400x300/eeeeee/000000?text=Producto'}"
+                        th:data-tela="${producto.tela}"
+                        class="border-2 border-gray-300 hover:border-topi-red hover:text-topi-red text-gray-700 font-medium py-2.5 rounded-xl transition-all duration-300">
+                    <span class="flex items-center justify-center gap-2">
+                        <i class="bi bi-eye"></i>
+                        <span>Ver Detalles</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+      
+      <!-- NUEVAS SECCIONES AÑADIDAS -->
+      
+      <!-- Sección de Categorías Destacadas -->
+      <section class="mt-20 animate-fade-in">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+            Explora por <span class="text-topi-red">Categorías</span>
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Descubre nuestra amplia variedad de productos organizados por categorías
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Categoría 1: Ropa Deportiva -->
+           <a href="/productos" class="group relative overflow-hidden rounded-2xl bg-[url('https://www.shutterstock.com/image-photo/beautiful-young-happy-couple-sportswear-600nw-2483974275.jpg')] bg-cover bg-center p-8 text-white shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] flex flex-col justify-end min-h-[400px]">
+            <div class="absolute inset-0 bg-black/10"></div>
+            <div class="relative z-10">
+              <h3 class="text-2xl font-bold mb-2">Ropa Deportiva</h3>
+              <p class="text-white/90 mb-4">Rendimiento y comodidad para tu actividad física</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold">
+                Ver productos <i class="bi bi-arrow-right group-hover:translate-x-2 transition-transform"></i>
+              </span>
+            </div>
+          </a>
+          
+          <!-- Categoría 2: Ropa Casual -->
+           <a href="/productos" class="group relative overflow-hidden rounded-2xl bg-[url('https://img.freepik.com/fotos-premium/hombre-mujer-atractivos-ropa-casual-abrazandose-sonriendo-juntos-aislados-sobre-pared-colorida_171337-51332.jpg')] bg-cover bg-center p-8 text-white shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] flex flex-col justify-end min-h-[450px]">
+            <div class="absolute inset-0 bg-black/10"></div>
+            <div class="relative z-10">
+              <h3 class="text-2xl font-bold mb-2">Ropa Casual</h3>
+              <p class="text-white/90 mb-4">Estilo y comodidad para el día a día</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold">
+                Ver productos <i class="bi bi-arrow-right group-hover:translate-x-2 transition-transform"></i>
+              </span>
+            </div>
+          </a>
+          
+          <!-- Categoría 3: Ropa Formal -->
+           <a href="/productos" class="group relative overflow-hidden rounded-2xl bg-[url('https://img.freepik.com/foto-gratis/ninos-tiro-completo-posando-juntos_23-2149853383.jpg?semt=ais_hybrid&w=740&q=80')] bg-cover bg-center p-8 text-white shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] flex flex-col justify-end min-h-[400px]">
+            <div class="absolute inset-0 bg-black/10"></div>
+            <div class="relative z-10">
+              <h3 class="text-2xl font-bold mb-2">Ropa Infantil</h3>
+              <p class="text-white/90 mb-4">Comodidad y estilo para los más pequeñoss</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold">
+                Ver productos <i class="bi bi-arrow-right group-hover:translate-x-2 transition-transform"></i>
+              </span>
+            </div>
+          </a>
 
-                <div class="flex flex-col gap-2 mt-3">
-                  <button onclick="showProductDetailsModal(this)"
-                          th:data-id="${producto.id}"
-                          th:data-nombre="${producto.nombre}"
-                          th:data-descripcion="${producto.descripcion}"
-                          th:data-categoria="${producto.categoria}"
-                          th:data-genero="${producto.genero}"
-                          th:data-talla="${producto.talla}"
-                          th:data-precio="${producto.precio}"
-                          th:data-descuento="${producto.descuento}"
-                          th:data-stock="${producto.stock}"
-                          th:data-imagenurl="${producto.imagenUrl}"
-                          th:data-tela="${producto.tela}"
-                          class="bg-red-700 hover:bg-red-800 text-white font-medium py-1.5 rounded-lg text-sm transition">
-                    Ver más detalles
-                  </button>
+          <!-- Categoría 4: Accesorios -->
+           <a href="/productos" class="group relative overflow-hidden rounded-2xl bg-[url('https://img.freepik.com/fotos-premium/composicion-plana-accesorios-hombres-mujeres_274234-16447.jpg')] bg-cover bg-center p-8 text-white shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] flex flex-col justify-end min-h-[400px]">
+            <div class="absolute inset-0 bg-black/10"></div>
+            <div class="relative z-10">
+              <h3 class="text-2xl font-bold mb-2">Accesorios</h3>
+              <p class="text-white/90 mb-4">Complementa tu estilo con nuestros accesorios</p>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold">
+                Ver productos <i class="bi bi-arrow-right group-hover:translate-x-2 transition-transform"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+      
+      <!-- Sección de Beneficios -->
+      <section class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen mt-20 bg-white border-t border-b border-gray-200 py-16 md:py-24">
+        <div class="text-center mb-16 px-4 sm:px-6 lg:px-8">
+          <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight">
+             ¿Por qué elegir <span class="text-topi-red">Topitop</span>?
+          </h2>
+          <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto font-light">
+            Descubre todas las ventajas de comprar con nosotros.
+          </p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-gray-50 rounded-xl p-8 text-center shadow-lg transition-all duration-300 hover:shadow-xl hover:bg-white border-t-4 border-topi-red">
+              <div class="w-16 h-16 bg-topi-red/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="bi bi-award text-3xl text-topi-red"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-3">Calidad Superior</h3>
+              <p class="text-gray-600 font-light">Compromiso con materiales premium y la más alta manufactura.</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-8 text-center shadow-lg transition-all duration-300 hover:shadow-xl hover:bg-white border-t-4 border-blue-600">
+              <div class="w-16 h-16 bg-blue-600/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="bi bi-arrow-repeat text-3xl text-blue-600"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-3">Política de Cambio Flexible</h3>
+              <p class="text-gray-600 font-light">30 días para cambios y devoluciones, garantizando su satisfacción total.</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-8 text-center shadow-lg transition-all duration-300 hover:shadow-xl hover:bg-white border-t-4 border-purple-600">
+              <div class="w-16 h-16 bg-purple-600/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="bi bi-shield-check text-3xl text-purple-600"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-3">Plataforma Segura</h3>
+              <p class="text-gray-600 font-light">Protección de datos bajo los más altos estándares de seguridad.</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-8 text-center shadow-lg transition-all duration-300 hover:shadow-xl hover:bg-white border-t-4 border-amber-600">
+              <div class="w-16 h-16 bg-amber-600/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="bi bi-headset text-3xl text-amber-600"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900 mb-3">Asistencia Dedicada</h3>
+              <p class="text-gray-600 font-light">Nuestro equipo está listo para brindarle soporte cuando lo necesite.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Sección de Testimonios -->
+      <section class="mt-20 animate-fade-in">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+            Lo que dicen nuestros <span class="text-topi-red">clientes</span>
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Descubre la experiencia de quienes ya confían en nosotros
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold text-lg mr-3">
+                M
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900">María González</h4>
+                <div class="flex text-amber-400">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
                 </div>
               </div>
             </div>
+            <p class="text-gray-600 italic">"La calidad de la ropa superó mis expectativas. Los envíos fueron rápidos y el servicio al cliente excelente."</p>
+          </div>
+          
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-emerald-400 rounded-full flex items-center justify-center text-white font-bold text-lg mr-3">
+                C
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900">Carlos Mendoza</h4>
+                <div class="flex text-amber-400">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">"Excelente relación calidad-precio. Las tallas son exactas y los materiales son de muy buena calidad."</p>
+          </div>
+          
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold text-lg mr-3">
+                L
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-900">Laura Torres</h4>
+                <div class="flex text-amber-400">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">"La mejor tienda de ropa online. Gran variedad de productos y ofertas increíbles. Totalmente recomendado."</p>
+          </div>
         </div>
-    </section>
-
-<div id="productModal" class="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50 hidden">
-  <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-4xl w-full mx-4 p-6 relative border border-gray-200">
-    <button onclick="closeModal()" 
-            class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl font-bold leading-none">
-      &times;
-    </button>
-
-    <div class="flex flex-col md:flex-row gap-8">
-        <div class="md:w-1/2 h-96 bg-gray-100 rounded-xl border border-gray-200 p-2 flex justify-center items-center">
-            <img id="modalImagen"
-                src=""
-                alt="Imagen del producto"
-                class="h-full" />
+      </section>
+      
+      <!-- CTA Final -->
+      <section class="mt-20 animate-fade-in">
+        <div class="relative rounded-2xl overflow-hidden shadow-xl h-[500px]">
+          <img 
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=500&fit=crop" 
+            alt="Tienda Topitop" 
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-black/40"></div>
+          <div class="relative h-full flex items-center justify-center px-8">
+            <div class="max-w-3xl mx-auto text-center text-white">
+              <h2 class="text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg">¿Listo para renovar tu armario?</h2>
+              <p class="text-xl md:text-2xl mb-10 drop-shadow-lg">Únete a miles de clientes satisfechos que ya visten con estilo Topitop</p>
+              <a href="/productos" class="inline-block bg-topi-red hover:bg-topi-red-dark text-white font-semibold py-4 px-12 rounded-lg text-lg transition-all duration-300 shadow-lg hover:shadow-xl">
+                Explorar Productos
+              </a>
+            </div>
+          </div>
         </div>
+      </section>
+    </div>
+  </main>
 
-      <div class="md:w-1/2 flex flex-col gap-3 text-gray-800">
-        <h3 id="modalNombre" class="text-2xl font-semibold text-gray-900">Nombre del Producto</h3>
-        <div class="text-sm space-y-1 text-gray-600">
-          <p><span class="font-medium text-gray-700">Categoría:</span> <span id="modalCategoria"></span></p>
-          <p><span class="font-medium text-gray-700">Género:</span> <span id="modalGenero"></span></p>
-          <p><span class="font-medium text-gray-700">Talla:</span> <span id="modalTalla"></span></p>
-          <p><span class="font-medium text-gray-700">Tela:</span> <span id="modalTela"></span></p>
+  <!-- Modal de detalles del producto -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
+  
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    
+    <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full mx-auto overflow-hidden animate-slide-in transform transition-all duration-300"> 
+      
+      <button onclick="closeModal()" 
+              class="absolute top-3 right-3 z-10 w-10 h-10 bg-white/70 hover:bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-200 focus:outline-none ring-2 ring-transparent hover:ring-gray-300">
+        <i class="bi bi-x-lg text-gray-700 text-lg"></i>
+      </button>
+      
+      <div class="flex flex-col lg:flex-row">
+        
+        <div class="lg:w-2/5 xl:w-1/2 bg-gray-50 p-6 flex items-center justify-center border-r border-gray-100">
+          <img id="modalImagen"
+               src=""
+               alt="Imagen del producto"
+               class="max-h-[500px] w-full object-contain rounded-lg"
+               onerror="this.src='https://placehold.co/400x300/eeeeee/000000?text=Producto'" />
         </div>
+        
+        <div class="lg:w-3/5 xl:w-1/2 p-6 md:p-10">
+          
+          <h3 id="modalNombre" class="text-3xl font-extrabold text-gray-900 mb-2 leading-tight"></h3>
 
-        <p id="modalDescripcion" class="text-sm text-gray-600 leading-relaxed border-t pt-4 mt-2">
-          Descripción detallada del producto.
-        </p>
-
-        <div class="flex items-center gap-3 pt-3 border-t text-lg">
-          <span id="modalPrecioDescuento"
-                class="text-red-600 font-semibold hidden"></span>
-          <span id="modalPrecio"
-                class="text-gray-800 font-medium"></span>
-          <span id="modalDescuento"
-                class="text-xs font-semibold bg-red-100 text-red-600 px-2 py-0.5 rounded-full hidden"></span>
+          <div class="flex items-center gap-3 mb-6">
+              <span class="text-sm text-gray-500 font-medium">Categoría:</span>
+              <span id="modalCategoria" 
+                    class="text-sm font-semibold text-gray-700">
+                    </span>
+              <span class="text-sm text-gray-500 font-medium ml-4">Género:</span>
+              <span id="modalGenero"
+                    class="text-sm font-semibold text-gray-700">
+                    </span>
+            </div>
+          
+          <p id="modalDescripcion" class="text-gray-600 mb-6 leading-relaxed border-b pb-6"></p>
+          
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+              <div class="text-sm text-gray-500 mb-1">Talla</div>
+              <div id="modalTalla" class="text-xl font-bold text-gray-900"></div>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+              <div class="text-sm text-gray-500 mb-1">Material</div>
+              <div id="modalTela" class="text-xl font-bold text-gray-900"></div>
+            </div>
+          </div>
+          
+          <div class="flex items-end gap-3 mb-6 border-t pt-6">
+            <div id="modalPrecioContainer" class="flex items-center gap-4">
+              
+              <span id="modalPrecioDescuento" class="text-4xl font-extrabold text-topi-red hidden">
+              </span>
+              
+              <span id="modalPrecio" class="text-2xl font-semibold text-gray-500 line-through">
+              </span>
+              
+            </div>
+            
+            <span id="modalDescuento" 
+                  class="bg-red-100 text-topi-red px-3 py-1 rounded-full text-sm font-bold hidden whitespace-nowrap">
+            </span>
+          </div>
+          
+          <div id="modalStockContainer" class="mb-8 border-b pb-6">
+            <div class="flex items-center gap-2">
+              <div id="modalStockIcon" class="w-5 h-5 flex items-center justify-center">
+                <i class="bi bi-check-circle-fill text-green-500 text-xl"></i>
+              </div>
+              <span id="modalStock" class="font-medium text-gray-700 text-lg"></span>
+            </div>
+          </div>
+          
+          <div class="flex flex-col md:flex-row gap-3">
+            
+            <button onclick="closeModal()"
+                    class="flex-1 border-2 border-gray-300 text-gray-700 hover:border-topi-red hover:text-topi-red font-medium py-3 rounded-xl transition-all duration-200">
+              <span class="flex items-center justify-center gap-2">
+                <span>Seguir viendo</span>
+              </span>
+            </button>
+          </div>
         </div>
-
-        <p id="modalStock" class="text-sm font-medium text-gray-700 pt-2"></p>
       </div>
     </div>
   </div>
 </div>
 
+    <section class="mt-20 animate-fade-in">
+        <div class="glass-card p-8 md:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 items-start">
 
+                <div class="flex flex-col justify-start">
+                    <h2 class="text-3xl md:text-3xl font-extrabold text-gray-900 mb-6">
+                        ¿Cambios o devoluciones?
+                    </h2>
+                    <p class="text-gray-600 text-sm text-justify max-w-lg mb-8">
+                        En nuestra tienda online puedes comprar con total confianza, si deseas devolver o cambiar una prenda por otra talla, puedes hacerlo de manera simple y rápida.
+                    </p>
 
-<footer class="bg-white border-t border-gray-200 text-gray-700 text-sm mt-16">
-  <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Topitop</h5>
-      <p class="text-sm leading-relaxed">Ropa de moda para toda la familia con estilo, comodidad y calidad.</p>
+                    <div class="w-fit">
+                        <button id="btnTerminosModal" class="bg-black hover:bg-gray-800 text-white font-semibold py-3 px-6 rounded-sm transition-all duration-300">
+                            VER TÉRMINOS Y CONDICIONES
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between border-l border-gray-300 pl-16 -ml-40 space-x-4 py-8">
+                    
+                    <div class="flex flex-col lg:flex-row space-y-10 lg:space-y-0 lg:space-x-10">
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start mb-5">
+                                <span class="text-5xl md:text-6xl font-extrabold text-red-600 mr-2 leading-none">1.</span>
+                                <div class="w-16 h-16 mr-3 flex-shrink-0">
+                                    <img src="https://www.topitop.pe/arquivos/icon1-cam-dev.svg" alt="Icono de Camisa" class="w-full h-full object-contain"> 
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-xs text-justify max-w-[150px] lg:max-w-none -mt-4 ml-8 lg:ml-0">
+                                Asegúrate que el producto que devuelves se encuentre en perfecto estado y sin señales de uso, con sus accesorios y etiquetas.
+                            </p>
+                        </div>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start mb-5">
+                                <span class="text-5xl md:text-6xl font-extrabold text-red-600 mr-2 leading-none">2.</span>
+                                <div class="w-16 h-16 mr-3 flex-shrink-0">
+                                    <img src="https://www.topitop.pe/arquivos/icon2-cam-dev.svg" alt="Icono de Paquete" class="w-full h-full object-contain"> 
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-xs text-justify max-w-[150px] lg:max-w-none -mt-4 ml-8 lg:ml-0">
+                                Lleva el producto que deseas devolver o cambiar a la tienda Topitop más cercana.
+                            </p>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start mb-5">
+                                <span class="text-5xl md:text-6xl font-extrabold text-red-600 mr-2 leading-none">3.</span>
+                                <div class="w-16 h-16 mr-3 flex-shrink-0">
+                                    <img src="https://www.topitop.pe/arquivos/icon3-cam-dev.svg" alt="Icono de Nota de Crédito" class="w-full h-full object-contain"> 
+                                </div>
+                            </div>
+                            <p class="text-gray-700 text-xs text-justify max-w-[150px] lg:max-w-none -mt-4 ml-8 lg:ml-0">
+                                Te emitiremos una nota de crédito para que puedas volver a adquirir la prenda en tu talla correcta o podrás solicitar la devolución de tu dinero.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Términos y Condiciones -->
+    <div id="modalTerminos" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-md" onclick="closeTerminosModal()"></div>
+    
+    <div class="absolute inset-0 flex items-start justify-center p-4 overflow-y-auto">
+        <div class="modal-glass rounded-3xl shadow-2xl max-w-4xl w-full mx-auto my-8 animate-slide-in">
+        
+        <!-- Header del modal -->
+        <div class="sticky top-0 bg-white/90 backdrop-blur-sm border-b border-gray-200 px-8 py-6 rounded-t-3xl z-10">
+            <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-topi-red to-topi-red-dark rounded-lg flex items-center justify-center">
+                <i class="bi bi-file-text text-white text-lg"></i>
+                </div>
+                <h2 class="text-xl font-bold text-gray-900">TÉRMINOS Y CONDICIONES</h2>
+            </div>
+            <button onclick="closeTerminosModal()" 
+                    class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors">
+                <i class="bi bi-x-lg text-gray-800 text-xl"></i>
+            </button>
+            </div>
+        </div>
+        
+        <!-- Contenido del modal -->
+        <div class="p-8 max-h-[70vh] overflow-y-auto">
+            <div class="space-y-8 text-gray-700">
+            
+            <!-- Término 1 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-topi-red to-topi-red-dark text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                Formación del consentimiento en los contratos celebrados a través de este sitio
+                </h3>
+                <div class="pl-11 text-xs text-justify space-y-4 text-gray-600">
+                <p>A través de este sitio web la empresa realizará ofertas de bienes y servicios, que podrán ser aceptadas a través de la aceptación por vía electrónica o telefónica, y utilizando los mecanismos que el mismo sitio ofrece para ello.</p>
+                <p>En atención a lo expuesto, cuando el Usuario ingrese a la sección "Bolsa de Compras" y le dé "click" al botón "Procesar Compra", esta acción implica que el Usuario ha enviado a Topitop una Solicitud de Compra la cual estará sujeta a validación por parte de Topitop. En efecto, toda aceptación de compra quedará sujeta a la condición suspensiva de que Topitop valide la solicitud de compra.</p>
+                <p>Así pues, luego de que el Usuario envíe su Solicitud de Compra a Topitop, la misma le enviará un correo electrónico al Usuario indicando que la Solicitud de Compra que ha realizado en la Web se encuentra en proceso de validación. En consecuencia, para toda operación que se efectúe en este sitio, la confirmación y/o validación o verificación por parte de Topitop, será requisito esencial para la formación del consentimiento.</p>
+                <p><strong>Para validar la solicitud de compra, Topitop deberá verificar lo siguiente:</strong></p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Confirmar el precio del artículo de la orden. A pesar de nuestros mejores esfuerzos, de manera excepcional es posible que el precio de alguno de los productos ofrecidos en nuestra Tienda Online sea erróneo, por ello si el precio correcto del producto consignado en su solicitud de compra es más alto que el precio indicado en nuestra Tienda Online, nosotros nos contactaremos con usted en un plazo de cinco (5) días útiles para informarle este hecho a fin de que usted nos indique si procedemos con su envío teniendo como precio de venta el correcto o si cancelamos su orden.</li>
+                    <li>Que el medio de pago utilizado por el usuario es válido y aceptado.</li>
+                    <li>Que los datos registrados por el cliente en el sitio coinciden con los proporcionados al efectuar su aceptación de oferta.</li>
+                    <li>Que dispone de los productos solicitados en stock.</li>
+                </ul>
+                <p>La etapa de validación concluye con la emisión del correo de confirmación de pedido por parte de Topitop.pe.</p>
+                <p>Únicamente luego de validada la Solicitud de Compra, los fondos previamente reservados serán definitivamente cargados a la tarjeta de crédito o debitados de la tarjeta débito del Usuario. Topitop se reserva el derecho de poder cambiar el estado de la orden en cualquier momento, siempre que se evidencie algún fraude en contra del titular de la compra o se produzca un error sistémico que distorsione el precio de las ofertas.</p>
+                <p>Concluida la validación, Topitop contactará al usuario telefónicamente o, por correo electrónico o utilizará cualquier medio de comunicación que garantice el debido y oportuno conocimiento del consumidor, el que se le indicará previamente en el mismo sitio, a fin de informarle el resultado de la misma. El consentimiento se entenderá formado desde el momento en que Topitop concluya con éxito la validación e informe de la misma al usuario.</p>
+                <p>En atención a lo señalado en los párrafos precedentes, y como una medida de protección a la seguridad de las transacciones, Topitop podrá dejar sin efecto las compras en las que los datos entregados por el cliente no coincidan con las bases de datos disponibles de Topitop, o respecto de las cuales no se hubiere efectuado la validación señalada precedentemente dentro de las 48 horas siguientes a la solicitud de compra. Esto es, si fuese necesario contactar al titular de una cuenta, y pasadas las 48 horas siguientes a la solicitud de compra no fuese posible, Topitop dejará sin efecto dicha transacción (esto como medida de seguridad para el cliente), procediendo a comunicar este hecho al Banco emisor de la tarjeta de crédito, débito utilizado por el consumidor al momento de enviar su solicitud de compra. El Banco emisor de la tarjeta de crédito, débito, que se utilizó para realizar la solicitud de compra en el sitio deberá proceder con la devolución del importe de acuerdo con sus Políticas.</p>
+                </div>
+            </div>
+            
+            <!-- Término 2 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-topi-red to-topi-red-dark text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                Validez, precio y stock de las ofertas contenidas en este sitio
+                </h3>
+                <div class="pl-11 text-xs text-justify space-y-4 text-gray-600">
+                <p>Los precios y servicios exhibidos en www.topitop.pe son exclusivos para las compras efectuadas en Tienda Virtual Topitop y no son aplicables a transacciones efectuadas en otras tiendas de Topitop. Así mismo los precios y servicios exhibidos en otras tiendas de Topitop, no necesariamente tienen aplicación a las transacciones efectuadas en www.topitop.pe.</p>
+                <p>En el supuesto negado que por un error o evento fuera del control de Topitop, el precio correcto del producto sea más alto que el precio consignado en su orden de compra, nos contactaremos con usted dentro de los 7 días hábiles siguientes a la transacción para informarle este hecho, así como también indicarle el proceso que se realizara de acuerdo a la incidencia, si se trata de un precio cero (S./0,00), se precederá con la cancelación o anulación de la orden, ya que nuestro sistema no permite la facturación de prendas con valor cero, por no registrar una forma de pago, en caso de un precio con descuento que no corresponde por fallas en el sistema, se procede con la de devolución del monto pagado y cancelación o anulación de la orden.</p>
+                <p>Los precios de los productos consignados en la Tienda Virtual Topitop son en moneda nacional, (S/.), y de igual manera los comprobantes de pago que se emiten.</p>
+                <p>Los precios de los productos y servicios publicados en este sitio, se encuentran vigentes únicamente mientras aparezcan en él. Topitop.pe podrá modificar cualquier información contenida en este sitio, incluyendo las relacionadas con mercaderías, servicios, precios, existencias y condiciones, en cualquier momento y sin previo aviso.</p>
+                <p>Las compras realizadas en www.topitop.pe están sujetas a disponibilidad de stock. En caso no haya stock del producto, se informará al cliente máximo en 7 días hábiles y se procederá a anular la compra.</p>
+                <p>El stock ofrecido es de 1 producto por oferta. Los productos publicados en este sitio son válidos exclusivamente para consumo familiar, no más de 1 oferta por persona y/o tarjeta de crédito.</p>
+                <p>Las condiciones para cambio de artículos son las expresadas en siguiente enlace: https://topitop.pe/cambios-y-devoluciones y para su ejecución es necesario cumplir con los requerimientos solicitados en él.</p>
+                <p>Topitop no se responsabiliza de la información proporcionada por otros sitios web y las consecuencias derivadas de ello, especialmente cuando el acceso al sitio de Tienda Virtual Topitop se ha efectuado a través de un link o banner en sitios que no dispongan de contratos o alianzas con www.topitop.pe. Topitop se reserva el derecho a modificar cualquier información contenida en este sitio. Para mayor información sobres legales de nuestras promociones publicadas en nuestra página web y otras páginas, ingresar aquí https://topitop.pe/bases-legales</p>
+                </div>
+            </div>
+            
+            <!-- Término 3 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-topi-red to-topi-red-dark text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                Registro del usuario o cliente
+                </h3>
+                <div class="pl-11 text-xs text-justifyspace-y-4 text-gray-600">
+                <p>Para el registro, el cliente debe proporcionar sus datos de identificación fidedignos y necesarios (como nombre completo, número de documento oficial de identidad, dirección domiciliaria, correo electrónico y teléfonos) los cuales podrán ser validados posteriormente.</p>
+                <p>El usuario inscrito en Tienda Online Topitop puede disponer la rectificación, actualización, eliminación y/o cancelación de sus datos cuando lo estime conveniente. En todo caso, los datos podrán ser cedidos o comunicados a empresas relacionadas, para la comercialización de los productos y servicios distribuidos o prestados.</p>
+                <p>Para comprar productos en el sitio, no es necesario estar registrado. El registro de cada usuario se verificará completando y suscribiendo el formulario que aparece en el sitio y su posterior envío, el cual se realiza automáticamente mediante un "clic" en el elemento respectivo. Los datos necesarios para el registro son los siguientes: Nombre, Apellidos, Correo, Clave, Tipo de documento, Número de documento y Celular. Para acceder al registro del usuario, se deberán aceptar los términos y condiciones de la web, así como la Política de Protección Tratamiento de Datos Personales de Topitop. En caso de no registrarse, el usuario deberá completar los datos que se indican en el formulario de compra con el fin de hacer efectiva la adquisición de productos o servicios.</p>
+                <p>Los usuarios que se registren no tendrán que ingresar sus datos por cada compra posterior que realicen. Topitop utilizará los datos de los usuarios que no se registren exclusivamente para los fines de compra que realice el usuario, sin realizar otro tipo de tratamiento de sus datos personales.</p>
+                </div>
+            </div>
+            
+            <!-- Término 4 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-topi-red to-topi-red-dark text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">4</span>
+                Clave secreta
+                </h3>
+                <div class="pl-11 text-xs text-justify space-y-4 text-gray-600">
+                <p>El usuario dispondrá, una vez registrado, de un correo y contraseña o clave definitiva que le permitirá el acceso personalizado, confidencial y seguro. El usuario tendrá la posibilidad de cambiar la clave de acceso, para lo cual deberá sujetarse al procedimiento establecido en el sitio respectivo.</p>
+                <p>El usuario asume totalmente la responsabilidad por el mantenimiento de la confidencialidad de su clave secreta registrada en este sitio web, la cual le permite efectuar compras, solicitar servicios y obtener información. Dicha clave es de uso personal y su entrega a terceros, no involucra responsabilidad de Trading Fashion Line S.A.</p>
+                </div>
+            </div>
+            
+            <!-- Término 5 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-topi-red to-topi-red-dark text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">5</span>
+                Derechos del usuario de este sitio
+                </h3>
+                <div class="pl-11 text-xs text-justify space-y-4 text-gray-600">
+                <p>El usuario gozará de todos los derechos que le reconoce la legislación sobre protección al consumidor vigente en el territorio de Perú, y además los que se le otorgan en estos términos y condiciones.</p>
+                <p>La sola visita de este sitio en el cual se ofrecen determinados bienes y el acceso a determinados servicios, no impone al consumidor obligación alguna, a menos que haya aceptado en forma inequívoca las condiciones ofrecidas por Topitop, en la forma indicada en estos Términos y condiciones, y Protección de Datos Personales.</p>
+                </div>
+            </div>
+            
+            <!-- Término 6 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-topi-red to-topi-red-dark text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">6</span>
+                Medios de pagos que se podrán utilizar en este sitio
+                </h3>
+                <div class="pl-11 text-xs text-justify space-y-4 text-gray-600">
+                <p>Los productos y servicios ofrecidos en este sitio, salvo que se señale una forma diferente de pago para casos particulares u ofertas de determinados bienes o servicios, podrán ser cancelados utilizando los siguientes medios de pago permitidos en este sitio:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Tarjetas de Débito*</strong></li>
+                    <li><strong>Tarjeta de Crédito*</strong></li>
+                    <li>Las tarjetas de crédito Visa, MasterCard, American Express y Diners Club, emitidas en Perú o en el extranjero siempre que mantengan un contrato vigente para tales efectos con Topitop. El uso de las tarjetas singularizadas precedentemente, se sujetará a lo establecido en estos Términos y Condiciones y en relación con su emisor, y a lo pactado en los respectivos Contratos de Apertura y Reglamento de Uso. En caso de contradicción, predominará lo expresado en ese último instrumento. Tratándose de las tarjetas bancarias aceptadas en este sitio, los aspectos relativos a éstas, tales como la fecha de emisión, caducidad, cupo, bloqueos, clave secreta, plazos para hacer efectivas las devoluciones, extornos o anulaciones etc., se regirán por el respectivo Contrato de Apertura y Reglamento de Uso, de tal forma que Topitop no tendrá responsabilidad en cualquiera de los aspectos señalados. El sitio podrá indicar determinadas condiciones de compra según el medio de pago que utilice el usuario.</li>
+                    <li><strong>Pago en Agencias y Agentes Bancarios***:</strong> Es un medio de pago donde el cliente hace la reserva de su solicitud de compra y se le genera un cupón de pago con el cual deberá acercarse a cualquiera de los establecimientos o agencias afiliados(as) a la empresa "PagoEfectivo" y realizar el pago del cupón antes de la fecha de vencimiento indicado en el cupón o en caso contrario se cancelará la solicitud de compra realizada. Los establecimientos/plataformas afiliados(as) donde el cliente podrá realizar el pago de su cupón son los bancos BBVA Continental (Banca por Internet, Agencia, Agente Express y Agente KASNET), Banco de Crédito del Perú BCP (Banca por internet, Agencias BCP y Agente BCP), Scotiabank (Banca por Internet, Agencia y Cajeros Express), Interbank (Banca por Internet, Agencia, Cajeros Global Net, Tiendas y Money Market Interbank), Agencias Western Union y establecimientos afiliados a Pago Efectivo y Full Carga. Para las devoluciones de dinero por pagos hechos con Pago En Agencias, por compras menores a S/. 300.00 (trescientos nuevos soles) se podrán canjear por dinero en Efectivo en cualquiera de las tiendas Topitop. Para compras iguales o mayores a S/. 300.00 (trescientos nuevos soles) la devolución se hará mediante un depósito a una cuenta corriente.</li>
+                </ul>
+                <p class="text-sm text-gray-500 mt-4">*El pago con tarjeta de débito y crédito se rige por los términos y condiciones establecidos por la entidad bancaria emisora de la referida tarjeta.</p>
+                </div>
+            </div>
+            
+            <!-- Término 7 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-topi-red to-topi-red-dark text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">7</span>
+                Comprobantes de pago
+                </h3>
+                <div class="pl-11 text-xs text-justify space-y-4 text-gray-600">
+                <p>Según el reglamento de Comprobantes de Pago aprobado por la Resolución de Superintendencia N° 007-99 / SUNAT (RCP) y el Texto Único Ordenado de la Ley del Impuesto General a las Ventas e Impuesto Selectivo al Consumo, aprobado mediante Decreto Supremo N° 055-99-EF y normas modificatorias (TUO del IGV), se concluye:</p>
+                <p class="italic">"No existe ningún procedimiento vigente que permita el canje de boletas de venta por facturas, más aún las notas de crédito no se encuentran previstas para modificar al adquirente o usuario que figura en el comprobante de pago original".</p>
+                <p>Por lo cual el cliente deberá decidir correctamente el documento que solicitará como comprobante al momento de su compra, ya que según los párrafos citados no procederá cambio alguno.</p>
+                <p>Las facturas electrónicas, las boletas de venta electrónicas y las notas electrónicas vinculadas a estos comprobantes electrónicos serán puestas a disposición a través de la página web de la empresa (www.topitop.pe), para lo cual se enviará al correo electrónico designado por el cliente, los datos necesarios para que éste pueda consultar el comprobante electrónico en la señalada web y tenga la posibilidad de descargarlo, de acuerdo al Artículo 15 de la Resolución de Superintendencia N° 097-2012/SUNAT, Resolución de Superintendencia que crea el Sistema de Emisión Electrónica desarrollado desde los sistemas del contribuyente.</p>
+                </div>
+            </div>
+            
+            <!-- Término 8 -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-topi-red to-topi-red-dark text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">8</span>
+                Mailing
+                </h3>
+                <div class="pl-11 text-xs text-justifyspace-y-4 text-gray-600">
+                <p>Todos los precios de los productos recibidos por Mailing y de remitente "Topitop Perú" tienen una vigencia según fecha que aparezca en Bases Legales y de no tenerla se interpreta que se extenderá hasta agotar stock.</p>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+        
+        <!-- Footer del modal -->
+        <div class="sticky bottom-0 bg-white/90 backdrop-blur-sm border-t border-gray-200 px-8 py-6 rounded-b-3xl">
+            <div class="flex justify-between items-center">
+            <div class="flex items-center text-gray-500">
+                <i class="bi bi-info-circle mr-2"></i>
+                <span class="text-sm">Para más información contacte a nuestro servicio al cliente</span>
+            </div>
+            <button onclick="closeTerminosModal()" 
+                    class="bg-gradient-to-r from-topi-red to-topi-red-dark hover:from-red-700 hover:to-red-800 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300">
+                Cerrar
+            </button>
+            </div>
+        </div>
+        </div>
     </div>
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Enlaces útiles</h5>
-      <ul class="space-y-2">
-        <li><a href="/" class="hover:underline">Inicio</a></li>
-        <li><a href="/productos-publicos" class="hover:underline">Productos</a></li>
-        <li><a href="/login" class="hover:underline">Iniciar sesión</a></li>
-        <li><a href="/registro" class="hover:underline">Registrarse</a></li>
-      </ul>
     </div>
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Contáctanos</h5>
-      <ul class="space-y-2">
-        <li>📍 Av. Cutervo 123, Ica, Perú</li>
-        <li>📞 +51 987 654 321</li>
-        <li>✉️ soporte_ica@topitop.com</li>
-      </ul>
-    </div>
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Síguenos</h5>
-      <div class="flex space-x-4">
-        <a href="#" class="hover:text-blue-500"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" class="hover:text-pink-500"><i class="fab fa-instagram"></i></a>
-        <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
+
+  <!-- Footer -->
+  <footer class="relative z-10 bg-gradient-to-b from-white to-gray-50 mt-10 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Columna 1: Brand -->
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="w-8 h-8 bg-topi-red rounded-lg flex items-center justify-center mr-2">
+              <i class="bi bi-shop text-white text-lg"></i>
+            </div>
+            <h5 class="text-xl font-bold text-gray-900">Topitop</h5>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            Ropa de moda para toda la familia con estilo, comodidad y calidad. Tu destino favorito para las últimas tendencias.
+          </p>
+          <div class="flex space-x-3">
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-topi-red rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-facebook-f text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-pink-500 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-instagram text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-400 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-twitter text-gray-600 group-hover:text-white"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna 2: Enlaces -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-3 flex items-center">
+            <i class="bi bi-link-45deg mr-2 text-topi-red"></i>
+            Enlaces útiles
+          </h5>
+          <ul class="space-y-2">
+            <li>
+              <a href="/" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-house-door text-sm"></i>
+                <span>Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="/productos-publicos" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-bag text-sm"></i>
+                <span>Productos</span>
+              </a>
+            </li>
+            <li>
+              <a href="/nosotros" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-info-circle"></i>
+                <span>Nosotros</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="/login" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-box-arrow-in-right text-sm"></i>
+              <span>Iniciar sesión</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Contacto -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-chat-dots mr-2 text-topi-red"></i>
+            Contáctanos
+          </h5>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="bi bi-geo-alt text-topi-red mr-3 mt-1"></i>
+              <span class="text-gray-600 text-sm">Av. Cutervo 123, Ica, Perú</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-telephone text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">+51 987 654 321</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-envelope text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">soporte_ica@topitop.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Newsletter -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-bell mr-2 text-topi-red"></i>
+            Novedades
+          </h5>
+          <p class="text-sm text-gray-600 mb-3">
+            Suscríbete para recibir ofertas exclusivas y nuevas colecciones.
+          </p>
+          <div class="flex">
+            <input type="email" placeholder="Tu email" class="flex-grow px-3 py-2 border border-gray-300 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-topi-red focus:border-transparent">
+            <button class="bg-topi-red hover:bg-red-700 text-white px-4 rounded-r-lg transition-colors">
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Línea divisoria y copyright -->
+      <div class="border-t border-gray-200 mt-10 pt-6">
+        <div class="text-center">
+          <p class="text-gray-500 text-sm">
+            © 2025 Topitop. Todos los derechos reservados.
+          </p>
+        </div>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <div class="text-center text-gray-500 text-xs py-4 border-t border-gray-200">
-    © 2025 Topitop. Todos los derechos reservados.
-  </div>
-</footer>
-</body>
-
-<script>
-    // Product Details Modal functions
+  <script>
+    // Modal functions
     function showProductDetailsModal(button) {
+        // Setear datos del producto
         document.getElementById("modalNombre").textContent = button.dataset.nombre;
         document.getElementById("modalDescripcion").textContent = button.dataset.descripcion;
         document.getElementById("modalCategoria").textContent = button.dataset.categoria;
         document.getElementById("modalGenero").textContent = button.dataset.genero;
         document.getElementById("modalTalla").textContent = button.dataset.talla;
-        document.getElementById("modalPrecio").textContent = parseFloat(button.dataset.precio).toFixed(2);
-        document.getElementById("modalDescuento").textContent = button.dataset.descuento;
-        document.getElementById("modalStock").textContent = button.dataset.stock;
-        document.getElementById("modalTela").textContent = button.dataset.tela;
-        document.getElementById("modalImagen").src = button.dataset.imagenurl || 'https://placehold.co/400x300/242424/10B981?text=Oferta'; // Fallback for image
+        document.getElementById("modalTela").textContent = button.dataset.tela || "No especificado";
+        
+        // Manejar precio y descuento
+        const precio = parseFloat(button.dataset.precio);
+        const descuento = parseFloat(button.dataset.descuento);
+        
+        if (descuento > 0) {
+            const precioDescuento = precio * (1 - descuento/100);
+            document.getElementById("modalPrecioDescuento").textContent = `S/${precioDescuento.toFixed(2)}`;
+            document.getElementById("modalPrecioDescuento").classList.remove("hidden");
+            
+            document.getElementById("modalPrecio").textContent = `S/${precio.toFixed(2)}`;
+            document.getElementById("modalPrecio").classList.add("line-through", "text-gray-400", "text-lg");
+            
+            document.getElementById("modalDescuento").textContent = `${descuento}% OFF`;
+            document.getElementById("modalDescuento").classList.remove("hidden");
+        } else {
+            document.getElementById("modalPrecio").textContent = `S/${precio.toFixed(2)}`;
+            document.getElementById("modalPrecioDescuento").classList.add("hidden");
+            document.getElementById("modalDescuento").classList.add("hidden");
+            document.getElementById("modalPrecio").classList.remove("line-through", "text-gray-400", "text-lg");
+        }
+        
+        // Manejar stock
+        const stock = parseInt(button.dataset.stock);
+        const stockElement = document.getElementById("modalStock");
+        const stockIcon = document.getElementById("modalStockIcon");
+        
+        if (stock > 0) {
+            stockElement.textContent = `Stock: ${stock} unidades disponibles`;
+            stockElement.className = "font-medium text-green-600";
+            stockIcon.innerHTML = '<i class="bi bi-check-circle text-green-500"></i>';
+        } else {
+            stockElement.textContent = "Producto agotado";
+            stockElement.className = "font-medium text-red-500";
+            stockIcon.innerHTML = '<i class="bi bi-x-circle text-red-500"></i>';
+        }
+        
+        // Imagen
+        const imagenUrl = button.dataset.imagenurl || 'https://placehold.co/400x300/eeeeee/000000?text=Sin+Imagen';
+        document.getElementById("modalImagen").src = imagenUrl;
+        
+        // Mostrar modal
         document.getElementById("productModal").classList.remove("hidden");
-        document.getElementById("productModal").classList.add("flex");
     }
 
     function closeModal() {
         document.getElementById("productModal").classList.add("hidden");
-        document.getElementById("productModal").classList.remove("flex");
     }
 
     // User Dropdown functionality
@@ -698,7 +1144,69 @@
                 }
             });
         }
+        
+        // Animación de entrada para las tarjetas
+        const cards = document.querySelectorAll('.animate-slide-in');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+        
+        // Carrusel automático
+        let currentSlide = 1;
+        const totalSlides = 3;
+        
+        function nextSlide() {
+            currentSlide = currentSlide === totalSlides ? 1 : currentSlide + 1;
+            document.getElementById(`carousel-${currentSlide}`).checked = true;
+        }
+        
+        // Cambiar slide cada 5 segundos
+        setInterval(nextSlide, 5000);
+
+            // Funciones para el modal de Términos y Condiciones
+        document.getElementById('btnTerminosModal')?.addEventListener('click', function() {
+            document.getElementById('modalTerminos').classList.remove('hidden');
+        });
+
+        function closeTerminosModal() {
+            document.getElementById('modalTerminos').classList.add('hidden');
+        }
+
+        // Cerrar modal con ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeTerminosModal();
+            }
+        });
+
+        // Funciones específicas para el modal de Términos y Condiciones
+        function openTerminosModal() {
+            document.getElementById('modalTerminos').classList.remove('hidden');
+        }
+
+        function closeTerminosModal() {
+            document.getElementById('modalTerminos').classList.add('hidden');
+        }
+
+        // Agregar event listeners cuando el DOM esté cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnTerminos = document.getElementById('btnTerminosModal');
+            if (btnTerminos) {
+                btnTerminos.addEventListener('click', openTerminosModal);
+            }
+            
+            // Cerrar con ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeTerminosModal();
+                }
+            });
+        });
+
+        // Hacer funciones disponibles globalmente
+        window.openTerminosModal = openTerminosModal;
+        window.closeTerminosModal = closeTerminosModal;
     });
-</script>
+  </script>
 </body>
 </html>

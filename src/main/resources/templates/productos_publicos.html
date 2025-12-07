@@ -5,6 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Topitop - Productos</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'topi-red': '#e11d48',
+                        'topi-red-dark': '#be123c',
+                        'topi-gold': '#fbbf24',
+                        'topi-cream': '#fef3c7',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="icon" type="image/x-icon" href="./imgs/favico.png">
@@ -35,7 +69,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: #e0e0e0; /* Ajusta la opacidad para el nivel de oscuridad deseado */
+            background-color: #ffffff; /* Ajusta la opacidad para el nivel de oscuridad deseado */
             z-index: -1; /* Asegura que esté detrás de todo el contenido */
         }
         /* Animación para la aparición de las tarjetas */
@@ -169,105 +203,134 @@
     </style>
 </head>
 <body class="flex flex-col min-h-screen">
-  <header>
-    <div class="w-full max-w-7xl mx-auto py-3">
-      <div class="flex justify-between gap-8 items-center">
+
+  <header class="relative z-10">
+    <div class="w-full max-w-7xl mx-auto py-4 px-6">
+      <div class="flex justify-between items-center">
         <div>
           <a href="/">
-            <img src="https://cdn.brandfetch.io/idQpqgVquN/w/122/h/47/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B" 
-                alt="Topitop logo" 
-                class="h-8 hover:opacity-90 transition duration-300"/>
-            </a>
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <img src="https://topitop.vtexassets.com/arquivos/logo-header-black.svg" 
+                     alt="Topitop logo" 
+                     class="h-9 hover:opacity-90 transition duration-300"/>
+              </div>
+            </div>
+          </a>
         </div>
-        <div class="flex items-center gap-8">
-          <nav class="hidden lg:flex gap-8 text-black">
-            <a href="/" class="hover:underline text-black">Inicio</a>
-            <a href="/login" class="hover:underline">Iniciar Sesión</a>
-            <a href="/registro" class="hover:underline">Registrarse</a>
+        <div class="flex items-center gap-6">
+          <nav class="hidden lg:flex gap-8 text-gray-700">
+            <a href="/productos-publicos" class="hover:text-topi-red transition-colors font-medium flex items-center gap-1">
+              <i class="bi bi-bag"></i>
+              <span>Productos</span>
+            </a>
           </nav>
+          <a href="/login" class="bg-white border-2 border-gray-200 hover:border-topi-red hover:text-topi-red text-gray-700 font-medium px-5 py-2 rounded-full transition-colors text-sm">
+            Iniciar Sesión
+          </a>
+          <a href="/registro" class="bg-white border-2 border-gray-200 hover:border-topi-red hover:text-topi-red text-gray-700 font-medium px-5 py-2 rounded-full transition-colors text-sm">
+            Registrarse
+          </a>
         </div>
       </div>
     </div>
+  </header>
 
-    <div class="carousel relative container mx-auto" style="max-width:100%;">
-        <div class="carousel-inner relative overflow-hidden w-100">
+    <!-- Carousel -->
+    <div class="carousel relative w-full" style="max-width:100%;">
+        <div class="carousel-inner relative overflow-hidden">
             <!--Slide 1-->
             <input class="carousel-open" type="radio" id="carousel-1" name="carousel" aria-hidden="true" hidden="" checked="checked">
-            <div class="carousel-item absolute opacity-0" style="height:80vh;">
-                <div class="block h-full w-full mx-auto flex pt-6 md:pt-0 md:items-center bg-cover bg-center" style="background-image: url('https://topitop.vtexassets.com/assets/vtex.file-manager-graphql/images/a59407ef-93f5-4a57-9cc4-413e1cb44c93___6f0254d99359636b04e400054df63f2b.png');">
-                    <div class="container mx-auto">
-                        <div class="flex flex-col w-full lg:w-1/2 md:ml-16 items-center md:items-start px-6 tracking-wide">
-                            <p class="text-black text-2xl my-4">COLECCIÓN MUJERES</p>
-                            
+            <div class="carousel-item absolute opacity-0" style="height:70vh;">
+                <div class="block h-full w-full bg-cover bg-center" style="background-image: url('https://topitop.vtexassets.com/assets/vtex.file-manager-graphql/images/a59407ef-93f5-4a57-9cc4-413e1cb44c93___6f0254d99359636b04e400054df63f2b.png');">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent"></div>
+                    <div class="relative h-full flex items-center">
+                        <div class="container mx-auto px-20">
+                            <div class="max-w-lg">
+                                <p class="text-white text-4xl font-bold mb-4 animate-fade-in-up">COLECCIÓN MUJERES</p>
+                                <p class="text-white/90 text-lg animate-fade-in-up" style="animation-delay: 0.2s;">
+                                    Elegancia y estilo en cada detalle
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <label for="carousel-3" class="prev control-1 w-10 h-10 ml-2 md:ml-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900 leading-tight text-center z-10 inset-y-0 left-0 my-auto">‹</label>
-            <label for="carousel-2" class="next control-1 w-10 h-10 mr-2 md:mr-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900 leading-tight text-center z-10 inset-y-0 right-0 my-auto">›</label>
-
+            
             <!--Slide 2-->
             <input class="carousel-open" type="radio" id="carousel-2" name="carousel" aria-hidden="true" hidden="">
-            <div class="carousel-item absolute opacity-0 bg-cover bg-right" style="height:80vh;">
-                <div class="block h-full w-full mx-auto flex pt-6 md:pt-0 md:items-center bg-cover bg-right" style="background-image: url('https://topitop.vtexassets.com/assets/vtex.file-manager-graphql/images/d6980b0d-bb2e-4108-809e-4ef626f61b2e___4d3d1b00a9b692792e4077effc57c4b4.png');">
-                    <div class="container mx-auto">
-                        <div class="flex flex-col w-full lg:w-1/2 md:ml-16 items-center md:items-start px-6 tracking-wide">
-                            <p class="text-black text-2xl my-4">COLECCIÓN HOMBRES</p>
-                            
+            <div class="carousel-item absolute opacity-0 bg-cover bg-right" style="height:70vh;">
+                <div class="block h-full w-full bg-cover bg-center" style="background-image: url('https://topitop.vtexassets.com/assets/vtex.file-manager-graphql/images/d6980b0d-bb2e-4108-809e-4ef626f61b2e___4d3d1b00a9b692792e4077effc57c4b4.png');">
+                    <div class="absolute inset-0 bg-gradient-to-l from-black/20 to-transparent"></div>
+                    <div class="relative h-full flex items-center">
+                        <div class="container mx-auto px-20">
+                            <div class="max-w-lg">
+                                <p class="text-white text-4xl font-bold mb-4 animate-fade-in-up">COLECCIÓN HOMBRES</p>
+                                <p class="text-white/90 text-lg animate-fade-in-up" style="animation-delay: 0.2s;">
+                                    Estilo y confort para el hombre moderno
+                                </p>
+                            </div>
                         </div>
                     </div>
-
                 </div>
             </div>
-            <label for="carousel-1" class="prev control-2 w-10 h-10 ml-2 md:ml-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900  leading-tight text-center z-10 inset-y-0 left-0 my-auto">‹</label>
-            <label for="carousel-3" class="next control-2 w-10 h-10 mr-2 md:mr-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900  leading-tight text-center z-10 inset-y-0 right-0 my-auto">›</label>
-
+            
             <!--Slide 3-->
             <input class="carousel-open" type="radio" id="carousel-3" name="carousel" aria-hidden="true" hidden="">
-            <div class="carousel-item absolute opacity-0" style="height:80vh;">
-                <div class="block h-full w-full mx-auto flex pt-6 md:pt-0 md:items-center bg-cover bg-bottom" style="background-image: url('https://topitop.vtexassets.com/assets/vtex.file-manager-graphql/images/289ec14f-a530-43bd-8e4f-c74a128ea580___c01f5c8e9a3a428c1666e1a7ddc26036.png');">
-
-                    <div class="container mx-auto">
-                        <div class="flex flex-col w-full lg:w-1/2 md:ml-16 items-center md:items-start px-6 tracking-wide">
-                            <p class="text-black text-2xl my-4">COLECCIÓN NIÑOS</p>
-  
+            <div class="carousel-item absolute opacity-0" style="height:70vh;">
+                <div class="block h-full w-full bg-cover bg-center" style="background-image: url('https://topitop.vtexassets.com/assets/vtex.file-manager-graphql/images/289ec14f-a530-43bd-8e4f-c74a128ea580___c01f5c8e9a3a428c1666e1a7ddc26036.png');">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent"></div>
+                    <div class="relative h-full flex items-center">
+                        <div class="container mx-auto px-20">
+                            <div class="max-w-lg">
+                                <p class="text-white text-4xl font-bold mb-4 animate-fade-in-up">COLECCIÓN NIÑOS</p>
+                                <p class="text-white/90 text-lg animate-fade-in-up" style="animation-delay: 0.2s;">
+                                    Diversión y comodidad para los más pequeños
+                                </p>
+                            </div>
                         </div>
                     </div>
-
                 </div>
             </div>
-            <label for="carousel-2" class="prev control-3 w-10 h-10 ml-2 md:ml-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900  leading-tight text-center z-10 inset-y-0 left-0 my-auto">‹</label>
-            <label for="carousel-1" class="next control-3 w-10 h-10 mr-2 md:mr-5 absolute cursor-pointer hidden text-3xl font-bold text-black hover:text-white rounded-full bg-white hover:bg-gray-900  leading-tight text-center z-10 inset-y-0 right-0 my-auto">›</label>
 
-            <!-- Add additional indicators for each slide-->
+            <!-- Controls -->
+            <label for="carousel-3" class="prev control-1 w-12 h-12 ml-4 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-topi-red rounded-full bg-black/30 hover:bg-white/30 backdrop-blur-sm leading-tight text-center z-10 inset-y-0 left-0 my-auto flex items-center justify-center transition-all duration-300">‹</label>
+            <label for="carousel-2" class="next control-1 w-12 h-12 mr-4 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-topi-red rounded-full bg-black/30 hover:bg-white/30 backdrop-blur-sm leading-tight text-center z-10 inset-y-0 right-0 my-auto flex items-center justify-center transition-all duration-300">›</label>
+
+            <label for="carousel-1" class="prev control-2 w-12 h-12 ml-4 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-topi-red rounded-full bg-black/30 hover:bg-white/30 backdrop-blur-sm leading-tight text-center z-10 inset-y-0 left-0 my-auto flex items-center justify-center transition-all duration-300">‹</label>
+            <label for="carousel-3" class="next control-2 w-12 h-12 mr-4 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-topi-red rounded-full bg-black/30 hover:bg-white/30 backdrop-blur-sm leading-tight text-center z-10 inset-y-0 right-0 my-auto flex items-center justify-center transition-all duration-300">›</label>
+
+            <label for="carousel-2" class="prev control-3 w-12 h-12 ml-4 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-topi-red rounded-full bg-black/30 hover:bg-white/30 backdrop-blur-sm leading-tight text-center z-10 inset-y-0 left-0 my-auto flex items-center justify-center transition-all duration-300">‹</label>
+            <label for="carousel-1" class="next control-3 w-12 h-12 mr-4 absolute cursor-pointer hidden text-3xl font-bold text-white hover:text-topi-red rounded-full bg-black/30 hover:bg-white/30 backdrop-blur-sm leading-tight text-center z-10 inset-y-0 right-0 my-auto flex items-center justify-center transition-all duration-300">›</label>
+
+            <!-- Indicators -->
             <ol class="carousel-indicators">
                 <li class="inline-block mr-3">
-                    <label for="carousel-1" class="carousel-bullet cursor-pointer block text-4xl text-gray-400 hover:text-gray-900">•</label>
+                    <label for="carousel-1" class="carousel-bullet cursor-pointer block text-4xl text-white/50 hover:text-white transition-colors duration-300">•</label>
                 </li>
                 <li class="inline-block mr-3">
-                    <label for="carousel-2" class="carousel-bullet cursor-pointer block text-4xl text-gray-400 hover:text-gray-900">•</label>
+                    <label for="carousel-2" class="carousel-bullet cursor-pointer block text-4xl text-white/50 hover:text-white transition-colors duration-300">•</label>
                 </li>
                 <li class="inline-block mr-3">
-                    <label for="carousel-3" class="carousel-bullet cursor-pointer block text-4xl text-gray-400 hover:text-gray-900">•</label>
+                    <label for="carousel-3" class="carousel-bullet cursor-pointer block text-4xl text-white/50 hover:text-white transition-colors duration-300">•</label>
                 </li>
             </ol>
         </div>
     </div>
-  </header>
 
   <section class="p-4 py-6 text-black">
     <div class="w-full max-w-7xl mx-auto">
       <div class="flex flex-col lg:flex-row gap-4">
         <div
           class="flex w-full rounded-xl p-8 min-h-[400px] md:min-h-[600px] lg:min-h-[800px] bg-cover bg-center border"
-          style="background-image:url(https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=2459&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)">
+          style="background-image:url(https://www.reasonwhy.es/media/library/modelo-pasarela-gifs-reasonwhy.gif)">
         </div>
         <div class="w-full flex flex-col gap-4">
-          <div class="w-full h-full rounded-xl p-8 bg-gradient-to-tr from-gray-200 to-gray-100  shadow-xl">
-            <h1 class="text-2xl lg:text-4xl mb-auto pb-10">
+          <div class="w-full h-full rounded-xl p-8 bg-gradient-to-tr from-gray-200 to-gray-100 shadow-xl flex flex-col justify-center">
+            <h1 class="text-4xl lg:text-4xl mb-6 text-justify text-gray-900 font-bold">
               Estilo natural y moderno
             </h1>
-            <p>
+            <p class="text-justify">
                 Diseñado para quienes buscan sentirse bien por dentro y por fuera.
                 Ropa que se adapta a tu día a día, a tu cuerpo y a tu ritmo. Cada pieza ha sido creada para darte libertad, seguridad y ese toque de frescura que necesitas para marcar la diferencia.
             </p>
@@ -275,16 +338,16 @@
           <div class="h-full flex flex-col md:flex-row gap-4">
             <a href=""
               class="min-h-[150px] flex w-full overflow-hidden rounded-xl bg-gray-300 bg-cover bg-center border"
-              style="background-image:url(https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)">
+              style="background-image:url(https://img.freepik.com/fotos-premium/hermosa-segura-hermosa-pareja-uniendose-sonriendo_425904-7411.jpg?semt=ais_hybrid&w=740&q=80)">
               <p class="text-white text-lg font-bold mt-auto w-full p-2 bg-black bg-opacity-70">
-                #NewCollection
+                #NuevaColección
               </p>
             </a>
             <a href=""
               class="min-h-[150px] flex w-full overflow-hidden rounded-xl bg-gray-300 bg-cover bg-center border"
-              style="background-image:url(https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)">
+              style="background-image:url(https://topitop.vteximg.com.br/arquivos/Grupo%208957.jpg)">
               <p class="text-white text-lg font-bold mt-auto w-full p-2 bg-black bg-opacity-70">
-                #ContentCreator
+                #NuevasMarcas
               </p>
             </a>
           </div>
@@ -294,110 +357,190 @@
   </section>
 
   <main class="flex-grow flex justify-center items-center py-10 px-4">
-    <div class="bg-white/90 backdrop-blur-md shadow-xl border border-gray-300 rounded-xl px-8 py-6 w-full max-w-7xl">
-      <h2 class="text-2xl font-medium text-gray-800 mb-6 tracking-tight">Filtrar Búsqueda</h2>
-      <form th:action="@{/productos-publicos}" method="get" class="flex flex-wrap md:flex-nowrap gap-6 items-end justify-between">
-        <div class="flex flex-col w-full md:w-1/5">
-          <label for="categoria" class="text-sm font-medium text-gray-700 mb-1">Categoría</label>
-          <select id="categoria" name="categoria"
-            class="bg-[#dadada] text-[#525252] px-4 py-2 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-[#640700]"
-            style="text-align-last: left;">
-            <option value="">Todas</option>
-            <option th:each="cat : ${categorias}" th:value="${cat}" th:text="${cat}" th:selected="${cat == selectedCategoria}"></option>
-          </select>
-        </div>
+  <div class="filter-card bg-white/90 backdrop-blur-md shadow-2xl border border-gray-200 rounded-3xl px-8 py-10 w-full max-w-[88rem]
+ animate-slide-in">
 
-        <div class="flex flex-col w-full md:w-1/5">
-          <label for="genero" class="text-sm font-medium text-gray-700 mb-1">Género</label>
-          <select id="genero" name="genero"
-            class="bg-[#dadada] text-[#525252] px-4 py-2 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-[#640700]"
-            style="text-align-last: left;">
-            <option value="">Todos</option>
-            <option value="hombre" th:selected="${'hombre' == selectedGenero}">Hombre</option>
-            <option value="mujer" th:selected="${'mujer' == selectedGenero}">Mujer</option>
-            <option value="niño" th:selected="${'niño' == selectedGenero}">Niño</option>
-            <option value="niña" th:selected="${'niña' == selectedGenero}">Niña</option>
-          </select>
-        </div>
-
-            <div class="flex flex-col w-full md:w-1/5">
-                <label for="talla" class="text-sm font-medium text-gray-700 mb-1">Talla</label>
-                <select id="talla" name="talla"
-                class="bg-[#dadada] text-[#525252] px-2 py-2 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-[#640700]"
-                style="text-align-last: left;">
-                <option value="">Todas</option>
-                <option value="S" th:selected="${'S' == selectedTalla}">S</option>
-                <option value="M" th:selected="${'M' == selectedTalla}">M</option>
-                <option value="L" th:selected="${'L' == selectedTalla}">L</option>
-                <option value="XL" th:selected="${'XL' == selectedTalla}">XL</option>
-                </select>
-            </div>
-
-            <div class="flex flex-col w-full md:w-1/5">
-                <label for="search" class="text-sm font-medium text-gray-700 mb-1">Buscar</label>
-                <input type="text" id="search" name="search" th:value="${searchTerm}" placeholder="Nombre o descripción..."
-                class="bg-[#dadada] text-[#525252] px-4 py-2 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-[#640700] placeholder:text-[#888888]" />
-            </div>
-
-            <div class="flex gap-3 w-full md:w-auto justify-center md:justify-end">
-                <button type="submit" class="w-10 h-10 flex items-center justify-center rounded-full bg-black hover:bg-neutral-800 text-white transition" title="Aplicar Filtros">
-                    <i class="fas fa-filter text-lg"></i>
-                </button>
-
-                <a th:href="@{/productos-publicos}" class="w-10 h-10 flex items-center justify-center rounded-full bg-[#7a1a1a] hover:bg-[#a31919] text-white transition" title="Limpiar Filtros">
-                    <i class="fas fa-times text-lg"></i>
-                </a>
-            </div>
-        </form>
+    <!-- Título con icono -->
+    <div class="flex items-center gap-3 mb-8">
+      <div class="w-10 h-10 bg-gradient-to-r from-topi-red to-topi-red-dark rounded-lg flex items-center justify-center shadow-md">
+        <i class="bi bi-funnel text-white text-lg"></i>
+      </div>
+      <h2 class="text-3xl font-bold text-gray-900 tracking-tight">Filtrar Productos</h2>
     </div>
+
+    <form th:action="@{/productos-publicos}" method="get"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Categoría -->
+      <div>
+        <label for="categoria" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+          <i class="bi bi-tags text-topi-red text-lg"></i>
+          <span>Categoría</span>
+        </label>
+
+        <select id="categoria" name="categoria"
+          class="select-custom w-full px-4 py-3 rounded-xl bg-gray-100 text-gray-700 focus:ring-2 focus:ring-topi-red-dark">
+          <option value="">Todas</option>
+          <option th:each="cat : ${categorias}" 
+                  th:value="${cat}" 
+                  th:text="${cat}" 
+                  th:selected="${cat == selectedCategoria}">
+          </option>
+        </select>
+      </div>
+
+      <!-- Género -->
+      <div>
+        <label for="genero" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+          <i class="bi bi-person text-topi-red text-lg"></i>
+          <span>Género</span>
+        </label>
+
+        <select id="genero" name="genero"
+          class="select-custom w-full px-4 py-3 rounded-xl bg-gray-100 text-gray-700 focus:ring-2 focus:ring-topi-red-dark">
+          <option value="">Todos</option>
+          <option value="hombre" th:selected="${'hombre' == selectedGenero}">Hombre</option>
+          <option value="mujer" th:selected="${'mujer' == selectedGenero}">Mujer</option>
+          <option value="niño" th:selected="${'niño' == selectedGenero}">Niño</option>
+          <option value="niña" th:selected="${'niña' == selectedGenero}">Niña</option>
+        </select>
+      </div>
+
+      <!-- Talla -->
+      <div>
+        <label for="talla" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+          <i class="bi bi-rulers text-topi-red text-lg"></i>
+          <span>Talla</span>
+        </label>
+
+        <select id="talla" name="talla"
+          class="select-custom w-full px-4 py-3 rounded-xl bg-gray-100 text-gray-700 focus:ring-2 focus:ring-topi-red-dark">
+          <option value="">Todas</option>
+          <option value="S" th:selected="${'S' == selectedTalla}">S</option>
+          <option value="M" th:selected="${'M' == selectedTalla}">M</option>
+          <option value="L" th:selected="${'L' == selectedTalla}">L</option>
+          <option value="XL" th:selected="${'XL' == selectedTalla}">XL</option>
+        </select>
+      </div>
+
+      <!-- Buscar -->
+      <div>
+        <label for="search" class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+          <i class="bi bi-search text-topi-red text-lg"></i>
+          <span>Buscar producto</span>
+        </label>
+
+        <input type="text" id="search" name="search" th:value="${searchTerm}"
+          placeholder="Nombre o descripción..."
+          class="input-custom w-full px-4 py-3 rounded-xl bg-gray-100 text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-topi-red-dark" />
+      </div>
+
+      <!-- Botones -->
+      <div class="md:col-span-2 lg:col-span-4 flex flex-col sm:flex-row gap-4 justify-end mt-4">
+
+        <!-- Aplicar -->
+        <button type="submit" 
+          class="bg-gradient-to-r from-topi-red to-topi-red-dark hover:scale-105 text-white font-semibold py-3 px-8 rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
+          <i class="bi bi-funnel"></i>
+          <span>Aplicar Filtros</span>
+        </button>
+
+        <!-- Limpiar -->
+        <a th:href="@{/productos-publicos}" 
+          class="bg-gradient-to-r from-gray-700 to-gray-800 hover:scale-105 text-white font-semibold py-3 px-8 rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
+          <i class="bi bi-x-circle"></i>
+          <span>Limpiar Filtros</span>
+        </a>
+      </div>
+
+    </form>
+
+  </div>
 </main>
 
     <div th:if="${#lists.isEmpty(productos)}" class="text-center text-black text-xl py-10">
         No se encontraron productos con los criterios de búsqueda.
     </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-6 lg:px-16">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 px-6 lg:px-16">
   <div th:each="producto : ${productos}" 
-       class="bg-white rounded-2xl shadow-sm hover:shadow-md border border-gray-100 max-w-xs w-full mx-auto transition-transform duration-300 hover:scale-[1.02]">
-    
-    <img th:src="${producto.imagenUrl != null and producto.imagenUrl != '' ? producto.imagenUrl : 'https://placehold.co/400x300/eeeeee/000000?text=Sin+Imagen'}"
-         alt="Imagen del producto"
-         class="w-full h-56 object-cover rounded-t-2xl" />
-    
-    <div class="p-4 space-y-2 text-left">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-medium text-gray-900 truncate" th:text="${producto.nombre}">Nombre</h3>
-        <div class="text-sm text-gray-800 font-semibold">
-          <span th:if="${producto.descuento > 0}" 
-                class="text-red-600 font-semibold" 
-                th:text="'S/' + ${#numbers.formatDecimal(producto.precio * (1 - producto.descuento/100), 1, 2)}">S/XX.XX</span>
+       class="product-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-transform duration-500 hover:scale-[1.03] border border-gray-200">
+
+    <!-- Imagen con gradiente y zoom -->
+    <div class="relative h-64 overflow-hidden bg-gray-100">
+      
+      <!-- Badge de descuento -->
+      <div th:if="${producto.descuento > 0}" 
+           class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+        <span th:text="${#numbers.formatDecimal(producto.descuento, 0, 0) + '% OFF'}"></span>
+      </div>
+
+      <img th:src="${producto.imagenUrl != null && producto.imagenUrl != '' ? producto.imagenUrl : 'https://placehold.co/400x300/eeeeee/000000?text=Sin+Imagen'}"
+           alt="Imagen del producto"
+           class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+
+      <!-- Gradiente estético -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent"></div>
+
+      <!-- Etiquetas categoría y género -->
+      <div class="absolute top-3 right-3 flex flex-col gap-2">
+        <span class="text-xs font-semibold bg-white/90 text-gray-700 px-2 py-1 rounded-full shadow">
+          <i class="bi bi-tag mr-1"></i>
+          <span th:text="${producto.categoria}"></span>
+        </span>
+        <span class="text-xs font-semibold bg-white/90 text-gray-700 px-2 py-1 rounded-full shadow">
+          <i class="bi bi-person mr-1"></i>
+          <span th:text="${producto.genero}"></span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="p-5 space-y-2 text-left">
+
+      <!-- Nombre + precio -->
+      <div class="flex items-start justify-between">
+        <h3 class="text-base font-bold text-gray-900 line-clamp-2" th:text="${producto.nombre}"></h3>
+
+        <!-- Precio -->
+        <div class="text-sm font-semibold text-right">
+          <span th:if="${producto.descuento > 0}"
+                class="text-topi-red font-bold"
+                th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio * (1 - producto.descuento/100), 1, 2)}">
+          </span>
           <span th:unless="${producto.descuento > 0}"
-                th:text="'S/' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">S/XX.XX</span>
+                class="text-gray-900 font-bold"
+                th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">
+          </span>
         </div>
       </div>
 
-      <p class="text-sm text-gray-500 leading-tight" th:text="${producto.categoria} + ' - ' + ${producto.genero} + ' - Talla: ' + ${producto.talla}">
-        Categoría - Género - Talla
+      <!-- Categoría / Género / Talla -->
+      <p class="text-xs text-gray-600" 
+         th:text="${producto.categoria} + ' - ' + ${producto.genero} + ' - Talla: ' + ${producto.talla}">
       </p>
 
+      <!-- Precio tachado + badge -->
       <div th:if="${producto.descuento > 0}" class="flex items-center gap-2 text-xs">
         <span class="line-through text-gray-400"
-              th:text="'S/' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">S/XX.XX</span>
-        <span class="bg-red-100 text-red-600 font-medium px-2 py-0.5 rounded-full"
-              th:text="${#numbers.formatDecimal(producto.descuento, 0, 0) + '% OFF'}">20% OFF</span>
+              th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 2)}"></span>
+
+        <span class="bg-red-100 text-red-600 font-semibold px-2 py-0.5 rounded-full shadow-sm"
+              th:text="${#numbers.formatDecimal(producto.descuento, 0, 0) + '% OFF'}"></span>
       </div>
 
-      <p class="text-xs font-medium mt-2"
+      <!-- Stock -->
+      <p class="text-xs font-semibold mt-1 flex items-center gap-1"
          th:classappend="${producto.stock > 0 ? 'text-green-600' : 'text-red-500'}">
-        Stock: <span th:text="${producto.stock}">0</span>
-        <span th:if="${producto.stock == 0}" class="ml-1">(Agotado)</span>
+        <i th:class="${producto.stock > 0 ? 'bi bi-check-circle-fill' : 'bi bi-x-circle-fill'}"></i>
+        Stock:
+        <span th:text="${producto.stock}"></span>
+        <span th:if="${producto.stock == 0}">(Agotado)</span>
       </p>
 
+      <!-- Botones -->
       <div class="flex flex-col gap-2 mt-3">
-        <button class="bg-gray-200 text-gray-500 font-medium py-1.5 rounded-lg text-sm cursor-not-allowed" disabled>
-          Agregar al Carrito
-        </button>
-
+        <!-- Botón detalles -->
         <button onclick="showProductDetailsModal(this)"
                 th:data-id="${producto.id}"
                 th:data-nombre="${producto.nombre}"
@@ -410,94 +553,243 @@
                 th:data-stock="${producto.stock}"
                 th:data-imagenurl="${producto.imagenUrl}"
                 th:data-tela="${producto.tela}"
-                class="bg-red-700 hover:bg-red-800 text-white font-medium py-1.5 rounded-lg text-sm transition">
+                class="border-2 border-gray-300 hover:border-topi-red hover:text-topi-red text-gray-700 font-semibold py-2 rounded-xl text-sm transition-all duration-300 text-center shadow-sm">
+          <i class="bi bi-eye mr-1"></i>
           Ver más detalles
         </button>
+
       </div>
+
     </div>
   </div>
 </div>
 
-<div id="productDetailsModal" class="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50 hidden">
-  <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-4xl w-full mx-4 p-6 relative border border-gray-200">
-    
-    <button onclick="hideProductDetailsModal()" 
-            class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl font-bold leading-none">
-      &times;
-    </button>
 
-    <div class="flex flex-col md:flex-row gap-8">
-      <div class="md:w-1/2">
-        <img id="modal-imagen"
-             src="https://placehold.co/400x300/eeeeee/000000?text=Producto"
-             alt="Imagen del producto"
-             class="w-full h-72 md:h-96 object-cover rounded-xl border border-gray-200" />
-      </div>
+<!-- Modal adaptado al diseño premium -->
+<div id="productDetailsModal" class="fixed inset-0 z-50 hidden">
+  
+  <!-- Fondo oscuro con blur -->
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="hideProductDetailsModal()"></div>
 
-      <div class="md:w-1/2 flex flex-col gap-3 text-gray-800">
-        <h3 id="modal-nombre" class="text-2xl font-semibold text-gray-900">Nombre del Producto</h3>
-        <div class="text-sm space-y-1 text-gray-600">
-          <p><span class="font-medium text-gray-700">Categoría:</span> <span id="modal-categoria"></span></p>
-          <p><span class="font-medium text-gray-700">Género:</span> <span id="modal-genero"></span></p>
-          <p><span class="font-medium text-gray-700">Talla:</span> <span id="modal-talla"></span></p>
-          <p><span class="font-medium text-gray-700">Tela:</span> <span id="modal-tela"></span></p>
-        </div>
-        <p id="modal-descripcion" class="text-sm text-gray-600 leading-relaxed border-t pt-4 mt-2">
-          Descripción detallada del producto.
-        </p>
+  <div class="absolute inset-0 flex items-center justify-center p-4">
 
-        <div class="flex items-center gap-3 pt-3 border-t text-lg">
-          <span id="modal-precio-descuento"
-                class="text-red-600 font-semibold hidden"></span>
-          <span id="modal-precio-original"
-                class="text-gray-800 font-medium"></span>
-          <span id="modal-descuento-badge"
-                class="text-xs font-semibold bg-red-100 text-red-600 px-2 py-0.5 rounded-full hidden"></span>
+    <div class="bg-white rounded-xl shadow-2xl max-w-5xl w-full mx-auto overflow-hidden 
+                animate-slide-in transform transition-all duration-300 relative">
+
+      <!-- Botón cerrar -->
+      <button onclick="hideProductDetailsModal()" 
+              class="absolute top-3 right-3 z-10 w-8 h-8 md:w-10 md:h-10 bg-white/70 hover:bg-white 
+                     rounded-full flex items-center justify-center shadow-md transition-all duration-200 
+                     focus:outline-none ring-2 ring-transparent hover:ring-gray-300">
+        <i class="bi bi-x-lg text-gray-700 text-lg"></i>
+      </button>
+
+      <div class="flex flex-col lg:flex-row">
+
+        <!-- Imagen -->
+        <div class="lg:w-2/5 xl:w-1/2 bg-white p-6 flex items-center justify-center border-r border-gray-100">
+          <img id="modal-imagen"
+               src="https://placehold.co/400x300/eeeeee/000000?text=Producto"
+               alt="Imagen del producto"
+               class="max-h-[500px] w-full object-contain rounded-lg">
         </div>
 
-        <p id="modal-stock" class="text-sm font-medium text-gray-700 pt-2"></p>
+        <!-- Información -->
+        <div class="lg:w-3/5 xl:w-1/2 p-6 md:p-10 text-gray-800">
+
+          <h3 id="modal-nombre" class="text-3xl font-extrabold text-gray-900 mb-2 leading-tight">
+            Nombre del Producto
+          </h3>
+
+          <!-- Categoría y género -->
+          <div class="flex items-center gap-3 mb-6 text-sm">
+            <span class="text-gray-500 font-medium">Categoría:</span>
+            <span id="modal-categoria" class="font-semibold text-gray-700"></span>
+            <span class="text-gray-500 font-medium ml-4">Género:</span>
+            <span id="modal-genero" class="font-semibold text-gray-700"></span>
+          </div>
+
+          <!-- Descripción -->
+          <p id="modal-descripcion" class="text-gray-600 mb-6 leading-relaxed border-b pb-6">
+            Descripción detallada del producto.
+          </p>
+
+          <!-- Talla y Tela -->
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+              <div class="text-sm text-gray-500 mb-1">Talla</div>
+              <div id="modal-talla" class="text-xl font-bold text-gray-900"></div>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+              <div class="text-sm text-gray-500 mb-1">Material</div>
+              <div id="modal-tela" class="text-xl font-bold text-gray-900"></div>
+            </div>
+          </div>
+
+          <!-- Precios -->
+          <div class="flex items-end gap-3 mb-6 border-t pt-6 text-lg">
+            <span id="modal-precio-descuento" 
+                  class="text-4xl font-extrabold text-red-600 hidden"></span>
+
+            <span id="modal-precio-original" 
+                  class="text-2xl font-semibold text-gray-500 line-through"></span>
+
+            <span id="modal-descuento-badge"
+                  class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-bold hidden"></span>
+          </div>
+
+          <!-- Stock -->
+          <div class="mb-8 border-b pb-6">
+            <div class="flex items-center gap-2">
+              <div id="modalStockIcon" class="w-5 h-5 flex items-center justify-center">
+                <i class="bi bi-check-circle-fill text-green-500 text-xl"></i>
+              </div>
+              <span id="modal-stock" class="font-medium text-gray-700 text-lg"></span>
+            </div>
+          </div>
+
+          <!-- Botones -->
+          <div class="flex flex-col md:flex-row gap-3">
+
+            <button onclick="hideProductDetailsModal()"
+                    class="flex-1 bg-white border-2 border-gray-300 text-gray-700 
+                           hover:border-gray-500 hover:text-gray-900 font-semibold py-3 
+                           rounded-xl transition-all duration-200">
+              Seguir viendo
+            </button>
+
+            <button id="modalAddToCart"
+                    class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 
+                           rounded-xl transition-all duration-300 shadow-lg shadow-gray-400/50">
+              <span class="flex items-center justify-center gap-2">
+                <i class="bi bi-bag-plus text-lg"></i>
+                <span>Añadir al carrito</span>
+              </span>
+            </button>
+
+          </div>
+
+        </div>
       </div>
     </div>
   </div>
+
 </div>
 
-<footer class="bg-white border-t border-gray-200 text-gray-700 text-sm mt-16">
-  <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Topitop</h5>
-      <p class="text-sm leading-relaxed">Ropa de moda para toda la familia con estilo, comodidad y calidad.</p>
-    </div>
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Enlaces útiles</h5>
-      <ul class="space-y-2">
-        <li><a href="/" class="hover:underline">Inicio</a></li>
-        <li><a href="/productos-publicos" class="hover:underline">Productos</a></li>
-        <li><a href="/login" class="hover:underline">Iniciar sesión</a></li>
-        <li><a href="/registro" class="hover:underline">Registrarse</a></li>
-      </ul>
-    </div>
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Contáctanos</h5>
-      <ul class="space-y-2">
-        <li>📍 Av. Cutervo 123, Ica, Perú</li>
-        <li>📞 +51 987 654 321</li>
-        <li>✉️ soporte_ica@topitop.com</li>
-      </ul>
-    </div>
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Síguenos</h5>
-      <div class="flex space-x-4">
-        <a href="#" class="hover:text-blue-500"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" class="hover:text-pink-500"><i class="fab fa-instagram"></i></a>
-        <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
+
+<!-- Footer -->
+  <footer class="relative z-10 bg-gradient-to-b from-white to-gray-50 border-t border-gray-200 mt-10">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Columna 1: Brand -->
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="w-8 h-8 bg-topi-red rounded-lg flex items-center justify-center mr-2">
+              <i class="bi bi-shop text-white text-lg"></i>
+            </div>
+            <h5 class="text-xl font-bold text-gray-900">Topitop</h5>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            Ropa de moda para toda la familia con estilo, comodidad y calidad. Tu destino favorito para las últimas tendencias.
+          </p>
+          <div class="flex space-x-3">
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-topi-red rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-facebook-f text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-pink-500 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-instagram text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-400 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-twitter text-gray-600 group-hover:text-white"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna 2: Enlaces -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-3 flex items-center">
+            <i class="bi bi-link-45deg mr-2 text-topi-red"></i>
+            Enlaces útiles
+          </h5>
+          <ul class="space-y-2">
+            <li>
+              <a href="/" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-house-door text-sm"></i>
+                <span>Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="/productos-publicos" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-bag text-sm"></i>
+                <span>Productos</span>
+              </a>
+            </li>
+            <li>
+              <a href="/login" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-box-arrow-in-right text-sm"></i>
+              <span>Iniciar sesión</span>
+              </a>
+            </li>
+            <li>
+              <a href="/registro" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-person-plus text-sm"></i>
+                <span>Registrarse</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Contacto -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-chat-dots mr-2 text-topi-red"></i>
+            Contáctanos
+          </h5>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="bi bi-geo-alt text-topi-red mr-3 mt-1"></i>
+              <span class="text-gray-600 text-sm">Av. Cutervo 123, Ica, Perú</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-telephone text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">+51 987 654 321</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-envelope text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">soporte_ica@topitop.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Newsletter -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-bell mr-2 text-topi-red"></i>
+            Novedades
+          </h5>
+          <p class="text-sm text-gray-600 mb-3">
+            Suscríbete para recibir ofertas exclusivas y nuevas colecciones.
+          </p>
+          <div class="flex">
+            <input type="email" placeholder="Tu email" class="flex-grow px-3 py-2 border border-gray-300 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-topi-red focus:border-transparent">
+            <button class="bg-topi-red hover:bg-red-700 text-white px-4 rounded-r-lg transition-colors">
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Línea divisoria y copyright -->
+      <div class="border-t border-gray-200 mt-10 pt-6">
+        <div class="text-center">
+          <p class="text-gray-500 text-sm">
+            © 2025 Topitop. Todos los derechos reservados.
+          </p>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="text-center text-gray-500 text-xs py-4 border-t border-gray-200">
-    © 2025 Topitop. Todos los derechos reservados.
-  </div>
-</footer>
+  </footer>
 
 
 <script>

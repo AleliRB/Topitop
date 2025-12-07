@@ -3,8 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topito - Nosotros</title>
+    <title>Topitop - Nosotros</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'topi-red': '#e11d48',
+                        'topi-red-dark': '#be123c',
+                        'topi-gold': '#fbbf24',
+                        'topi-cream': '#fef3c7',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="icon" type="image/x-icon" href="./imgs/favico.png">
@@ -17,265 +51,760 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #e0e0e0; 
-            color: #e0e0e0;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .brand-red {
+            color: #b91c1c;
+        }
+        
+        .brand-bg-red {
+            background-color: #b91c1c;
+        }
+        
+        .border-brand-red {
+            border-color: #b91c1c;
+        }
+        
+        .hover-brand-red:hover {
+            color: #b91c1c;
+        }
+        
+        .shadow-brand {
+            box-shadow: 0 10px 30px rgba(185, 28, 28, 0.15);
+        }
+        
+        .text-primary {
+            color: #1a1a1a;
+        }
+        
+        .bg-primary {
+            background-color: #1a1a1a;
+        }
+        
+        .border-primary {
+            border-color: #1a1a1a;
+        }
+        
+        .hover-primary:hover {
+            color: #1a1a1a;
+        }
+        
+        .bg-section {
+            background-color: #f5f5f5;
+        }
+        
+        /* Estilos para tarjetas giratorias */
+        .flip-card {
+            perspective: 1000px;
+            height: 280px;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
-            position: relative;
-            overflow-x: hidden; 
-            margin: 0;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
         }
-
-
+        
+        .flip-card-front {
+            background-color: #fff;
+            border: 1px solid #dcdcdc;
+            color: #1a1a1a;
+        }
+        
+        .flip-card-back {
+            background-color: white;
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
         @media (max-width: 768px) {
             nav {
                 flex-direction: column;
                 align-items: flex-start;
                 padding: 1rem;
             }
+            
             nav > div:first-child {
                 margin-bottom: 0.5rem;
             }
+            
             nav > div:last-child {
                 flex-direction: column;
                 align-items: flex-start;
                 width: 100%;
                 gap: 0.5rem;
             }
+            
             nav a {
                 width: 100%;
                 text-align: center;
                 padding: 0.5rem 0;
             }
-            header h1 {
+            
+            .hero-title {
                 font-size: 2.5rem;
             }
-            .section-card {
-                padding: 1.5rem;
+            
+            .section-padding {
+                padding: 3rem 1.5rem;
             }
-            .section-card h2 {
-                font-size: 1.75rem;
+            
+            .flip-card {
+                height: 250px;
             }
         }
     </style>
 </head>
 <body class="flex flex-col min-h-screen">
-    <header>
-        <div class="w-full max-w-7xl mx-auto py-3">
-            <div class="flex justify-between gap-8 items-center">
-            <div>
-                <a href="/bienvenida">
-                <img src="https://cdn.brandfetch.io/idQpqgVquN/w/122/h/47/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B" 
-                    alt="Topitop logo" 
-                    class="h-8 hover:opacity-90 transition duration-300" />
-                </a>
-            </div>
-
-            <div class="flex items-center gap-8">
-                <nav class="hidden lg:flex gap-8 text-black text-base">
-                <a href="/bienvenida" class="hover:underline text-black">Inicio</a>
-                <a href="/nosotros" class="hover:underline text-black">Nosotros</a>
-                <a href="/productos" class="hover:underline text-black">Productos</a>
-                </nav>
-
-                <span class="hidden lg:block text-black">|</span>
-
-                <div class="flex gap-4 items-center relative">
-                <a href="/carrito" class="relative" title="Ver Carrito">
-                    <i class="flex items-center justify-center bg-black text-white rounded-full w-[35px] h-[35px] bi bi-bag"></i>
-                    <span th:if="${carritoCount > 0}"
-                        th:text="${carritoCount}"
-                        class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
-                    </span>
-                </a>
-                <a href="/logout" title="Cerrar Sesión"
-                    class="flex items-center justify-center w-[35px] h-[35px] bg-red-700 hover:bg-red-800 text-white rounded-full transition duration-200">
-                    <i class="bi bi-box-arrow-right text-lg"></i>
-                </a>
-                </div>
-            </div>
-            </div>
-        </div>
-    </header>
-
-    <header class="bg-gradient-to-r from-red-600 to-red-800 text-white py-20">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">Sobre Topitop</h1>
-            <p class="text-xl md:text-2xl max-w-3xl mx-auto text-white/90">
-            Entre hilos y telas tejemos sueños, porque cada prenda bien hecha no solo viste el cuerpo, sino también la confianza y el alma.
-            </p>
-        </div>
-    </header>
-
-    <main class="max-w-7xl mx-auto px-6 py-20 space-y-20">
-        <section class="flex flex-col md:flex-row gap-12 items-center">
-            <div class="md:w-1/2">
-            <h2 class="text-3xl font-bold text-gray-800 mb-4">Nuestra Historia</h2>
-            <p class="text-gray-700 mb-4">
-                Topitop es una marca peruana de moda con más de 40 años de historia, nacida del esfuerzo emprendedor de la familia Flores. Fundada en 1983, evolucionó de un pequeño taller textil a convertirse en una de las principales cadenas de ropa del país, con presencia nacional ubicada en la región de Ica.
-                Con una sólida infraestructura de producción, exportamos prendas a mercados como Estados Unidos y Europa, y mantenemos un compromiso firme con la calidad, la innovación y el desarrollo sostenible. Hoy, combinamos nuestra red de tiendas físicas con una potente plataforma digital, llevando moda accesible y actual a miles de peruanos.
-            </p>
-            </div>
-            <div class="md:w-1/2">
-            <img src="https://elcomercio-gestion-prod.web.arc-cdn.net/resizer/v2/Z7C2JGIQ3VDH3MIXL72DPIW2XQ.jpg?auth=0c9f9477f79a38f951f6bd195ff60998535925ffa4a017675dbb46b837042fc6&width=1200&height=781&smart=true&quality=75" 
-                alt="AI Neural Network Visualization" 
-                class="rounded-2xl shadow-xl w-full">
-            </div>
-        </section>
-
-        <section class="bg-white/90 border border-gray-300 rounded-3xl p-12 shadow-xl">
-            <div class="text-center max-w-4xl mx-auto">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6">Nuestra Misión</h2>
-            <p class="text-xl text-gray-700 mb-8">
-                Ofrecer moda de calidad y accesible, impulsando el talento peruano y el desarrollo sostenible.
-            </p>
-            <div class="flex flex-wrap justify-center gap-8">
-                <div class="bg-white p-6 rounded-xl shadow-md w-full sm:w-64">
-                <div class="text-red-600 mb-4">
-                    <i class="fas fa-tshirt text-3xl"></i>
-                </div>
-                <h3 class="font-bold text-gray-800 mb-2">Moda para todos</h3>
-                <p class="text-gray-600">Diseñamos y vendemos ropa moderna, cómoda y accesible.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-md w-full sm:w-64">
-                <div class="text-red-600 mb-4">
-                    <i class="fas fa-users text-3xl"></i>
-                </div>
-                <h3 class="font-bold text-gray-800 mb-2">Talento local</h3>
-                <p class="text-gray-600">Apostamos por la industria textil peruana y su gente.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-md w-full sm:w-64">
-                <div class="text-red-600 mb-4">
-                    <i class="fas fa-recycle text-3xl"></i>
-                </div>
-                <h3 class="font-bold text-gray-800 mb-2">Compromiso sostenible</h3>
-                <p class="text-gray-600">Actuamos con responsabilidad social y ambiental.</p>
-                </div>
-            </div>
-            </div>
-        </section>
-
-        <section class="bg-white/90 border border-gray-300 rounded-3xl p-12 shadow-xl">
-        <h2 class="text-3xl font-bold text-gray-800 text-center mb-12">Nuestra Visión</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
-            
-            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 text-center">
-            <div class="text-red-600 mb-4">
-                <i class="fas fa-tshirt text-4xl"></i>
-            </div>
-            <h3 class="font-bold text-xl text-gray-800 mb-2">Moda Accesible</h3>
-            <p class="text-gray-600">Queremos que cada persona, en cualquier rincón del país, pueda vestir con estilo, calidad y a un precio justo.</p>
-            </div>
- 
-            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 text-center">
-            <div class="text-red-600 mb-4">
-                <i class="fas fa-users text-4xl"></i>
-            </div>
-            <h3 class="font-bold text-xl text-gray-800 mb-2">Personas Primero</h3>
-            <p class="text-gray-600">Creemos en el poder del trabajo peruano. Nuestra visión se basa en empoderar a nuestra gente y sus talentos.</p>
-            </div>
-            
-            <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 text-center">
-            <div class="text-red-600 mb-4">
-                <i class="fas fa-leaf text-4xl"></i>
-            </div>
-            <h3 class="font-bold text-xl text-gray-800 mb-2">Compromiso Sostenible</h3>
-            <p class="text-gray-600">Soñamos con un futuro donde la moda respete el medio ambiente y cree valor con responsabilidad social.</p>
-            </div>
-
-        </div>
-        </section>
-
-        <section class="bg-white/90 border border-gray-300 rounded-3xl p-12 shadow-xl">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 px-6 items-center">
-            <div class="space-y-6">
-            <img src="https://images.unsplash.com/photo-1542068829-1115f7259450?auto=format&fit=crop&w=700&q=80" alt="Contact clothing"
-                class="rounded-xl shadow-md">
-        </div>
+   <!-- Header -->
+  <header class="sticky top-0 z-50 header-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        
+        <!-- Logo -->
         <div>
-            <h2 class="text-3xl font-bold text-gray-800 mb-6">Déjanos un mensaje</h2>
-            <form id="contactForm" class="space-y-5">
-                <input type="text" name="name" placeholder="Nombre" required
-                class="w-full border border-black px-4 py-3 rounded-md text-gray-700">
-                <input type="email" name="email" placeholder="Email" required
-                class="w-full border border-black px-4 py-3 rounded-md text-gray-700">
-                <input type="tel" name="phone" placeholder="Telefono"
-                class="w-full border border-black px-4 py-3 rounded-md text-gray-700">
-                <textarea name="message" rows="5" placeholder="Mensaje" required
-                class="w-full border border-black px-4 py-3 rounded-md text-gray-700"></textarea>
+          <a href="/bienvenida" class="flex items-center gap-3">
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <img src="https://topitop.vtexassets.com/arquivos/logo-header-black.svg" 
+                     alt="Topitop logo" 
+                     class="h-9 hover:opacity-90 transition duration-300"/>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <!-- Navegación -->
+        <nav class="hidden lg:flex items-center gap-8 text-gray-700">
+          <a href="/bienvenida" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-house-door"></i>
+            <span>Inicio</span>
+          </a>
+          <a href="/nosotros" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2 text-topi-red border-b-2 border-topi-red pb-1">
+            <i class="bi bi-info-circle"></i>
+            <span>Nosotros</span>
+          </a>
+          <a href="/productos" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-bag"></i>
+            <span>Productos</span>
+          </a>
+          
+          <span class="text-gray-300">|</span>
+          
+          <!-- Carrito y usuario -->
+          <div class="flex items-center gap-4">
+            <a href="/carrito" class="relative" title="Ver Carrito">
+              <div class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors shadow-sm">
+                <i class="bi bi-bag text-gray-700"></i>
+                <span th:if="${carritoCount > 0}"
+                      th:text="${carritoCount}"
+                      class="absolute -top-1 -right-1 bg-topi-red text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-lg">
+                </span>
+              </div>
+            </a>
+            
+            <div class="relative">
+              <button id="userDropdown" class="w-10 h-10 bg-gradient-to-r from-topi-red to-topi-red-dark hover:from-red-700 hover:to-red-800 text-white rounded-full flex items-center justify-center transition-all shadow-lg" title="Menú de Usuario">
+                <i class="bi bi-person text-lg"></i>
+              </button>
+              <div id="dropdownMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-2xl py-2 z-50 hidden border border-gray-100">
+                <a href="/cliente/historial-boletas" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="bi bi-receipt text-topi-red"></i>
+                  <span>Historial de Boletas</span>
+                </a>
+                <div class="border-t border-gray-100 my-1"></div>
+                <a href="/logout" class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                  <i class="bi bi-box-arrow-right text-topi-red"></i>
+                  <span>Cerrar Sesión</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+        
+        <!-- Menú móvil -->
+        <button class="lg:hidden text-gray-700">
+          <i class="bi bi-list text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-                <button type="submit"
-                class="w-full bg-black text-white font-semibold py-3 rounded-full hover:bg-gray-800 transition">
-                Enviar
-                </button>
-            </form>
+    <!-- Hero Banner -->
+    <section class="relative h-[70vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
+        <!-- Aquí puedes reemplazar esta URL por la imagen que quieras usar -->
+        <div class="absolute inset-0 bg-cover bg-center" 
+             style="background-image: url('https://lacamara.pe/wp-content/uploads/2025/07/Topitop-1.jpg');">
+        </div>
+        
+        <div class="absolute inset-0 hero-overlay"></div>
+        
+        <div class="relative z-10 max-w-6xl mx-auto px-6 text-center text-white">
+            <h1 class="hero-title text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" data-aos="fade-up">
+                Sobre Topitop
+            </h1>
+            <p class="text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto mb-10 font-light leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                Entre hilos y telas tejemos sueños, porque cada prenda bien hecha no solo viste el cuerpo, sino también la confianza y el alma.
+            </p>
+            <div class="flex justify-center" data-aos="fade-up" data-aos-delay="400">
+                <a href="#historia" class="bg-red-700 text-white font-semibold py-3 px-8 rounded-full hover:bg-red-500 transition duration-300 shadow-lg hover:shadow-xl">
+                    Conoce más
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Historia -->
+    <section id="historia" class="section-padding py-0 bg-white" data-aos="fade-up">
+        <div class="max-w-full">
+            <div class="flex flex-col lg:flex-row items-stretch">
+                <div class="lg:w-1/2 order-2 lg:order-1 px-8 lg:px-16 py-12 lg:py-20 flex flex-col justify-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Nuestra Historia</h2>
+                    <p class="text-gray-700 text-base text-justify mb-6 leading-relaxed">
+                        Topitop es una marca peruana de moda con más de 40 años de historia, nacida del esfuerzo emprendedor de la familia Flores. Fundada en 1983, evolucionó de un pequeño taller textil a convertirse en una de las principales cadenas de ropa del país, con presencia nacional ubicada en la región de Ica.
+                    </p>
+                    <p class="text-gray-700 text-base text-justify mb-6 leading-relaxed">
+                        Con una sólida infraestructura de producción, exportamos prendas a mercados como Estados Unidos y Europa, y mantenemos un compromiso firme con la calidad, la innovación y el desarrollo sostenible. Hoy, combinamos nuestra red de tiendas físicas con una potente plataforma digital, llevando moda accesible y actual a miles de peruanos.
+                    </p>
+                </div>
+                <div class="lg:w-1/2 order-1 lg:order-2" data-aos="fade-left" data-aos-delay="300">
+                    <img src="https://elcomercio-gestion-prod.web.arc-cdn.net/resizer/v2/Z7C2JGIQ3VDH3MIXL72DPIW2XQ.jpg?auth=0c9f9477f79a38f951f6bd195ff60998535925ffa4a017675dbb46b837042fc6&width=1200&height=781&smart=true&quality=75" 
+                        alt="Historia de Topitop" 
+                        class="w-full h-full min-h-[500px] object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Misión -->
+    <section id="mision" class="section-padding py-0 bg-gray-50" data-aos="fade-up">
+        <div class="max-w-full">
+            <div class="flex flex-col lg:flex-row items-stretch">
+                <div class="lg:w-1/2 order-1 lg:order-1" data-aos="fade-right" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200" 
+                        alt="Misión Topitop" 
+                        class="w-full h-full min-h-[500px] object-cover">
+                </div>
+                <div class="lg:w-1/2 order-2 lg:order-2 px-8 lg:px-16 py-12 lg:py-20 flex flex-col justify-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Nuestra Misión</h2>
+                    <p class="text-gray-700 text-base text-justify mb-6 leading-relaxed">
+                        Diseñar y comercializar moda peruana de calidad, accesible y versátil, que se adapte al estilo de vida de nuestros clientes. Buscamos ser la marca de confianza que acompaña cada momento importante, ofreciendo colecciones que reflejan tendencias actuales con la calidez y autenticidad que nos caracteriza.
+                    </p>
+                    <p class="text-gray-700 text-base text-justify mb-6 leading-relaxed">
+                        Nos comprometemos a mantener estándares de excelencia en cada prenda, generando valor para nuestros colaboradores, socios y la comunidad, mientras impulsamos el crecimiento sostenible de la industria textil peruana.
+                    </p>
+                    <p class="text-gray-800 italic font-semibold text-lg mt-4">
+                        Topitop. Orgullo que se lleva puesto.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Visión -->
+    <section id="vision" class="section-padding py-0 bg-white" data-aos="fade-up">
+        <div class="max-w-full">
+            <div class="flex flex-col lg:flex-row items-stretch">
+                <div class="lg:w-1/2 order-2 lg:order-1 px-8 lg:px-16 py-12 lg:py-20 flex flex-col justify-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Nuestra Visión</h2>
+                    <p class="text-gray-700 text-base text-justify mb-6 leading-relaxed">
+                        Ser la marca líder de moda peruana, reconocida a nivel nacional e internacional por nuestra capacidad de innovación, calidad excepcional y compromiso con la sostenibilidad. Aspiramos a expandir nuestra presencia digital y física, conectando con nuevas generaciones de clientes.
+                    </p>
+                    <p class="text-gray-700 text-base text-justify mb-6 leading-relaxed">
+                        Visualizamos un futuro donde Topitop sea sinónimo de estilo peruano auténtico, donde cada prenda cuente una historia de diseño, dedicación y respeto por el medio ambiente. Queremos ser el referente que inspire confianza y orgullo en cada persona que nos elige.
+                    </p>
+                    <p class="text-gray-800 italic font-semibold text-lg mt-4">
+                        Evolucionar contigo, crecer juntos.
+                    </p>
+                </div>
+                <div class="lg:w-1/2 order-1 lg:order-2" data-aos="fade-left" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200" 
+                        alt="Visión Topitop" 
+                        class="w-full h-full min-h-[500px] object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Valores con Tarjetas Giratorias -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Nuestros Valores</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5">
+                <!-- Pasión -->
+                <div class="flip-card" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                                <i class="bi bi-heart text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary mb-3">Pasión</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-bold text-black mb-4">Pasión</h3>
+                            <p class="text-black/90 leading-relaxed text-xs">Amamos lo que hacemos y ponemos corazón en cada prenda que creamos, transmitiendo energía positiva a través de nuestro trabajo.</p>
+                            <div class="mt-6">
+                                <i class="bi bi-heart text-black/80 text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calidad -->
+                <div class="flip-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                                <i class="bi bi-award text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary mb-3">Calidad</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-bold text-black mb-4">Calidad</h3>
+                            <p class="text-black/90 text-xs leading-relaxed">Nos comprometemos con los más altos estándares en cada detalle, desde la selección de materiales hasta el producto final.</p>
+                            <div class="mt-6">
+                                <i class="bi bi-award text-black/80 text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sostenibilidad -->
+                <div class="flip-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                                <i class="bi bi-tree text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary mb-3">Sostenibilidad</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-bold text-black mb-4">Sostenibilidad</h3>
+                            <p class="text-black/90 text-xs leading-relaxed">Cuidamos el planeta en cada proceso de producción, implementando prácticas responsables con el medio ambiente.</p>
+                            <div class="mt-6">
+                                <i class="bi bi-tree text-black/80 text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Innovación -->
+                <div class="flip-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                                <i class="bi bi-lightbulb text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary mb-3">Innovación</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-bold text-black mb-4">Innovación</h3>
+                            <p class="text-black/90 text-xs leading-relaxed">Buscamos constantemente nuevas formas de mejorar nuestros productos y procesos para ofrecer lo mejor a nuestros clientes.</p>
+                            <div class="mt-6">
+                                <i class="bi bi-lightbulb text-black/80 text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Excelencia -->
+                <div class="flip-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center">
+                                <i class="bi bi-star text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-primary mb-3">Excelencia</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-bold text-black mb-4">Excelencia</h3>
+                            <p class="text-black/90 text-xs leading-relaxed">Buscamos la perfección en todo lo que hacemos, superando las expectativas de nuestros clientes continuamente.</p>
+                            <div class="mt-6">
+                                <i class="bi bi-star text-black/80 text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto con Imagen al Costado -->
+    <section class="py-24 bg-section">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[550px] w-full">
+                <div class="rounded-l-3xl overflow-hidden shadow-xl lg:rounded-r-none h-full" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1542068829-1115f7259450?auto=format&fit=crop&w=800&q=80"
+                        alt="Contacto"
+                        class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                </div>
+                <!-- Formulario -->
+                <div class="bg-white rounded-r-3xl lg:rounded-l-none p-10 shadow-xl border border-gray-100 flex flex-col justify-center h-full" data-aos="fade-left">
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-3 tracking-tight">Contáctanos</h2>
+                    <p class="text-gray-600 mb-10 leading-relaxed">Completa el formulario y te responderemos lo antes posible.</p>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label class="text-sm font-medium text-gray-700 mb-1 block">Nombre</label>
+                            <input type="text" name="name" placeholder="Ingresa tu nombre" required
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-gray-800 
+                                focus:outline-none focus:ring-2 focus:ring-red-700 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-700 mb-1 block">Email</label>
+                            <input type="email" name="email" placeholder="Ingresa tu correo" required
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-gray-800 
+                                focus:outline-none focus:ring-2 focus:ring-red-700 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-700 mb-1 block">Teléfono</label>
+                            <input type="tel" name="phone" placeholder="Opcional"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-gray-800 
+                                focus:outline-none focus:ring-2 focus:ring-red-700 focus:bg-white transition">
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium text-gray-700 mb-1 block">Mensaje</label>
+                            <textarea name="message" rows="5" placeholder="Escribe aquí tu mensaje" required
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-gray-800 
+                                    focus:outline-none focus:ring-2 focus:ring-red-700 focus:bg-white transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-sky-700 text-white font-semibold py-3 rounded-xl hover:bg-sky-800 transition-all duration-300 shadow-md hover:shadow-xl">
+                            Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sección Encuéntranos Aquí -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">Encuéntranos aquí</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg">Visítanos en nuestra sede principal y descubre el corazón de Topitop</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Información de contacto -->
+               <div class="space-y-4">
+
+    <!-- Dirección -->
+    <div class="group bg-gradient-to-br from-white to-gray-50 border border-gray-200 rounded-2xl p-5 shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-[1.01] relative overflow-hidden">
+        
+        <div class="flex items-start gap-4 relative z-10">
+            
+            <!-- Icono con contorno -->
+            <div class="w-12 h-12 border-2 border-red-600 rounded-full flex items-center justify-center">
+                <i class="bi bi-geo-alt-fill text-red-600 text-xl"></i>
+            </div>
+
+            <div class="flex-1">
+                <h3 class="text-lg font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-2">Dirección</h3>
+                <p class="text-gray-700 text-sm leading-relaxed flex gap-2">
+                    <span>📍</span> Av. Cutervo 123, Ica, Perú
+                </p>
+                <div class="mt-3 pt-3 border-t border-gray-200">
+                    <p class="text-xs text-gray-500 flex items-center gap-2">
+                        <i class="bi bi-clock text-red-600 text-xs"></i>
+                        Visítanos en nuestra tienda física
+                    </p>
+                </div>
+            </div>
         </div>
     </div>
 
-        <!-- Modal -->
-        <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-            <div class="bg-white p-8 rounded-xl text-center shadow-lg w-80">
-            <h3 class="text-xl font-semibold text-gray-800 mb-4">Mensaje enviado</h3>
-            <p class="text-gray-600 mb-6">Gracias por contactarnos. Te responderemos pronto.</p>
+    <!-- Teléfono -->
+    <div class="group bg-gradient-to-br from-white to-gray-50 border border-gray-200 rounded-2xl p-5 shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-[1.01] relative overflow-hidden">
+        
+        <div class="flex items-start gap-4 relative z-10">
+
+            <div class="relative w-12 h-12 border-2 border-green-600 rounded-full flex items-center justify-center">
+            <i class="bi bi-telephone-fill text-green-600 text-xl"></i>
+            <span class="absolute -top-0.5 -right-0 w-2.5 h-2.5 bg-green-500 rounded-full animate-ping"></span>
+            <span class="absolute -top-0.5 -right-0 w-2.5 h-2.5 bg-green-500 rounded-full"></span>
+        </div>
+
+            <div class="flex-1">
+                <h3 class="text-lg font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-2">Teléfono</h3>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-lg">📞</span>
+                    <a href="tel:+51987654321" class="text-gray-700 text-sm font-semibold hover:text-green-600 transition-colors">+51 987 654 321</a>
+                </div>
+                <div class="mt-3 pt-3 border-t border-gray-200">
+                    <div class="flex items-center gap-2 text-xs text-gray-600">
+                        <i class="bi bi-clock-fill text-green-600 text-xs"></i>
+                        <span class="font-medium">Lunes a Viernes:</span>
+                        <span class="text-gray-700">9:00 AM - 7:00 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Correo -->
+    <div class="group bg-gradient-to-br from-white to-gray-50 border border-gray-200 rounded-2xl p-5 shadow-lg hover:shadow-xl transition-all duration-500 hover:scale-[1.01] relative overflow-hidden">
+
+        <div class="flex items-start gap-4 relative z-10">
+
+            <!-- Icono con contorno -->
+            <div class="w-12 h-12 border-2 border-blue-600 rounded-full flex items-center justify-center">
+                <i class="bi bi-envelope-fill text-blue-600 text-xl"></i>
+            </div>
+
+            <div class="flex-1">
+                <h3 class="text-lg font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-2">Correo electrónico</h3>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-lg">✉️</span>
+                    <a href="mailto:soporte_ica@topitop.com" class="text-gray-700 text-sm hover:text-blue-600 transition-colors break-all">soporte_ica@topitop.com</a>
+                </div>
+                <div class="mt-3 pt-3 border-t border-gray-200">
+                    <div class="flex items-center gap-2">
+                        <i class="bi bi-lightning-charge-fill text-blue-600 text-sm"></i>
+                        <p class="text-xs text-gray-600">
+                            <span class="font-medium text-blue-600">Respuesta rápida:</span> En menos de 24 horas
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+                
+                <!-- Mapa de ubicación -->
+                <div class="lg:col-span-2" data-aos="fade-left">
+                    <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm h-full">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-xl font-bold text-primary">Nuestra ubicación</h3>
+                            <p class="text-gray-600 mt-1">Ven a conocernos en nuestra sede principal</p>
+                        </div>
+                        <div class="h-96 bg-gray-100 flex items-center justify-center relative">
+                            <div class="h-96 w-full rounded-2xl overflow-hidden">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7740.222548865701!2d-75.7267794!3d-14.0706059!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9110e2972702fce7%3A0x87cd5052b6c650ae!2sTopitop!5e0!3m2!1ses-419!2spe!4v1765050501460!5m2!1ses-419!2spe"
+                                    class="w-full h-full border-0"
+                                    allowfullscreen=""
+                                    loading="lazy">
+                                </iframe>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-gray-50 border-t border-gray-200">
+                            <div class="flex items-center justify-center gap-2 text-gray-600">
+                                <i class="bi bi-info-circle"></i>
+                                <p class="text-sm">Haz clic en "Ver en Google Maps" para obtener indicaciones</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+  <footer class="relative z-10 bg-gradient-to-b from-white to-gray-50 mt-10 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Columna 1: Brand -->
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="w-8 h-8 bg-topi-red rounded-lg flex items-center justify-center mr-2">
+              <i class="bi bi-shop text-white text-lg"></i>
+            </div>
+            <h5 class="text-xl font-bold text-gray-900">Topitop</h5>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            Ropa de moda para toda la familia con estilo, comodidad y calidad. Tu destino favorito para las últimas tendencias.
+          </p>
+          <div class="flex space-x-3">
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-topi-red rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-facebook-f text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-pink-500 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-instagram text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-400 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-twitter text-gray-600 group-hover:text-white"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna 2: Enlaces -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-3 flex items-center">
+            <i class="bi bi-link-45deg mr-2 text-topi-red"></i>
+            Enlaces útiles
+          </h5>
+          <ul class="space-y-2">
+            <li>
+              <a href="/" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-house-door text-sm"></i>
+                <span>Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="/productos-publicos" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-bag text-sm"></i>
+                <span>Productos</span>
+              </a>
+            </li>
+            <li>
+              <a href="/nosotros" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-info-circle"></i>
+                <span>Nosotros</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="/login" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-box-arrow-in-right text-sm"></i>
+              <span>Iniciar sesión</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Contacto -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-chat-dots mr-2 text-topi-red"></i>
+            Contáctanos
+          </h5>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="bi bi-geo-alt text-topi-red mr-3 mt-1"></i>
+              <span class="text-gray-600 text-sm">Av. Cutervo 123, Ica, Perú</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-telephone text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">+51 987 654 321</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-envelope text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">soporte_ica@topitop.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Newsletter -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-bell mr-2 text-topi-red"></i>
+            Novedades
+          </h5>
+          <p class="text-sm text-gray-600 mb-3">
+            Suscríbete para recibir ofertas exclusivas y nuevas colecciones.
+          </p>
+          <div class="flex">
+            <input type="email" placeholder="Tu email" class="flex-grow px-3 py-2 border border-gray-300 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-topi-red focus:border-transparent">
+            <button class="bg-topi-red hover:bg-red-700 text-white px-4 rounded-r-lg transition-colors">
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Línea divisoria y copyright -->
+      <div class="border-t border-gray-200 mt-10 pt-6">
+        <div class="text-center">
+          <p class="text-gray-500 text-sm">
+            © 2025 Topitop. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white p-8 rounded-2xl text-center shadow-2xl w-full max-w-md" data-aos="zoom-in">
+            <div class="w-16 h-16 mx-auto mb-6 bg-red-50 rounded-full flex items-center justify-center">
+                <i class="bi bi-check-circle-fill text-3xl text-red-700"></i>
+            </div>
+            <h3 class="text-2xl font-semibold text-primary mb-4">¡Mensaje enviado!</h3>
+            <p class="text-gray-600 mb-8">Gracias por contactarnos. Te responderemos pronto.</p>
             <button onclick="closeModal()"
-                class="bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition">Cerrar</button>
-            </div>
-        </div>
-        </section>
-    </main>
-
-    <footer class="bg-white border-t border-gray-200 text-gray-700 text-sm mt-16">
-    <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        <div>
-        <h5 class="text-base font-semibold text-gray-900 mb-3">Topitop</h5>
-        <p class="text-sm leading-relaxed">Ropa de moda para toda la familia con estilo, comodidad y calidad.</p>
-        </div>
-        <div>
-        <h5 class="text-base font-semibold text-gray-900 mb-3">Enlaces útiles</h5>
-        <ul class="space-y-2">
-            <li><a href="/" class="hover:underline">Inicio</a></li>
-            <li><a href="/productos-publicos" class="hover:underline">Productos</a></li>
-            <li><a href="/login" class="hover:underline">Iniciar sesión</a></li>
-            <li><a href="/registro" class="hover:underline">Registrarse</a></li>
-        </ul>
-        </div>
-        <div>
-        <h5 class="text-base font-semibold text-gray-900 mb-3">Contáctanos</h5>
-        <ul class="space-y-2">
-            <li>📍 Av. Cutervo 123, Ica, Perú</li>
-            <li>📞 +51 987 654 321</li>
-            <li>✉️ soporte_ica@topitop.com</li>
-        </ul>
-        </div>
-        <div>
-        <h5 class="text-base font-semibold text-gray-900 mb-3">Síguenos</h5>
-        <div class="flex space-x-4">
-            <a href="#" class="hover:text-blue-500"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="hover:text-pink-500"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
-        </div>
+                class="bg-red-700 text-white px-8 py-3 rounded-lg hover:bg-red-800 transition duration-300 font-medium">
+                Cerrar
+            </button>
         </div>
     </div>
-
-    <div class="text-center text-gray-500 text-xs py-4 border-t border-gray-200">
-        © 2025 Topitop. Todos los derechos reservados.
-    </div>
-    </footer>
 
     <script>
-    const form = document.getElementById('contactForm');
-    const modal = document.getElementById('modal');
+        // Inicializar AOS (animaciones)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Manejo del formulario de contacto
+        const form = document.getElementById('contactForm');
+        const modal = document.getElementById('modal');
 
-    form.addEventListener('submit', function (e) {
-        e.preventDefault(); // Evita que se recargue
-        form.reset();       // Limpia el formulario
-        modal.classList.remove('hidden'); // Muestra modal
-    });
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Evita que se recargue
+            form.reset();       // Limpia el formulario
+            modal.classList.remove('hidden'); // Muestra modal
+            
+            // Cerrar modal automáticamente después de 5 segundos
+            setTimeout(() => {
+                closeModal();
+            }, 5000);
+        });
 
-    function closeModal() {
-        modal.classList.add('hidden'); // Oculta modal
-    }
+        function closeModal() {
+            modal.classList.add('hidden'); // Oculta modal
+        }
+        
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Para dispositivos táctiles - agregar clase para voltear al tocar
+        document.querySelectorAll('.flip-card').forEach(card => {
+            card.addEventListener('touchstart', function(e) {
+                this.classList.toggle('flipped');
+            });
+        });
     </script>
 </body>
 </html>

@@ -3,509 +3,950 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Carrito</title>
+    <title>Mi Carrito - TopiTop</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'topi-red': '#DC2A2A',
+                        'topi-red-dark': '#B32020',
+                        'topi-gold': '#FFD700',
+                        'topi-cream': '#FFF8E1',
+                        'topi-success': '#10B981',
+                        'topi-warning': '#F59E0B',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
+                        'pulse-subtle': 'pulseSubtle 3s ease-in-out infinite',
+                        'cart-add': 'cartAdd 0.6s ease-out',
+                        'cart-remove': 'cartRemove 0.5s ease-out forwards',
+                        'success-check': 'successCheck 0.6s ease-out',
+                        'notification-slide': 'notificationSlide 0.4s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeInUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' },
+                        },
+                        pulseSubtle: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.8 },
+                        },
+                        cartAdd: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '70%': { transform: 'scale(1.1)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        cartRemove: {
+                            '0%': { transform: 'scale(1)', opacity: '1' },
+                            '100%': { transform: 'scale(0.8)', opacity: '0' },
+                        },
+                        successCheck: {
+                            '0%': { transform: 'scale(0)' },
+                            '70%': { transform: 'scale(1.2)' },
+                            '100%': { transform: 'scale(1)' },
+                        },
+                        notificationSlide: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="icon" type="image/x-icon" href="./imgs/favico.png">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <style>
-        /* Estilos Base del Cuerpo: Fondo Oscuro y Fuente Inter */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #e0e0e0; /* Fondo principal oscuro */
-            color: #e0e0e0; /* Color de texto por defecto */
-            display: flex;
-            flex-direction: column;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
             min-height: 100vh;
             position: relative;
-            overflow-x: hidden; /* Evita scroll horizontal */
-            margin: 0;
+            overflow-x: hidden;
         }
-
-        /* Modal de Mensajes */
-        .message-modal-overlay {
+        
+        .bg-pattern {
+            background-image: radial-gradient(#DC2A2A 0.5px, transparent 0.5px);
+            background-size: 40px 40px;
+            opacity: 0.03;
+        }
+        
+        .header-glass {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(220, 42, 42, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(220, 42, 42, 0.1);
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #ffffff, #fafafa);
+            border: 1px solid rgba(220, 42, 42, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #DC2A2A, #FFD700);
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+            transform-origin: left;
+        }
+        
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(220, 42, 42, 0.15);
+            border-color: rgba(220, 42, 42, 0.15);
+        }
+        
+        .notification-toast {
             position: fixed;
-            inset: 0; /* inset-0 */
-            background-color: rgba(0, 0, 0, 0.75); /* bg-gray-800 bg-opacity-75 */
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border: 1px solid rgba(220, 42, 42, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 16px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            z-index: 9999; /* Z-index alto para asegurar que esté sobre todo */
-            display: none; /* hidden */
+            gap: 12px;
+            animation: notificationSlide 0.4s ease-out;
+            transform: translateX(100%);
+            opacity: 0;
         }
-        .message-modal-content {
-            background-color: #242424; /* bg-white */
-            padding: 1.5rem; /* p-6 */
-            border-radius: 0.75rem; /* rounded-lg */
-            box-shadow: var(--card-shadow); /* card-shadow */
-            text-align: center;
-            max-width: 400px; /* Ancho máximo para el modal */
-            width: 90%; /* Ajuste de ancho */
+        
+        .notification-toast.show {
+            transform: translateX(0);
+            opacity: 1;
         }
-        .message-modal-text {
-            font-size: 1.125rem; /* text-lg */
-            font-weight: 600; /* font-semibold */
-            margin-bottom: 1rem; /* mb-4 */
+        
+        .notification-toast.hide {
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.4s ease-out;
         }
-        .message-modal-close-btn {
-            background-color: #10B981; /* bg-blue-500 */
-            color: white;
-            font-weight: 700; /* font-bold */
-            padding: 0.5rem 1rem; /* py-2 px-4 */
-            border-radius: 0.5rem; /* rounded-lg */
-            transition: background-color 0.3s ease;
-            border: none;
-            cursor: pointer;
+        
+        .floating-action {
+            position: relative;
+            overflow: hidden;
         }
-        .message-modal-close-btn:hover {
-            background-color: #059669; /* hover:bg-blue-600 */
+        
+        .floating-action::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
         }
-        .text-success {
-            color: #10B981; /* text-green-700 */
+        
+        .floating-action:hover::after {
+            width: 300px;
+            height: 300px;
         }
-        .text-error {
-            color: #EF4444; /* text-red-700 */
+        
+        .counter-badge {
+            animation: cartAdd 0.6s ease-out;
         }
-
-        /* Footer */
-        .page-footer {
-            background-color: #1f1f1f;
-            color: #a0a0a0;
-            text-align: center;
-            padding: 1.5rem; /* p-4 mt-8 */
-            margin-top: 2rem;
-            border-top: 1px solid #333333;
+        
+        .price-highlight {
+            background: linear-gradient(135deg, #DC2A2A, #B32020);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
         }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.7; transform: scale(1); }
-            50% { opacity: 0.3; transform: scale(1.2); }
+        
+        .empty-state {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+            backdrop-filter: blur(10px);
+            border: 2px dashed rgba(220, 42, 42, 0.2);
         }
-        @keyframes fadeOut {
-            0% { opacity: 0; transform: scale(0.5); }
-            10% { opacity: 0.8; transform: scale(1); }
-            90% { opacity: 0.8; transform: scale(1); }
-            100% { opacity: 0; transform: scale(0.5); }
+        
+        .checkout-btn {
+            position: relative;
+            overflow: hidden;
         }
-
-        /* Emoticones Flotantes (para añadir un toque de diversión profesional) */
-        .floating-emoji {
-            position: fixed;
-            font-size: 2.8em; /* Tamaño ligeramente más grande */
-            opacity: 0.7; /* Más sutil */
-            pointer-events: none;
-            animation: floatAndFade 12s ease-out forwards; /* Duración más larga para suavidad */
-            z-index: 5; /* Por encima de las estrellas, debajo del contenido principal */
-            text-shadow: 0 0 8px rgba(0, 0, 0, 0.4); /* Pequeña sombra para pop */
+        
+        .checkout-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.7s ease;
         }
-        @keyframes floatAndFade {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.7;
-            }
-            80% {
-                opacity: 0.7;
-            }
-            100% {
-                transform: translateY(-110vh) translateX(var(--end-x)) rotate(var(--end-rotate)); /* Salen completamente de vista */
-                opacity: 0;
-            }
+        
+        .checkout-btn:hover::before {
+            left: 100%;
         }
-
-        /* --- Media Queries para Responsividad (CSS Puro) --- */
-
-        /* Tablets y pantallas medianas (min-width: 768px) */
-        @media (min-width: 768px) {
-            .main-content {
-                padding: 2rem; /* p-8 */
-            }
-            .page-title {
-                font-size: 3rem; /* text-4xl */
-            }
-            .cart-grid {
-                grid-template-columns: 2fr 1fr; /* grid-cols-1, con 2/3 y 1/3 */
-            }
+        
+        .qty-btn {
+            transition: all 0.3s ease;
         }
-        @keyframes fadeOutScale {
-            0% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(0.95);
-            }
+        
+        .qty-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
-
-        @keyframes bounceScale {
-            0% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.15);
-            }
-            100% {
-                transform: scale(1);
-            }
+        
+        .delete-btn {
+            transition: all 0.3s ease;
         }
-
-  .animate-remove {
-    animation: fadeOutScale 300ms ease forwards;
-  }
-
-  .animate-qty {
-    animation: bounceScale 300ms ease;
-  }
-
-        /* Desktops y pantallas grandes (min-width: 1024px) */
-        @media (min-width: 1024px) {
-            .navbar {
-                padding: 1rem 4rem; /* Más padding en pantallas grandes */
-            }
-            .main-content {
-                padding: 2rem 4rem;
-            }
-            .page-title {
-                font-size: 3.5rem; /* Mayor tamaño para pantallas grandes */
-            }
+        
+        .delete-btn:hover {
+            transform: rotate(90deg) scale(1.1);
         }
-
-        /* Ajustes para pantallas muy pequeñas (móviles) (max-width: 640px) */
-        @media (max-width: 640px) {
-            .navbar {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 1rem;
-            }
-            .navbar-links {
-                flex-direction: column;
-                align-items: flex-start;
-                width: 100%;
-                margin-top: 1rem;
-                gap: 0.5rem;
-            }
-            .navbar-link {
-                width: 100%;
-                text-align: center; /* Centrar enlaces en móvil */
-                padding: 0.5rem 0;
-            }
-            .cart-item {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .cart-item-image {
-                margin-bottom: 0.5rem;
-                margin-right: 0;
-            }
-            .cart-item-details {
-                width: 100%;
-                text-align: center; /* Centrar detalles del producto */
-            }
-            .cart-item-name {
-                font-size: 1rem;
-            }
-            .cart-item-meta {
-                font-size: 0.75rem;
-            }
-            .cart-item-actions {
-                width: 100%;
-                justify-content: center;
-                margin-top: 1rem;
-            }
-            .cart-item-qty {
-                font-size: 1rem;
-            }
-            .btn-danger {
-                margin-left: 0.5rem; /* Ajuste para espacio en móvil */
-            }
-            .section-title {
-                font-size: 1.25rem;
-                text-align: center;
-            }
-            .summary-item, .summary-item.total {
-                font-size: 1rem;
-            }
-            .payment-methods-title {
-                text-align: center;
-            }
-            .checkout-button {
-                font-size: 1rem;
-                padding: 0.6rem 1.2rem;
-            }
-            .message-modal-text {
-                font-size: 1rem;
-            }
+        
+        .cart-item-enter {
+            animation: cartAdd 0.6s ease-out;
         }
-        @keyframes fadeInUp {
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        
+        .cart-item-exit {
+            animation: cartRemove 0.5s ease-out forwards;
         }
-
-        .animate-fade-in-up {
-            animation: fadeInUp 0.6s ease-out forwards;
+        
+        .payment-confirmation {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.98));
+            border: 2px solid rgba(220, 42, 42, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .payment-confirmation:hover {
+            border-color: rgba(220, 42, 42, 0.2);
+            background: linear-gradient(135deg, rgba(255, 251, 235, 0.95), rgba(254, 243, 199, 0.98));
+        }
+        
+        .payment-confirmation.active {
+            border-color: rgba(220, 42, 42, 0.3);
+            background: linear-gradient(135deg, rgba(254, 226, 226, 0.95), rgba(254, 202, 202, 0.98));
+            box-shadow: 0 8px 25px rgba(220, 42, 42, 0.15);
+        }
+        
+        @media (max-width: 768px) {
+            .notification-toast {
+                min-width: 90%;
+                left: 5%;
+                right: 5%;
+            }
         }
     </style>
 </head>
-<body>
-
-<header>
-  <div class="w-full max-w-7xl mx-auto py-3">
-    <div class="flex justify-between gap-8 items-center">
-      <div>
-        <a href="/bienvenida">
-          <img src="https://cdn.brandfetch.io/idQpqgVquN/w/122/h/47/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B" 
-               alt="Topitop logo" 
-               class="h-8 hover:opacity-90 transition duration-300" />
-        </a>
-      </div>
-      
-      <div class="flex items-center gap-8">
-        <nav class="hidden lg:flex gap-8 text-black text-base">
-          <a href="/bienvenida" class="hover:underline text-black">Inicio</a>
-          <a href="/nosotros" class="hover:underline text-black">Nosotros</a>
-          <a href="/productos" class="hover:underline text-black">Productos</a>
-        </nav>
-
-        <span class="hidden lg:block text-black">|</span>
-
-        <div class="flex gap-4 items-center relative">
-          <a href="/carrito" class="relative" title="Ver Carrito">
-            <i class="flex items-center justify-center bg-black text-white rounded-full w-[35px] h-[35px] bi bi-bag"></i>
-            <span th:if="${carritoCount > 0}"
-                  th:text="${carritoCount}"
-                  class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
-            </span>
-          </a>
-          <a href="/logout" title="Cerrar Sesión"
-             class="flex items-center justify-center w-[35px] h-[35px] bg-red-700 hover:bg-red-800 text-white rounded-full transition duration-200">
-            <i class="bi bi-box-arrow-right text-lg"></i>
+<body class="text-gray-900">
+  
+  <!-- Fondo decorativo -->
+  <div class="fixed inset-0 bg-pattern z-0"></div>
+  
+  <!-- Notificación Toast (reemplaza al modal) -->
+  <div id="notificationToast" class="notification-toast hidden">
+    <div id="toastIcon" class="w-10 h-10 rounded-full flex items-center justify-center">
+      <i class="bi bi-check-circle-fill text-xl text-green-500"></i>
+    </div>
+    <div class="flex-1">
+      <h4 id="toastTitle" class="font-semibold text-gray-900 text-sm"></h4>
+      <p id="toastMessage" class="text-gray-600 text-xs"></p>
+    </div>
+    <button onclick="hideNotification()" class="text-gray-400 hover:text-gray-600">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+  
+  <!-- Header -->
+  <header class="sticky top-0 z-50 header-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        
+        <!-- Logo -->
+        <div>
+          <a href="/bienvenida" class="flex items-center gap-3">
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <img src="https://topitop.vtexassets.com/arquivos/logo-header-black.svg" 
+                     alt="Topitop logo" 
+                     class="h-9 hover:opacity-90 transition duration-300"/>
+              </div>
+            </div>
           </a>
         </div>
+        
+        <!-- Navegación -->
+        <nav class="hidden lg:flex items-center gap-8 text-gray-700">
+          <a href="/bienvenida" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-house-door"></i>
+            <span>Inicio</span>
+          </a>
+          <a href="/nosotros" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-info-circle"></i>
+            <span>Nosotros</span>
+          </a>
+          <a href="/productos" class="font-medium hover:text-topi-red transition-colors flex items-center gap-2">
+            <i class="bi bi-bag"></i>
+            <span>Productos</span>
+          </a>
+          
+          <span class="text-gray-300">|</span>
+          
+          <!-- Carrito y acciones -->
+          <div class="flex items-center gap-3">
+            <!-- Carrito (Activo) -->
+            <a href="/carrito" class="relative group" title="Carrito de Compras">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-topi-red to-topi-red-dark flex items-center justify-center shadow-lg animate-pulse-subtle">
+                <i class="bi bi-bag text-white"></i>
+              </div>
+              <span th:if="${carritoCount > 0}"
+                    th:text="${carritoCount}"
+                    class="absolute -top-1 -right-1 bg-gradient-to-br from-white to-gray-50 text-topi-red text-xs font-black w-6 h-6 flex items-center justify-center rounded-full shadow-lg counter-badge">
+              </span>
+              <div class="absolute -inset-2 bg-topi-red/20 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </a>
+            
+            <!-- Historial de Boletas -->
+            <a href="/cliente/historial-boletas" 
+               class="relative group" 
+               title="Historial de Boletas">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:scale-105">
+                <i class="bi bi-receipt text-gray-600 group-hover:text-topi-red"></i>
+              </div>
+            </a>
+            
+            <!-- Cerrar Sesión -->
+            <a href="/logout" 
+               class="relative group" 
+               title="Cerrar Sesión">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-800 to-black flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-300 group-hover:scale-105">
+                <i class="bi bi-box-arrow-right text-white group-hover:text-red-300 transition-colors"></i>
+              </div>
+            </a>
+          </div>
+        </nav>
+        
+        <!-- Menú móvil -->
+        <button class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+          <i class="bi bi-list text-xl text-gray-700"></i>
+        </button>
       </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="main-content">
-    <h2 class="text-gray-800 font-medium text-center text-3xl mb-6">Mi Carrito de Compras</h2>
+  <!-- Contenido Principal -->
+  <main class="relative z-10 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado con Animación -->
+      <div class="text-center mb-10 animate-fade-in-up">
+        <div class="relative inline-flex items-center justify-center mb-6">
+          <div class="absolute inset-0 bg-gradient-to-r from-topi-red/20 to-topi-gold/20 rounded-full blur-2xl"></div>
+          <div class="relative w-20 h-20 bg-gradient-to-br from-white to-gray-50 rounded-2xl flex items-center justify-center shadow-xl">
+            <i class="bi bi-cart3 text-4xl bg-gradient-to-r from-topi-red to-topi-red-dark bg-clip-text text-transparent"></i>
+          </div>
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl font-black text-gray-900 mb-3">
+          Mi <span class="bg-gradient-to-r from-topi-red to-topi-red-dark bg-clip-text text-transparent">Carrito</span>
+        </h1>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+          Revisa y gestiona los productos que has seleccionado para comprar.
+        </p>
+      </div>
 
-    <div th:if="${#lists.isEmpty(carritoItems)}"
-        class="bg-white/90 border border-gray-300 rounded-2xl shadow-xl p-8 max-w-md mx-auto text-center space-y-4 animate-fade-in-up">
-    
-        <p class="text-lg font-medium text-gray-700">
-            Tu carrito está vacío. ¡Empieza a llenarlo!
+      <!-- Carrito Vacío -->
+      <div th:if="${#lists.isEmpty(carritoItems)}"
+           class="empty-state rounded-3xl p-12 text-center max-w-2xl mx-auto animate-fade-in-up">
+        <div class="relative inline-block mb-6">
+          <div class="w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center shadow-lg">
+            <i class="bi bi-cart-x text-4xl text-gray-300"></i>
+          </div>
+          <div class="absolute -top-2 -right-2 w-10 h-10 bg-gradient-to-br from-topi-red to-topi-red-dark rounded-full flex items-center justify-center shadow-lg">
+            <i class="bi bi-exclamation-lg text-white text-sm"></i>
+          </div>
+        </div>
+        
+        <h3 class="text-2xl font-bold text-gray-900 mb-3">¡Tu carrito está vacío!</h3>
+        <p class="text-gray-600 max-w-md mx-auto mb-6">
+          Añade algunos productos increíbles de TopiTop para empezar tu experiencia de compra.
         </p>
         
-        <a href="/productos"
-            class="inline-block bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2 rounded-lg transition duration-200">
-            Explorar Productos
-        </a>
-    </div>
-
-    <div th:if="${!#lists.isEmpty(carritoItems)}" class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto p-4 animate-fade-in-up">
-
-  <!-- Lista de productos -->
-  <div class="md:col-span-2 bg-white/90 border border-gray-300 rounded-2xl shadow-xl p-6 space-y-4">
-    <h3 class="text-xl font-semibold text-gray-800 text-center mb-4">Productos en tu Carrito</h3>
-
-    <div th:each="item : ${carritoItems}" 
-         th:id="'item-' + ${item.id}" 
-         class="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-6 border-b pb-4 last:border-b-0 animate-fade-in-up">
-
-      <img th:src="${item.producto.imagenUrl != null and item.producto.imagenUrl != '' ? item.producto.imagenUrl : 'https://placehold.co/100x100/eeeeee/000000?text=Producto'}"
-           alt="Imagen del producto" 
-           class="w-24 h-24 rounded-lg object-cover border border-gray-200 shadow-sm" />
-
-      <div class="flex-1 space-y-1 text-sm text-gray-700">
-        <h4 class="text-base font-semibold text-gray-900" th:text="${item.producto.nombre}">Nombre Producto</h4>
-        <p class="text-gray-600 text-sm" 
-           th:text="${item.producto.categoria} + ' - ' + ${item.producto.genero} + ' - Talla: ' + ${item.producto.talla}">
-           Categoría - Género - Talla
-        </p>
-
-        <div class="flex items-center gap-2 mt-1">
-          <span th:if="${item.producto.descuento > 0}" 
-                class="text-red-600 font-bold"
-                th:text="'S/ ' + ${#numbers.formatDecimal(item.producto.precio * (1 - item.producto.descuento / 100), 1, 2)}">
-                $XX.XX
-          </span>
-          <span th:classappend="${item.producto.descuento > 0 ? 'line-through text-gray-500 text-sm' : 'text-blue-700 font-bold'}"
-                th:text="'S/ ' + ${#numbers.formatDecimal(item.producto.precio, 1, 2)}">
-                $XX.XX
-          </span>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="/productos"
+             class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-topi-red to-topi-red-dark hover:from-red-700 hover:to-red-800 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300 hover:scale-105 shadow-lg floating-action">
+            <i class="bi bi-bag"></i>
+            <span>Explorar Productos</span>
+          </a>
+          
+          <a href="/bienvenida"
+             class="inline-flex items-center justify-center gap-2 border-2 border-gray-300 hover:border-gray-400 text-gray-700 font-semibold py-3 px-8 rounded-xl transition-all duration-300">
+            <i class="bi bi-arrow-left"></i>
+            <span>Volver al Inicio</span>
+          </a>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 mt-2 md:mt-0">
-        <button onclick="updateQuantity(this, -1)" 
-                th:data-item-id="${item.id}" 
-                th:data-current-qty="${item.cantidad}"
-                class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1 rounded-lg font-bold text-sm transition">
-          -
-        </button>
-
-        <span th:text="${item.cantidad}" 
-              class="font-semibold text-gray-800 px-2 min-w-[1.5rem] text-center"
-              th:id="'qty-' + ${item.id}">
-          1
-        </span>
-
-        <button onclick="updateQuantity(this, 1)" 
-                th:data-item-id="${item.id}" 
-                th:data-current-qty="${item.cantidad}"
-                class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1 rounded-lg font-bold text-sm transition">
-          +
-        </button>
-
-        <button onclick="removeItem(this)" 
-                th:data-item-id="${item.id}"
-                class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-lg transition">
-          <i class="fas fa-trash-alt"></i>
-        </button>
+      <!-- Carrito con Productos -->
+      <div th:unless="${#lists.isEmpty(carritoItems)}" class="animate-fade-in-up">
+        <div class="grid lg:grid-cols-3 gap-8">
+          
+          <!-- Lista de Productos -->
+          <div class="lg:col-span-2">
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 bg-gradient-to-br from-topi-red to-topi-red-dark rounded-xl flex items-center justify-center shadow-lg">
+                  <i class="bi bi-bag-check text-white text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900">Productos en el Carrito</h3>
+                  <p class="text-gray-500 text-sm">
+                    <span th:text="${carritoCount}"></span> productos seleccionados
+                  </p>
+                </div>
+              </div>
+              
+              <!-- Lista de Productos -->
+              <div class="space-y-4" id="cartItemsContainer">
+                <div th:each="item : ${carritoItems}" 
+                     th:id="'item-' + ${item.id}" 
+                     class="product-card rounded-xl p-4 cart-item-enter">
+                  
+                  <div class="flex flex-col md:flex-row gap-4">
+                    <!-- Imagen del Producto -->
+                    <div class="relative flex-shrink-0">
+                      <img th:src="${item.producto.imagenUrl != null and item.producto.imagenUrl != '' ? item.producto.imagenUrl : 'https://placehold.co/100x100/eeeeee/000000?text=Producto'}"
+                           alt="Imagen del producto" 
+                           class="w-20 h-20 md:w-24 md:h-24 rounded-lg object-cover border border-gray-200 shadow-md" />
+                      <div class="absolute -top-2 -left-2 w-8 h-8 bg-gradient-to-br from-topi-red to-topi-red-dark rounded-full flex items-center justify-center shadow-lg">
+                        <span class="text-white text-xs font-bold" th:text="${itemStat.index + 1}"></span>
+                      </div>
+                    </div>
+                    
+                    <!-- Detalles del Producto -->
+                    <div class="flex-1">
+                      <div class="flex justify-between items-start mb-2">
+                        <div>
+                          <h4 class="text-base font-bold text-gray-900 mb-1" th:text="${item.producto.nombre}"></h4>
+                          <div class="flex flex-wrap gap-2 mb-2">
+                            <span class="text-xs font-medium bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
+                              <i class="bi bi-tag mr-1"></i>
+                              <span th:text="${item.producto.categoria}"></span>
+                            </span>
+                            <span class="text-xs font-medium bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
+                              <i class="bi bi-person mr-1"></i>
+                              <span th:text="${item.producto.genero}"></span>
+                            </span>
+                            <span class="text-xs font-medium bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
+                              <i class="bi bi-rulers mr-1"></i>
+                              Talla: <span th:text="${item.producto.talla}"></span>
+                            </span>
+                          </div>
+                        </div>
+                        
+                        <!-- Precio -->
+                        <div class="text-right">
+                          <div class="flex items-center gap-2">
+                            <span th:if="${item.producto.descuento > 0}" 
+                                  class="text-xl font-bold price-highlight"
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(item.producto.precio * (1 - item.producto.descuento / 100), 1, 2)}">
+                            </span>
+                            <span th:classappend="${item.producto.descuento > 0 ? 'line-through text-gray-400 text-sm' : 'text-2xl font-bold price-highlight'}"
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(item.producto.precio, 1, 2)}">
+                            </span>
+                          </div>
+                          <div th:if="${item.producto.descuento > 0}" class="mt-1">
+                            <span class="text-xs font-medium bg-red-100 text-red-700 px-2 py-1 rounded-full">
+                              <i class="bi bi-tag"></i>
+                              <span th:text="${item.producto.descuento}"></span>% OFF
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- Contador y Botón Eliminar -->
+                      <div class="flex items-center justify-between mt-4">
+                        <div class="flex items-center gap-2">
+                          <span class="text-sm text-gray-600 font-medium">Cantidad:</span>
+                          <div class="flex items-center gap-1 bg-gray-100 rounded-lg p-1">
+                            <button onclick="updateQuantity(this, -1)" 
+                                    th:data-item-id="${item.id}" 
+                                    th:data-current-qty="${item.cantidad}"
+                                    class="qty-btn w-8 h-8 rounded-lg bg-white hover:bg-gray-200 text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm">
+                              <i class="bi bi-dash text-sm"></i>
+                            </button>
+                            
+                            <span th:text="${item.cantidad}" 
+                                  th:id="'qty-' + ${item.id}"
+                                  class="font-bold text-gray-900 min-w-[2rem] text-center">
+                            </span>
+                            
+                            <button onclick="updateQuantity(this, 1)" 
+                                    th:data-item-id="${item.id}" 
+                                    th:data-current-qty="${item.cantidad}"
+                                    class="qty-btn w-8 h-8 rounded-lg bg-white hover:bg-gray-200 text-gray-700 flex items-center justify-center transition-all duration-300 shadow-sm">
+                              <i class="bi bi-plus text-sm"></i>
+                            </button>
+                          </div>
+                        </div>
+                        
+                        <button onclick="removeItem(this)" 
+                                th:data-item-id="${item.id}"
+                                class="delete-btn w-10 h-10 rounded-lg bg-gradient-to-br from-red-50 to-red-100 hover:from-red-100 hover:to-red-200 text-red-600 flex items-center justify-center transition-all duration-300 shadow-sm">
+                          <i class="bi bi-trash text-sm"></i>
+                        </button>
+                      </div>
+                      
+                      <!-- Subtotal por producto -->
+                      <div class="mt-3 pt-3 border-t border-gray-100">
+                        <div class="flex justify-between text-sm">
+                          <span class="text-gray-600">Subtotal:</span>
+                          <span class="font-semibold text-gray-900">
+                            <span th:if="${item.producto.descuento > 0}" 
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(item.producto.precio * (1 - item.producto.descuento / 100) * item.cantidad, 1, 2)}">
+                            </span>
+                            <span th:unless="${item.producto.descuento > 0}" 
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(item.producto.precio * item.cantidad, 1, 2)}">
+                            </span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Resumen Móvil -->
+              <div class="lg:hidden mt-6 pt-6 border-t border-gray-200">
+                <div class="bg-gray-50 rounded-xl p-4">
+                  <h4 class="font-semibold text-gray-900 mb-3 text-center">Resumen Rápido</h4>
+                  <div class="space-y-2">
+                    <div class="flex justify-between text-sm">
+                      <span class="text-gray-600">Subtotal:</span>
+                      <span id="mobileSubtotal" th:text="'S/ ' + ${#numbers.formatDecimal(totalCarrito, 1, 2)}"></span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                      <span class="text-gray-600">Descuento:</span>
+                      <span id="mobileDescuento" th:text="'S/ ' + ${#numbers.formatDecimal(totalDescuento, 1, 2)}"></span>
+                    </div>
+                    <div class="flex justify-between font-bold text-lg pt-2 border-t border-gray-200">
+                      <span class="text-gray-900">Total:</span>
+                      <span id="mobileTotal" th:text="'S/ ' + ${#numbers.formatDecimal(totalConDescuento, 1, 2)}"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Panel de Resumen -->
+          <div class="lg:col-span-1">
+            <div class="sticky top-24">
+              <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-6">
+                  <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <i class="bi bi-receipt text-white text-xl"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-bold text-gray-900">Resumen de Compra</h3>
+                    <p class="text-gray-500 text-sm">Revisa el total antes de pagar</p>
+                  </div>
+                </div>
+                
+                <!-- Detalles del Resumen -->
+                <div class="space-y-4">
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-600">Productos:</span>
+                    <span class="font-medium text-gray-900" th:text="${carritoCount}"></span>
+                  </div>
+                  
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-600">Subtotal:</span>
+                    <span id="subtotal" class="font-medium text-gray-900" 
+                          th:text="'S/ ' + ${#numbers.formatDecimal(totalCarrito, 1, 2)}">
+                    </span>
+                  </div>
+                  
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-600">Descuentos:</span>
+                    <span id="descuento" class="font-medium text-green-600" 
+                          th:text="'-S/ ' + ${#numbers.formatDecimal(totalDescuento, 1, 2)}">
+                    </span>
+                  </div>
+                  
+                  <!-- Línea divisoria -->
+                  <div class="border-t border-gray-200 pt-4">
+                    <div class="flex justify-between items-center">
+                      <span class="text-lg font-bold text-gray-900">Total a Pagar:</span>
+                      <span id="total-pagar" class="text-2xl font-black price-highlight"
+                            th:text="'S/ ' + ${#numbers.formatDecimal(totalConDescuento, 1, 2)}">
+                      </span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2 text-center">
+                      Impuestos incluidos • Envío calculado en el siguiente paso
+                    </p>
+                  </div>
+                  
+                  <!-- Confirmación de Pago (RETORNADO) -->
+                  <div class="mt-6">
+                    <div id="paymentConfirmation" 
+                         class="payment-confirmation rounded-xl p-4 text-center cursor-pointer"
+                         onclick="togglePaymentConfirmation()">
+                      <div class="flex items-center justify-center gap-3 mb-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center">
+                          <i class="bi bi-question-circle text-xl text-gray-600"></i>
+                        </div>
+                        <div>
+                          <h4 class="font-bold text-gray-900">¿Deseas pagar?</h4>
+                          <p class="text-sm text-gray-600">Confirma para proceder al pago</p>
+                        </div>
+                      </div>
+                      
+                      <!-- Opción de pago (oculta hasta que se confirme) -->
+                      <div id="paymentOption" class="hidden mt-4">
+                        <div class="flex items-center justify-center gap-3 p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg">
+                          <div class="w-8 h-8 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center">
+                            <i class="bi bi-check-lg text-white"></i>
+                          </div>
+                          <div class="text-left">
+                            <span class="font-semibold text-gray-900">Sí deseo pagar 💵</span>
+                            <p class="text-xs text-gray-600">Listo para finalizar tu compra</p>
+                          </div>
+                          <input type="radio" 
+                                 name="metodoPago" 
+                                 value="plin" 
+                                 class="accent-topi-red scale-125"
+                                 id="paymentRadio"
+                                 onclick="event.stopPropagation()">
+                        </div>
+                      </div>
+                      
+                      <!-- Botón de confirmación (visible inicialmente) -->
+                      <div id="confirmButton" class="mt-4">
+                        <button onclick="event.stopPropagation(); togglePaymentConfirmation();"
+                                class="w-full bg-gradient-to-r from-topi-gold to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-gray-900 font-semibold py-3 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg">
+                          <div class="flex items-center justify-center gap-2">
+                            <i class="bi bi-cash-stack"></i>
+                            <span>Confirmar Pago</span>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Botón de Pago -->
+                  <button onclick="proceedToCheckout()" 
+                          id="checkoutButton"
+                          disabled
+                          class="checkout-btn w-full mt-6 bg-gradient-to-r from-gray-400 to-gray-500 text-white font-bold py-4 rounded-xl transition-all duration-300 shadow-lg cursor-not-allowed opacity-75">
+                    <div class="flex items-center justify-center gap-3">
+                      <i class="bi bi-lock-fill"></i>
+                      <span>Confirmar Pago Primero</span>
+                    </div>
+                  </button>
+                  
+                  <!-- Información adicional -->
+                  <div class="mt-4 text-center">
+                    <p class="text-xs text-gray-500">
+                      <i class="bi bi-shield-check text-green-500"></i>
+                      Compra 100% segura • 
+                      <i class="bi bi-arrow-counterclockwise text-blue-500"></i>
+                      Devoluciones gratis
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Continuar Comprando -->
+              <div class="mt-4">
+                <a href="/productos"
+                   class="block w-full text-center border-2 border-gray-300 hover:border-gray-400 text-gray-700 font-semibold py-3 rounded-xl transition-all duration-300 hover:bg-gray-50">
+                  <i class="bi bi-bag-plus mr-2"></i>
+                  Seguir Comprando
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </main>
 
-  <div class="bg-white/90 border border-gray-300 rounded-2xl shadow-xl p-6 flex flex-col justify-between animate-fade-in-up">
-    <div class="space-y-4">
-      <h3 class="text-xl font-semibold text-gray-800 text-center">Resumen del Pedido</h3>
+  <!-- Footer -->
+  <footer class="relative z-10 bg-gradient-to-b from-white to-gray-50 mt-10 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Columna 1: Brand -->
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="w-8 h-8 bg-topi-red rounded-lg flex items-center justify-center mr-2">
+              <i class="bi bi-shop text-white text-lg"></i>
+            </div>
+            <h5 class="text-xl font-bold text-gray-900">Topitop</h5>
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">
+            Ropa de moda para toda la familia con estilo, comodidad y calidad. Tu destino favorito para las últimas tendencias.
+          </p>
+          <div class="flex space-x-3">
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-topi-red rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-facebook-f text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-pink-500 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-instagram text-gray-600 group-hover:text-white"></i>
+            </a>
+            <a href="#" class="w-9 h-9 bg-gray-100 hover:bg-blue-400 rounded-full flex items-center justify-center transition-all group">
+              <i class="fab fa-twitter text-gray-600 group-hover:text-white"></i>
+            </a>
+          </div>
+        </div>
 
-      <div class="flex justify-between text-sm text-gray-700">
-        <span>Subtotal:</span>
-        <span id="subtotal" th:text="'S/ ' + ${#numbers.formatDecimal(totalCarrito, 1, 2)}">S/ 0.00</span>
+        <!-- Columna 2: Enlaces -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-3 flex items-center">
+            <i class="bi bi-link-45deg mr-2 text-topi-red"></i>
+            Enlaces útiles
+          </h5>
+          <ul class="space-y-2">
+            <li>
+              <a href="/" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-house-door text-sm"></i>
+                <span>Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="/productos-publicos" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-bag text-sm"></i>
+                <span>Productos</span>
+              </a>
+            </li>
+            <li>
+              <a href="/nosotros" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-info-circle"></i>
+                <span>Nosotros</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="/login" class="text-gray-600 hover:text-topi-red transition-colors flex items-center gap-2">
+                <i class="bi bi-box-arrow-in-right text-sm"></i>
+              <span>Iniciar sesión</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Contacto -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-chat-dots mr-2 text-topi-red"></i>
+            Contáctanos
+          </h5>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="bi bi-geo-alt text-topi-red mr-3 mt-1"></i>
+              <span class="text-gray-600 text-sm">Av. Cutervo 123, Ica, Perú</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-telephone text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">+51 987 654 321</span>
+            </li>
+            <li class="flex items-center">
+              <i class="bi bi-envelope text-topi-red mr-3"></i>
+              <span class="text-gray-600 text-sm">soporte_ica@topitop.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Newsletter -->
+        <div>
+          <h5 class="text-base font-bold text-gray-900 mb-4 flex items-center">
+            <i class="bi bi-bell mr-2 text-topi-red"></i>
+            Novedades
+          </h5>
+          <p class="text-sm text-gray-600 mb-3">
+            Suscríbete para recibir ofertas exclusivas y nuevas colecciones.
+          </p>
+          <div class="flex">
+            <input type="email" placeholder="Tu email" class="flex-grow px-3 py-2 border border-gray-300 rounded-l-lg text-sm focus:outline-none focus:ring-2 focus:ring-topi-red focus:border-transparent">
+            <button class="bg-topi-red hover:bg-red-700 text-white px-4 rounded-r-lg transition-colors">
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="flex justify-between text-sm text-gray-700">
-        <span>Descuento:</span>
-        <span id="descuento" th:text="'S/ ' + ${#numbers.formatDecimal(totalDescuento, 1, 2)}">S/ 0.00</span>
+      <!-- Línea divisoria y copyright -->
+      <div class="border-t border-gray-200 mt-10 pt-6">
+        <div class="text-center">
+          <p class="text-gray-500 text-sm">
+            © 2025 Topitop. Todos los derechos reservados.
+          </p>
+        </div>
       </div>
-
-      <div class="flex justify-between text-base font-semibold text-gray-900 border-t pt-3">
-        <span>Total a Pagar:</span>
-        <span id="total-pagar" th:text="'S/ ' + ${#numbers.formatDecimal(totalConDescuento, 1, 2)}">S/ 0.00</span>
-      </div>
-
-      <h4 class="text-center text-gray-700 text-sm font-medium mt-4">¿Deseas pagar?</h4>
-
-      <label class="flex items-center gap-2 text-sm text-gray-800">
-        <input type="radio" name="metodoPago" value="plin" class="accent-red-700">
-        <span>Sí deseo pagar 💵</span>
-      </label>
     </div>
+  </footer>
 
-    <button onclick="proceedToCheckout()" 
-            class="mt-6 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-xl transition">
-      <i class="fas fa-money-bill-wave mr-2"></i> Ir a Pagar
-    </button>
-  </div>
-</div>
-</main>
-
-<div id="messageModal" class="fixed inset-0 bg-white/70 backdrop-blur-md flex items-center justify-center z-50 hidden">
-  <div class="bg-white/90 border border-gray-300 p-6 rounded-2xl shadow-xl text-center max-w-sm w-full mx-4 animate-fade-in-down">
+  <script>
+    // Variables de estado
+    let isPaymentConfirmed = false;
     
-    <p id="messageText" class="text-base md:text-lg font-semibold text-gray-800 mb-5">
-    </p>
-    
-    <button onclick="hideMessageModal()" 
-            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition duration-200">
-      Cerrar
-    </button>
-    
-  </div>
-</div>
-
-
-<footer class="bg-white border-t border-gray-200 text-gray-700 text-sm mt-16">
-  <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Topitop</h5>
-      <p class="text-sm leading-relaxed">Ropa de moda para toda la familia con estilo, comodidad y calidad.</p>
-    </div>
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Enlaces útiles</h5>
-      <ul class="space-y-2">
-        <li><a href="/" class="hover:underline">Inicio</a></li>
-        <li><a href="/productos-publicos" class="hover:underline">Productos</a></li>
-        <li><a href="/login" class="hover:underline">Iniciar sesión</a></li>
-        <li><a href="/registro" class="hover:underline">Registrarse</a></li>
-      </ul>
-    </div>
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Contáctanos</h5>
-      <ul class="space-y-2">
-        <li>📍 Av. Cutervo 123, Ica, Perú</li>
-        <li>📞 +51 987 654 321</li>
-        <li>✉️ soporte_ica@topitop.com</li>
-      </ul>
-    </div>
-    <div>
-      <h5 class="text-base font-semibold text-gray-900 mb-3">Síguenos</h5>
-      <div class="flex space-x-4">
-        <a href="#" class="hover:text-blue-500"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" class="hover:text-pink-500"><i class="fab fa-instagram"></i></a>
-        <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a>
-      </div>
-    </div>
-  </div>
-
-  <div class="text-center text-gray-500 text-xs py-4 border-t border-gray-200">
-    © 2025 Topitop. Todos los derechos reservados.
-  </div>
-</footer>
-
-<script>
-    // Funciones para el modal de mensajes (reutilizadas)
-    function showMessageModal(message, isSuccess = true) {
-        const modal = document.getElementById('messageModal');
-        const messageText = document.getElementById('messageText');
-        messageText.innerText = message;
-        // Limpia y añade las clases de color correctas para el modal
-        messageText.classList.remove('text-success', 'text-error');
-        messageText.classList.add(isSuccess ? 'text-success' : 'text-error');
-        modal.style.display = 'flex'; // Hace visible el modal
+    // Sistema de notificaciones toast
+    function showNotification(message, type = 'success') {
+        const toast = document.getElementById('notificationToast');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastTitle = document.getElementById('toastTitle');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        // Configurar según el tipo
+        if (type === 'success') {
+            toastIcon.innerHTML = '<i class="bi bi-check-circle-fill text-xl text-green-500"></i>';
+            toastTitle.textContent = '¡Operación exitosa!';
+        } else if (type === 'error') {
+            toastIcon.innerHTML = '<i class="bi bi-x-circle-fill text-xl text-red-500"></i>';
+            toastTitle.textContent = 'Error';
+        } else if (type === 'warning') {
+            toastIcon.innerHTML = '<i class="bi bi-exclamation-triangle-fill text-xl text-yellow-500"></i>';
+            toastTitle.textContent = 'Advertencia';
+        }
+        
+        toastMessage.textContent = message;
+        
+        // Mostrar toast
+        toast.classList.remove('hidden', 'hide');
+        toast.classList.add('show');
+        
+        // Ocultar automáticamente después de 3 segundos
+        setTimeout(() => {
+            hideNotification();
+        }, 3000);
     }
-
-    function hideMessageModal() {
-        document.getElementById('messageModal').style.display = 'none'; // Oculta el modal
+    
+    function hideNotification() {
+        const toast = document.getElementById('notificationToast');
+        toast.classList.remove('show');
+        toast.classList.add('hide');
+        
+        setTimeout(() => {
+            toast.classList.add('hidden');
+            toast.classList.remove('hide');
+        }, 400);
     }
-
-    // Cierra el modal si se hace clic fuera de él
-    window.onclick = function(event) {
-        const messageModal = document.getElementById('messageModal');
-        if (event.target === messageModal) {
-            hideMessageModal();
+    
+    // Toggle de confirmación de pago
+    function togglePaymentConfirmation() {
+        const paymentConfirmation = document.getElementById('paymentConfirmation');
+        const paymentOption = document.getElementById('paymentOption');
+        const confirmButton = document.getElementById('confirmButton');
+        const checkoutButton = document.getElementById('checkoutButton');
+        const paymentRadio = document.getElementById('paymentRadio');
+        
+        if (!isPaymentConfirmed) {
+            // Mostrar opción de pago
+            paymentOption.classList.remove('hidden');
+            confirmButton.classList.add('hidden');
+            paymentConfirmation.classList.add('active');
+            
+            // Activar el radio button automáticamente
+            setTimeout(() => {
+                paymentRadio.checked = true;
+                isPaymentConfirmed = true;
+                updateCheckoutButton();
+                showNotification('¡Pago confirmado! Ya puedes proceder.', 'success');
+            }, 300);
+        } else {
+            // Ocultar opción de pago
+            paymentOption.classList.add('hidden');
+            confirmButton.classList.remove('hidden');
+            paymentConfirmation.classList.remove('active');
+            paymentRadio.checked = false;
+            isPaymentConfirmed = false;
+            updateCheckoutButton();
         }
     }
-
-    // Función para actualizar la cantidad de un producto en el carrito
+    
+    // Actualizar estado del botón de checkout
+    function updateCheckoutButton() {
+        const checkoutButton = document.getElementById('checkoutButton');
+        
+        if (isPaymentConfirmed) {
+            checkoutButton.disabled = false;
+            checkoutButton.classList.remove('from-gray-400', 'to-gray-500', 'cursor-not-allowed', 'opacity-75');
+            checkoutButton.classList.add('from-topi-red', 'to-topi-red-dark', 'hover:from-red-700', 'hover:to-red-800');
+            checkoutButton.innerHTML = `
+                <div class="flex items-center justify-center gap-3">
+                    <i class="bi bi-lock-fill"></i>
+                    <span>Proceder al Pago</span>
+                    <i class="bi bi-arrow-right"></i>
+                </div>
+            `;
+        } else {
+            checkoutButton.disabled = true;
+            checkoutButton.classList.remove('from-topi-red', 'to-topi-red-dark', 'hover:from-red-700', 'hover:to-red-800');
+            checkoutButton.classList.add('from-gray-400', 'to-gray-500', 'cursor-not-allowed', 'opacity-75');
+            checkoutButton.innerHTML = `
+                <div class="flex items-center justify-center gap-3">
+                    <i class="bi bi-lock-fill"></i>
+                    <span>Confirmar Pago Primero</span>
+                </div>
+            `;
+        }
+    }
+    
+    // Función para actualizar cantidad con animaciones
     async function updateQuantity(button, change) {
         const itemId = button.dataset.itemId;
-        let currentQty = parseInt(document.getElementById('qty-' + itemId).innerText);
+        const qtyElement = document.getElementById('qty-' + itemId);
+        let currentQty = parseInt(qtyElement.textContent);
         let newQty = currentQty + change;
-
+        
         if (newQty < 1) {
             if (confirm('¿Deseas eliminar este producto del carrito?')) {
-                removeItem(button);
+                await removeItem(button);
             }
             return;
         }
-
+        
         try {
             const response = await fetch('/carrito/actualizarCantidad', {
                 method: 'POST',
@@ -514,79 +955,153 @@
                 },
                 body: JSON.stringify({ itemId: itemId, cantidad: newQty })
             });
-
+            
             if (response.ok) {
                 const data = await response.json();
-                document.getElementById('qty-' + itemId).innerText = data.newQuantity;
-                document.getElementById('subtotal').innerText = `$${data.newSubtotal.toFixed(2)}`;
-                document.getElementById('descuento').innerText = `$${data.newDiscount.toFixed(2)}`;
-                document.getElementById('total-pagar').innerText = `$${data.newTotal.toFixed(2)}`;
-                const carritoCountSpan = document.querySelector('.cart-count'); /* Usar la clase */
-                if (carritoCountSpan) {
-                    carritoCountSpan.innerText = data.carritoCount;
-                    if (data.carritoCount > 0) {
-                        carritoCountSpan.style.display = 'inline-block'; /* Mostrar si hay productos */
-                    } else {
-                        carritoCountSpan.style.display = 'none'; /* Ocultar si está vacío */
-                    }
-                }
-                showMessageModal('Cantidad actualizada. ✅', true);
+                
+                // Animación del contador
+                qtyElement.textContent = data.newQuantity;
+                qtyElement.classList.add('counter-badge');
+                setTimeout(() => qtyElement.classList.remove('counter-badge'), 600);
+                
+                // Actualizar totales
+                updateTotals(data);
+                
+                // Notificación sutil
+                // showNotification('Cantidad actualizada', 'success');
             } else {
                 const errorData = await response.json();
-                showMessageModal(errorData.message || 'Error al actualizar cantidad. ❌', false);
+                showNotification(errorData.message || 'Error al actualizar cantidad', 'error');
             }
         } catch (error) {
-            console.error('Error al actualizar cantidad:', error);
-            showMessageModal('Error de conexión. Inténtalo de nuevo. ⚠️', false);
+            console.error('Error:', error);
+            showNotification('Error de conexión', 'error');
         }
     }
-
-    // Función para eliminar un producto del carrito
+    
+    // Función para eliminar producto con animación
     async function removeItem(button) {
         const itemId = button.dataset.itemId;
-        try {
-            const response = await fetch('/carrito/eliminar/' + itemId, {
-                method: 'DELETE'
-            });
-
-            if (response.ok) {
-                const data = await response.json();
-                document.getElementById('item-' + itemId).remove(); // Elimina el elemento de la vista
-                document.getElementById('subtotal').innerText = `$${data.newSubtotal.toFixed(2)}`;
-                document.getElementById('descuento').innerText = `$${data.newDiscount.toFixed(2)}`;
-                document.getElementById('total-pagar').innerText = `$${data.newTotal.toFixed(2)}`;
-                const carritoCountSpan = document.querySelector('.cart-count'); /* Usar la clase */
-                if (carritoCountSpan) {
-                    carritoCountSpan.innerText = data.carritoCount;
-                    if (data.carritoCount > 0) {
-                        carritoCountSpan.style.display = 'inline-block';
-                    } else {
-                        carritoCountSpan.style.display = 'none';
+        const itemElement = document.getElementById('item-' + itemId);
+        
+        // Animación de salida
+        itemElement.classList.remove('cart-item-enter');
+        itemElement.classList.add('cart-item-exit');
+        
+        setTimeout(async () => {
+            try {
+                const response = await fetch('/carrito/eliminar/' + itemId, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    itemElement.remove();
+                    updateTotals(data);
+                    showNotification('Producto eliminado', 'success');
+                    
+                    // Si el carrito queda vacío, recargar
+                    if (data.carritoCount === 0) {
+                        setTimeout(() => location.reload(), 1000);
                     }
+                } else {
+                    const errorData = await response.json();
+                    showNotification(errorData.message || 'Error al eliminar', 'error');
+                    itemElement.classList.remove('cart-item-exit');
+                    itemElement.classList.add('cart-item-enter');
                 }
-                if (data.carritoCount === 0) {
-                    window.location.reload(); // Recarga para mostrar el mensaje de carrito vacío
-                }
-                showMessageModal('Producto eliminado del carrito. 🗑️', true);
-            } else {
-                const errorData = await response.json();
-                showMessageModal(errorData.message || 'Error al eliminar producto. 🚫', false);
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Error de conexión', 'error');
+                itemElement.classList.remove('cart-item-exit');
+                itemElement.classList.add('cart-item-enter');
             }
-        } catch (error) {
-            console.error('Error al eliminar producto:', error);
-            showMessageModal('Error de conexión. Inténtalo de nuevo. 🚨', false);
+        }, 500);
+    }
+    
+    // Actualizar totales en la interfaz
+    function updateTotals(data) {
+        // Actualizar totales principales
+        if (document.getElementById('subtotal')) {
+            document.getElementById('subtotal').textContent = `S/ ${data.newSubtotal.toFixed(2)}`;
+        }
+        if (document.getElementById('descuento')) {
+            document.getElementById('descuento').textContent = `-S/ ${data.newDiscount.toFixed(2)}`;
+        }
+        if (document.getElementById('total-pagar')) {
+            document.getElementById('total-pagar').textContent = `S/ ${data.newTotal.toFixed(2)}`;
+        }
+        
+        // Actualizar totales móviles
+        if (document.getElementById('mobileSubtotal')) {
+            document.getElementById('mobileSubtotal').textContent = `S/ ${data.newSubtotal.toFixed(2)}`;
+        }
+        if (document.getElementById('mobileDescuento')) {
+            document.getElementById('mobileDescuento').textContent = `S/ ${data.newDiscount.toFixed(2)}`;
+        }
+        if (document.getElementById('mobileTotal')) {
+            document.getElementById('mobileTotal').textContent = `S/ ${data.newTotal.toFixed(2)}`;
+        }
+        
+        // Actualizar contador del carrito en el header
+        const carritoCountSpan = document.querySelector('.counter-badge');
+        if (carritoCountSpan) {
+            carritoCountSpan.textContent = data.carritoCount;
+            carritoCountSpan.classList.add('animate-bounce-gentle');
+            setTimeout(() => carritoCountSpan.classList.remove('animate-bounce-gentle'), 2000);
         }
     }
-
-    // Función para proceder al pago
+    
+    // Proceder al pago
     function proceedToCheckout() {
+        if (!isPaymentConfirmed) {
+            showNotification('Por favor, confirma el pago primero', 'warning');
+            return;
+        }
+        
         const selectedMethod = document.querySelector('input[name="metodoPago"]:checked');
         if (selectedMethod) {
-            window.location.href = '/pago?metodo=' + selectedMethod.value;
+            // Animación del botón
+            const btn = event.currentTarget;
+            btn.classList.add('animate-pulse-subtle');
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                window.location.href = '/pago?metodo=' + selectedMethod.value;
+            }, 500);
         } else {
-            showMessageModal('Por favor, selecciona Si desea pagar. ☝️', false);
+            showNotification('Por favor, selecciona "Sí deseo pagar"', 'warning');
         }
     }
-</script>
+    
+    // Inicializar animaciones
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animar elementos con delay
+        const items = document.querySelectorAll('.animate-fade-in-up');
+        items.forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.1}s`;
+        });
+        
+        // Efectos hover en botones
+        const qtyButtons = document.querySelectorAll('.qty-btn');
+        qtyButtons.forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+        
+        // Verificar si hay productos en el carrito
+        const cartItems = document.querySelectorAll('.product-card');
+        if (cartItems.length === 0) {
+            document.querySelector('.empty-state').classList.add('animate-bounce-gentle');
+        }
+        
+        // Inicializar botón de checkout
+        updateCheckoutButton();
+    });
+  </script>
 </body>
 </html>
